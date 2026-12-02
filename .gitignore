@@ -44,3 +44,12 @@ mô hình nhận diện/run_v3/**/best_*.pt
 Thumbs.db
 desktop.ini
 *.lnk
+
+# Unused 0-byte placeholder files
+front end/static/css/nature-theme.css
+docs/bird_management_sequence_diagram.puml
+docs/login_sequence_diagram.puml
+docs/model_management_sequence_diagram.puml
+docs/recognition_sequence_diagram.puml
+docs/register_sequence_diagram.puml
+docs/user_management_sequence_diagram.puml
