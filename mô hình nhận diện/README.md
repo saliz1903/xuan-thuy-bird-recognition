@@ -1,79 +1,73 @@
 # 🧠 AI Bird Classification Module (PyTorch / EfficientNet-B4)
 
-Module AI đảm nhận việc **xây dựng tập dữ liệu chim tự nhiên tại Vườn Quốc gia Xuân Thủy**, **huấn luyện mô hình phân loại ảnh đa lớp (Fine-grained Bird Classification)**, **đánh giá định lượng**, và **suy luận (inference) trong hệ thống web**.
+This module handles **custom dataset curation for Xuan Thuy National Park**, **fine-grained multi-class bird classification training**, **quantitative evaluation**, and **production inference**.
 
 ---
 
-## 1. Quy trình thu thập & làm sạch dữ liệu (Data Engineering)
+## 1. Data Collection & Curation Pipeline
 
-Thay vì chỉ dùng tập dữ liệu chuẩn có sẵn, dữ liệu huấn luyện được xây dựng riêng cho hệ chim VQG Xuân Thủy:
+The training dataset combines real-world bird observations and photos collected directly at **Xuan Thuy National Park** with supplementary species records and images gathered via Python automation:
 
-1. **Thu thập danh mục & chuẩn hóa tên khoa học:**
-   - Crawl danh mục **234 loài chim** từ `vuonquocgiaxuanthuy.org.vn/he-chim` ([crawl_birds.py](../back%20end/scripts/data_pipeline/crawl_birds.py)).
-   - Đối chiếu & chuẩn hóa tên khoa học nhị danh (*Genus species*) qua Wikipedia API và **Wikidata SPARQL** ([fix_bird_scientific_names.py](../back%20end/tools/fix_bird_scientific_names.py)).
-2. **Crawl ảnh tự động từ iNaturalist & lọc chất lượng bằng OpenCV ([crawl_bird_images.py](../back%20end/scripts/data_pipeline/crawl_bird_images.py)):**
-   - Truy vấn ảnh `quality_grade="research"`, ưu tiên bán kính **200 km** quanh VQG Xuân Thủy (`20.2333, 106.5167`), mục tiêu 70 ảnh/loài.
-   - Kiểm tra chất lượng tự động (`ImageQualityChecker`):
-     - Kích thước tối thiểu `400 × 400` px.
-     - Độ sắc nét bằng **Laplacian Variance > 100** (loại ảnh mờ).
-     - Tỷ lệ khung hình `<= 3.0`, dung lượng tối thiểu `5 KB`.
-3. **Làm sạch & chọn lọc tập huấn luyện (`run_v3`):**
-   - Kiểm tra toàn vẹn file bằng `PIL.Image.verify()`, lọc ảnh lỗi/mode không hỗ trợ: thu được **12,504 ảnh hợp lệ** trên 234 lớp ([cleaning_summary.csv](run_v3/reports/cleaning_summary.csv)).
-   - **178/234 loài** đạt ngưỡng sẵn sàng nhận diện (`>= 50` ảnh).
-   - Để tối ưu mật độ mẫu trên mỗi lớp, pipeline `run_v3` chọn **Top-50 loài** có đủ `70` ảnh/lớp = **3,500 ảnh** ([selected_classes.txt](run_v3/reports/selected_classes.txt)).
+1. **Species Catalog & Taxonomic Standardization:**
+   - Crawled **234 bird species** from `vuonquocgiaxuanthuy.org.vn/he-chim` ([crawl_birds.py](../back%20end/scripts/data_pipeline/crawl_birds.py)).
+   - Normalized binomial scientific names (*Genus species*) using the Wikipedia API and **Wikidata SPARQL** ([fix_bird_scientific_names.py](../back%20end/tools/fix_bird_scientific_names.py)).
+2. **Automated Image Collection & OpenCV Quality Filtering ([crawl_bird_images.py](../back%20end/scripts/data_pipeline/crawl_bird_images.py)):**
+   - Queried the **iNaturalist API** (`quality_grade="research"`, prioritizing observations within a **200 km** radius of Xuan Thuy National Park `20.2333, 106.5167`, targeting 70 images/species).
+   - Validated downloaded images automatically via `ImageQualityChecker`: minimum resolution `400 × 400` px, sharpness check via **OpenCV Laplacian Variance (> 100)** to discard blurry photos, aspect ratio `<= 3.0`, and minimum file size `5 KB`.
+3. **Training Set Cleaning & Selection (`run_v3`):**
+   - Verified file integrity via `PIL.Image.verify()`, yielding **12,504 valid images** across 234 folders ([cleaning_summary.csv](run_v3/reports/cleaning_summary.csv)).
+   - **178/234 species** met the readiness threshold (`>= 50` images).
+   - To maintain balanced per-class sample density, `run_v3` selected the **Top-50 species** with `70` images/class = **3,500 images** ([selected_classes.txt](run_v3/reports/selected_classes.txt)).
 
 ---
 
-## 2. Lịch sử thử nghiệm & tiến hóa mô hình
+## 2. Experiment Evolution
 
-| Phiên bản / Checkpoint | Kiến trúc | Số lớp | Val Acc | Ghi chú kỹ thuật |
+| Checkpoint | Architecture | Classes | Val Acc | Notes |
 |---|---|---:|---:|---|
-| `resnet50 ver1 200 loài CUB 200.pth` | ResNet-50 (`2048 -> 200`) | 200 | — | Baseline ban đầu trên bộ CUB-200 |
-| `best_resnet50_bird_classifier.pth` | ResNet-50 + MLP Head (`2048 -> 512 -> 178`) | 178 | 40.26% | Thử nghiệm toàn bộ 178 loài Xuân Thủy |
-| `best_efficientnet_b4_bird_classifier.pth` | EfficientNet-B4 + Deep Head (`1792 -> 1024 -> 512 -> 178`) | 178 | 38.38% | Số lớp quá lớn so với ~50–70 ảnh/lớp gây khó hội tụ |
-| `best_efficientnet_b4_top50_bird.pth` / `v2` | EfficientNet-B4 + Deep Head (`1792 -> 1024 -> 512 -> 50`) | 50 | 52.76% / 43.05% | Thu gọn về Top-50 loài có mật độ ảnh cao nhất |
-| **`run_v3/.../model_final.pt` (Production)** | **EfficientNet-B4 + Lightweight Head (`Dropout(0.3) -> Linear(1792, 50)`)** | **50** | **47.81%** | **Pipeline chuẩn hóa, gọn nhẹ (68 MB, bỏ optimizer state), đạt 50.00% Test Acc** |
+| `resnet50 ver1 200 loài CUB 200.pth` | ResNet-50 (`2048 -> 200`) | 200 | — | Initial baseline on CUB-200 |
+| `best_resnet50_bird_classifier.pth` | ResNet-50 + MLP Head (`2048 -> 512 -> 178`) | 178 | 40.26% | Full 178 Xuan Thuy species |
+| `best_efficientnet_b4_bird_classifier.pth` | EfficientNet-B4 + Deep Head (`1792 -> 1024 -> 512 -> 178`) | 178 | 38.38% | High class count vs. 50–70 imgs/class limited convergence |
+| `best_efficientnet_b4_top50_bird.pth` / `v2` | EfficientNet-B4 + Deep Head (`1792 -> 1024 -> 512 -> 50`) | 50 | 52.76% / 43.05% | Scoped to Top-50 classes with highest sample density |
+| **`run_v3/.../model_final.pt` (Production)** | **EfficientNet-B4 + Lightweight Head (`Dropout(0.3) -> Linear(1792, 50)`)** | **50** | **47.81%** | **Reproducible pipeline, compact 68 MB deployment checkpoint, 50.00% Test Acc** |
 
-> *Lưu ý: Các checkpoint thử nghiệm (>100 MB) và bộ ảnh dataset (~26 GB) được đưa vào `.gitignore` để giữ repository gọn nhẹ; checkpoint triển khai chính thức `model_final.pt` (68 MB) và toàn bộ báo cáo đánh giá được giữ lại trong repo.*
+> *Note: Large experimental `.pth` checkpoints (>100 MB) and the 26 GB image dataset folders are excluded via `.gitignore`; the production checkpoint `model_final.pt` (68 MB) and all evaluation reports are tracked in the repository.*
 
 ---
 
-## 3. Pipeline huấn luyện `run_v3` ([bird_classification_resnet50.ipynb](bird_classification_resnet50.ipynb))
+## 3. Training Pipeline `run_v3` ([bird_classification_resnet50.ipynb](bird_classification_resnet50.ipynb))
 
 - **Stratified Split (`SEED=42`):** `70% Train (2,449)` / `15% Val (525)` / `15% Test (526)`.
-- **Cân bằng lớp & Augmentation:** `WeightedRandomSampler`, `RandomResizedCrop(224)`, `RandomHorizontalFlip`, `RandomRotation(15°)`, `ColorJitter`, `RandomErasing(p=0.15)`.
-- **Regularization:** **Mixup** (`alpha=0.3`) + **Label Smoothing (`0.05`)** + **AdamW (`weight_decay=1e-2`)** + **CosineAnnealingLR** + **Early Stopping**.
+- **Sampling & Augmentation:** `WeightedRandomSampler`, `RandomResizedCrop(224)`, `RandomHorizontalFlip`, `RandomRotation(15°)`, `ColorJitter`, `RandomErasing(p=0.15)`.
+- **Regularization & Optimization:** Mixup (`alpha=0.3`), Label Smoothing (`0.05`), AdamW (`weight_decay=1e-2`), CosineAnnealingLR, and Early Stopping.
 - **2-Stage Transfer Learning:**
-  1. **Stage 1 (`stage1_head`):** Đóng băng backbone EfficientNet-B4 (`IMAGENET1K_V1`), chỉ train classifier head (`lr=3e-4`, dừng ở epoch 22, best `val_acc=34.10%`).
-  2. **Stage 2 (`stage2_finetune`):** Mở băng 3 feature blocks cuối, fine-tune với `lr=1e-4` (15 epochs, best `val_acc=47.81%`).
+  1. **Stage 1 (`stage1_head`):** Freeze EfficientNet-B4 backbone (`IMAGENET1K_V1`) and train the classifier head (`lr=3e-4`, early-stopped at epoch 22, best `val_acc=34.10%`).
+  2. **Stage 2 (`stage2_finetune`):** Unfreeze the last 3 feature blocks and fine-tune (`lr=1e-4`, 15 epochs, best `val_acc=47.81%`).
 
 ---
 
-## 4. Kết quả đánh giá & Phân tích lỗi (Test Set)
+## 4. Test Evaluation & Error Analysis
 
-Kết quả đo trên **526 ảnh Test** (không augmentation) từ [final_report.json](run_v3/train_20251218_175056/final_report.json) và [classification_report_test.txt](run_v3/train_20251218_175056/classification_report_test.txt):
+Evaluated on **526 held-out test images** without augmentation ([final_report.json](run_v3/train_20251218_175056/final_report.json), [classification_report_test.txt](run_v3/train_20251218_175056/classification_report_test.txt)):
 
 - **Train Accuracy:** `84.40%` (`loss: 0.8741`)
 - **Validation Accuracy:** `47.81%` (`loss: 1.8952`)
-- **Test Accuracy:** **`50.00%`** (`loss: 1.8468` — gấp **25×** mức ngẫu nhiên `2.0%` trên 50 loài)
+- **Test Accuracy:** **`50.00%`** (`loss: 1.8468` — **25×** higher than the `2.0%` random baseline across 50 classes)
 - **Macro Avg F1:** `0.4892` | **Weighted Avg F1:** `0.4917`
-- **Một số loài đạt F1 nổi bật:** `006.Australasian_bushlark` (`0.9524`), `024.Blue_whistling` (`0.9167`), `091.Little_grebe` (`0.9091`), `028.Blyth's_leaf` (`0.8182`).
+- **Top-performing species:** `006.Australasian_bushlark` (`0.9524` F1), `024.Blue_whistling` (`0.9167`), `091.Little_grebe` (`0.9091`), `028.Blyth's_leaf` (`0.8182`).
 
-### Phân tích từ Ma trận nhầm lẫn ([confusion_matrix_test.png](run_v3/train_20251218_175056/confusion_matrix_test.png))
-1. **Nhầm lẫn giữa các loài cùng họ/chi hình thái gần nhau:** `Curlew_sandpiper` ↔ `Broad-billed_sandpiper`, `Common_pochard` ↔ `Baer's_pochard` (*Aythya*), `Black-tailed_godwit` ↔ `Bar-tailed_godwit` (*Limosa*).
-2. **Phát hiện trùng lớp dữ liệu trong Top-50:** Hai thư mục `012.Black_faced` và `017.Black-faced_bunting` thực chất đều ánh xạ về cùng một loài (`bird_id = 17`), làm chia đôi xác suất dự đoán (recall lần lượt `0.2727` và `0.3000`). Gộp hai lớp này và bổ sung thêm ảnh/crop vùng chim sẽ giúp cải thiện đáng kể độ chính xác ở phiên bản tiếp theo.
+### Insights from [confusion_matrix_test.png](run_v3/train_20251218_175056/confusion_matrix_test.png)
+1. **Intra-family visual similarity:** Most misclassifications occur between closely related species within the same family/genus (e.g., `Curlew_sandpiper` ↔ `Broad-billed_sandpiper`, `Common_pochard` ↔ `Baer's_pochard` in *Aythya*, `Black-tailed_godwit` ↔ `Bar-tailed_godwit` in *Limosa*).
+2. **Duplicate folder class detected:** `012.Black_faced` and `017.Black-faced_bunting` both map to the same species (`bird_id = 17`), splitting prediction probability across two output nodes (`0.2727` and `0.3000` recall). Merging these classes is a direct win for the next training iteration.
 
 ---
 
-## 5. Suy luận độc lập (Standalone Inference)
+## 5. Standalone Inference
 
-Chạy kiểm thử nhanh trên một ảnh bất kỳ mà không cần khởi động web server:
+Run quick CLI inference on any image without launching the web server:
 
 ```bash
-python "mô hình nhận diện/predict.py" path/to/bird_image.jpg --top-k 5
+python "mô hình nhận diện/predict.py" "front end/static/images/birds/amur_falcon.jpg" --top-k 5
 ```
 
-Trong backend web ([recognition_service.py](../back%20end/services/recognition_service.py)), suy luận được tích hợp với:
-- Load offline (`weights=None`), cache model theo `mtime`, tự động chọn CUDA/CPU.
-- Phân ngưỡng 3 mức: `< 30%` (`unrecognized`), `30%–<50%` (`low_confidence` kèm Top-5), `>= 50%` (`recognized`).
-- Ánh xạ nhãn định danh **50/50 lớp** sang CSDL qua [label_overrides_top50.json](../back%20end/services/label_overrides_top50.json).
+In the Flask backend ([recognition_service.py](../back%20end/services/recognition_service.py)), inference runs offline (`weights=None`) with `mtime`-based model caching, 3-tier confidence thresholds (`<30%` unrecognized, `30–50%` Top-5 candidates, `>=50%` recognized), and deterministic label overrides ([label_overrides_top50.json](../back%20end/services/label_overrides_top50.json)).

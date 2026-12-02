@@ -1,121 +1,125 @@
-# 🐦 Hệ Thống Nhận Diện & Tra Cứu Loài Chim — Vườn Quốc Gia Xuân Thủy
+# 🐦 Bird Species Recognition & Conservation System — Xuan Thuy National Park
 
-Ứng dụng Web Full-stack tích hợp **Deep Learning (PyTorch / EfficientNet-B4)** hỗ trợ nhận diện tự động loài chim từ hình ảnh tự nhiên, tra cứu thông tin sinh học – bảo tồn (**234 loài chim** tại VQG Xuân Thủy), thống kê đa chiều và quy trình phản hồi cải thiện mô hình (*Human-in-the-loop*).
+A full-stack web application powered by **PyTorch (EfficientNet-B4)** for automated wild bird species identification, biodiversity lookup across **234 native species** at Xuan Thuy National Park (Vietnam), interactive analytics, and a human-in-the-loop misidentification feedback workflow.
 
 ---
 
-## 🌟 Điểm nhấn kỹ thuật (Đặc biệt phần AI / DL)
+## 🌟 Key Engineering & AI Highlights
 
-### 1. Pipeline Deep Learning & Dữ liệu tự xây dựng ([chi tiết tại đây](mô%20hình%20nhận%20diện/README.md))
-- **Data Engineering tự động:**
-  - Crawl danh mục **234 loài chim** từ website VQG Xuân Thủy và chuẩn hóa tên khoa học qua Wikipedia API / **Wikidata SPARQL** ([crawl_birds.py](back%20end/scripts/data_pipeline/crawl_birds.py), [fix_bird_scientific_names.py](back%20end/tools/fix_bird_scientific_names.py)).
-  - Crawl ảnh huấn luyện từ **iNaturalist API** (`research grade`, bán kính 200 km quanh VQG Xuân Thủy) kết hợp **OpenCV Laplacian Variance (`> 100`)** để lọc ảnh mờ tự động ([crawl_bird_images.py](back%20end/scripts/data_pipeline/crawl_bird_images.py)).
-  - Thu được **12,504 ảnh hợp lệ** (`178/234` loài đạt ngưỡng `>= 50` ảnh sẵn sàng nhận diện).
-- **Huấn luyện & Tinh chỉnh mô hình ([bird_classification_resnet50.ipynb](mô%20hình%20nhận%20diện/bird_classification_resnet50.ipynb)):**
-  - Trải qua nhiều vòng thử nghiệm: ResNet-50 (CUB-200 & 178 loài) → EfficientNet-B4 (178 loài) → **EfficientNet-B4 Top-50 (`run_v3`)**.
-  - **Chiến lược `run_v3`:** Stratified Split (`70/15/15`), `WeightedRandomSampler`, Augmentation (`RandomResizedCrop`, `Rotation`, `ColorJitter`, `RandomErasing`), **Mixup (`alpha=0.3`)**, **Label Smoothing (`0.05`)**, **2-Stage Transfer Learning** (Stage 1 đóng băng backbone train head với `AdamW + CosineAnnealingLR`; Stage 2 mở băng 3 feature blocks cuối để fine-tune).
-  - **Kết quả Test (526 ảnh, 50 lớp):** `Test Accuracy = 50.00%` (gấp 25× baseline ngẫu nhiên `2%`), `Macro F1 = 0.4892`, `Weighted F1 = 0.4917`, kèm ma trận nhầm lẫn và báo cáo chi tiết từng lớp.
-- **Triển khai suy luận thực tế ([recognition_service.py](back%20end/services/recognition_service.py)):**
-  - Suy luận PyTorch hoàn toàn **offline** (`weights=None`), cache model theo `mtime`, hỗ trợ GPU/CPU.
-  - **Phân tầng độ tin cậy 3 mức:** `< 30%` (`unrecognized`), `30% – < 50%` (`low_confidence` trả Top-5 ứng viên), `>= 50%` (`recognized` gắn chi tiết loài).
-  - **Ánh xạ nhãn xác định 50/50 lớp** sang CSDL qua [label_overrides_top50.json](back%20end/services/label_overrides_top50.json) (sinh từ [generate_top50_label_overrides.py](back%20end/scripts/data_pipeline/generate_top50_label_overrides.py) với exact + prefix + fuzzy `SequenceMatcher`).
-  - **Human-in-the-loop:** Cho phép người dùng báo cáo nhận diện sai kèm ảnh gốc để Admin thẩm định và thu thập dữ liệu cải thiện mô hình.
+### 1. End-to-End Deep Learning & Data Pipeline ([AI Module Details](m%C3%B4%20h%C3%ACnh%20nh%E1%BA%ADn%20di%E1%BB%87n/README.md))
+- **Real-World + Curated Dataset:** Combined real-world bird observations and field data collected directly at Xuan Thuy National Park with supplementary species metadata and images gathered via Python scripts from the official park portal and the **iNaturalist API** (`research` grade within a 200 km radius of the park).
+- **Automated Data Curation & Quality Filtering:**
+  - Standardized binomial scientific names (*Genus species*) via Wikipedia API and **Wikidata SPARQL** ([crawl_birds.py](back%20end/scripts/data_pipeline/crawl_birds.py), [fix_bird_scientific_names.py](back%20end/tools/fix_bird_scientific_names.py)).
+  - Filtered blurry or low-resolution images automatically using **OpenCV** sharpness/size checks ([crawl_bird_images.py](back%20end/scripts/data_pipeline/crawl_bird_images.py)), yielding **12,504 valid images** across 234 species (**178 species** meeting the `>= 50` images readiness threshold).
+- **Model Training & Iteration ([bird_classification_resnet50.ipynb](m%C3%B4%20h%C3%ACnh%20nh%E1%BA%ADn%20di%E1%BB%87n/bird_classification_resnet50.ipynb)):**
+  - Iterated from ResNet-50 baselines (CUB-200 & 178-species) to an **EfficientNet-B4** classifier focused on the **Top-50 most well-represented species** (`70` images/class = `3,500` images) using a **2-stage transfer learning** strategy (classifier head warm-up followed by partial backbone fine-tuning with data augmentation and class-balanced sampling).
+  - **Test Set Evaluation (526 held-out images, 50 classes):** `50.00%` Top-1 Accuracy (**25×** higher than the `2.0%` random baseline), `0.4892` Macro F1, `0.4917` Weighted F1, with per-class classification reports and a normalized confusion matrix for error analysis.
+- **Production Inference Integration ([recognition_service.py](back%20end/services/recognition_service.py)):**
+  - **Offline-ready PyTorch inference** (`weights=None`), `mtime`-based in-memory model caching, and automatic CPU/CUDA device selection.
+  - **3-Tier Confidence Thresholding:** `< 30%` (`unrecognized`), `30% – < 50%` (`low_confidence`, returning Top-5 candidates), and `>= 50%` (`recognized`, linking full species profile).
+  - **Deterministic Label-to-Species Mapping:** Resolved naming mismatches between dataset folders and database records across all 50 classes via [label_overrides_top50.json](back%20end/services/label_overrides_top50.json) ([generate_top50_label_overrides.py](back%20end/scripts/data_pipeline/generate_top50_label_overrides.py)).
+  - **Human-in-the-Loop Feedback:** Users can flag incorrect predictions with the original uploaded image for admin review and future dataset refinement.
 
-### 2. Kiến trúc Web Full-stack & Phân tích dữ liệu
-- **Backend (Flask + SQLAlchemy + SQLite):** Tổ chức theo Blueprint (`auth`, `crud`, `bird_service`, `recognition_service`, `statistics_service`, `feedback_service`), thiết kế 10 bảng nghiệp vụ ([DATABASE_ERD.md](DATABASE_ERD.md)).
+### 2. Full-Stack Web Architecture & Analytics
+- **Backend (Flask + SQLAlchemy + SQLite):** Modular Blueprint architecture (`auth`, `crud`, `bird_service`, `recognition_service`, `statistics_service`, `feedback_service`) backed by a 10-table relational schema ([DATABASE_ERD.md](DATABASE_ERD.md)).
 - **Frontend (HTML / CSS / Vanilla JS / Chart.js 4.4.1):**
-  - Giao diện nhận diện kéo-thả ảnh, modal **so sánh trực quan ảnh upload với ảnh chuẩn của loài**, lưu bookmark kết quả, nhận thông báo xử lý báo cáo sai.
-  - Dashboard thống kê 5 biểu đồ trực quan (phân bố độ tin cậy, Top loài, theo mùa, **Sách đỏ VU/EN/CR**, xu hướng 30 ngày) và thống kê cá nhân hóa theo tài khoản.
-  - Trang tra cứu loài hỗ trợ tìm kiếm tiếng Việt (debounce, Grid/List, phím tắt) và trang Admin CRUD toàn diện.
+  - Drag-and-drop AI recognition UI with a side-by-side **uploaded image vs. reference species comparison modal**, result bookmarking, and real-time admin resolution notifications.
+  - Interactive analytics dashboard with 5 charts (confidence distribution, top recognized species, seasonal trends, **IUCN Red List VU/EN/CR** breakdown, 30-day activity) plus personalized per-user stats.
+  - Unicode-aware Vietnamese species search (`debounced`, grid/list toggle, keyboard shortcuts) and a full Admin CRUD dashboard.
 
 ---
 
-## 🏗️ Cấu trúc thư mục dự án
+## 🏗️ Project Structure
 
 ```text
-đồ án 2/
+xuan-thuy-bird-recognition/
 ├── back end/
 │   ├── app.py                              # Flask entrypoint & page routes
 │   ├── models.py                           # SQLAlchemy ORM models (10 tables)
-│   ├── init_db.py                          # Khởi tạo database mẫu
-│   ├── requirements.txt                    # Dependencies cho Web & AI Inference
-│   ├── auth/                               # Đăng ký, đăng nhập, phân quyền session
+│   ├── init_db.py                          # Database initialization script
+│   ├── requirements.txt                    # Web & AI inference dependencies
+│   ├── auth/                               # Session auth & role-based access control
 │   ├── crud/                               # Admin CRUD API (Users, Birds, AI Models, News, Activities, Reports)
 │   ├── services/
-│   │   ├── recognition_service.py          # PyTorch inference, Top-5, confidence threshold & label mapping
-│   │   ├── model_metadata.py               # Thống kê dataset & split metrics cho Admin
-│   │   ├── label_overrides_top50.json      # Ánh xạ 50 lớp AI -> bird_id
-│   │   ├── bird_service.py                 # Tra cứu & lọc loài chim (hỗ trợ Unicode tiếng Việt)
-│   │   ├── statistics_service.py           # API thống kê hệ thống, Sách đỏ & cá nhân hóa
-│   │   └── feedback_service.py             # Phản hồi liên hệ & thông báo báo cáo sai
+│   │   ├── recognition_service.py          # PyTorch inference, Top-5, confidence thresholds & label mapping
+│   │   ├── model_metadata.py               # Dataset & split statistics helper for Admin UI
+│   │   ├── label_overrides_top50.json      # 50-class AI label -> bird_id mapping
+│   │   ├── bird_service.py                 # Search & multi-criteria species filter API
+│   │   ├── statistics_service.py           # System-wide, Red List & per-user analytics API
+│   │   └── feedback_service.py             # Contact feedback & misidentification report workflow
 │   ├── scripts/
-│   │   ├── data_pipeline/                  # Crawl loài/ảnh iNaturalist, lọc chất lượng, đồng bộ trạng thái AI
-│   │   └── seed/                           # Migrate & seed dữ liệu demo
-│   ├── tools/                              # Chuẩn hóa tên khoa học qua Wikidata, sinh ảnh tài liệu
-│   ├── tests/                              # Kiểm thử API & xem dữ liệu DB
-│   └── instance/database.db                # SQLite database demo (234 loài chim)
+│   │   ├── data_pipeline/                  # Web/iNaturalist crawlers, OpenCV quality checks & label sync
+│   │   └── seed/                           # Schema migration & demo data seeding scripts
+│   ├── tools/                              # Wikidata scientific name normalizer & doc helpers
+│   ├── tests/                              # API smoke tests & DB inspection utility
+│   └── instance/database.db                # Pre-populated SQLite demo database (234 species)
 ├── front end/
 │   ├── templates/                          # Jinja2 HTML pages (index, nhandien, tracuu, thongke, admin, ...)
 │   └── static/                             # CSS & JS modules (recognition_ui.js, thongke_charts.js, tracuu.js, ...)
 ├── mô hình nhận diện/
-│   ├── README.md                           # Tài liệu chi tiết quá trình huấn luyện & đánh giá mô hình
-│   ├── bird_classification_resnet50.ipynb  # Notebook huấn luyện 2-stage EfficientNet-B4 (run_v3)
-│   ├── predict.py                          # Script suy luận CLI độc lập
-│   ├── requirements-training.txt           # Dependencies cho training & data crawling
+│   ├── README.md                           # AI training pipeline, model evolution & error analysis
+│   ├── bird_classification_resnet50.ipynb  # 2-stage EfficientNet-B4 training notebook (run_v3)
+│   ├── predict.py                          # Standalone CLI inference script
+│   ├── requirements-training.txt           # Training & data-curation dependencies
 │   └── run_v3/
-│       ├── reports/                        # Cleaning summary, class counts, selected 50 classes
+│       ├── reports/                        # Cleaning summary, class counts & selected 50 classes
 │       └── train_20251218_175056/          # model_final.pt (68MB), final_report.json, confusion_matrix_test.png
-├── docs/                                   # Sơ đồ Use Case, Sequence UML & tài liệu minh họa
-├── dtbase mysql/                           # Thiết kế CSDL MySQL Workbench (.mwb)
-├── DATABASE_ERD.md                         # Sơ đồ ERD chi tiết
-├── run_backend_ai.ps1                      # Script tự động cài đặt Python 3.11 + PyTorch CPU & chạy server (Windows)
-└── .env.example                            # Biến môi trường mẫu
+├── docs/                                   # Use Case, Sequence UML diagrams & documentation assets
+├── dtbase mysql/                           # MySQL Workbench schema (.mwb)
+├── DATABASE_ERD.md                         # Entity-Relationship Diagram documentation
+├── run_backend_ai.ps1                      # One-click Windows setup (Python 3.11 + PyTorch CPU) & launch
+└── .env.example                            # Sample environment variables
 ```
 
 ---
 
-## 🚀 Hướng dẫn cài đặt & chạy nhanh
+## 🚀 Quick Start
 
-### Cách 1: Chạy nhanh trên Windows (Tự động cài venv + PyTorch CPU)
+### Option 1: One-Click Setup on Windows (Python 3.11 + PyTorch CPU)
+Run from the repository root:
 ```powershell
 .\run_backend_ai.ps1
 ```
 
-### Cách 2: Cài đặt thủ công
+### Option 2: Manual Setup
+Run from the repository root (`xuan-thuy-bird-recognition/`):
 ```bash
-# 1. Tạo và kích hoạt môi trường ảo (khuyến nghị Python 3.10 / 3.11)
+# 1. Create and activate a virtual environment (Python 3.10 or 3.11 recommended)
 python -m venv .venv
 # Windows: .venv\Scripts\activate
 # Linux/macOS: source .venv/bin/activate
 
-# 2. Cài đặt thư viện
+# 2. Install web & inference dependencies
 pip install -r "back end/requirements.txt"
 
-# 3. (Tùy chọn) Tạo file .env từ .env.example
+# 3. (Optional) Configure environment variables
 cp .env.example .env
 
-# 4. Chạy server Flask
+# 4. Start the Flask server
 python "back end/app.py"
 ```
 
-Truy cập ứng dụng tại: **http://localhost:5000**
+Open **http://localhost:5000** in your browser.
 
-- **Tài khoản Admin demo:** `admin@gmail.com` / `123456`
-- **Thử suy luận AI nhanh qua CLI:**
-  ```bash
-  python "mô hình nhận diện/predict.py" path/to/bird.jpg --top-k 5
-  ```
+### Demo Accounts
+- **Regular User (for AI Recognition & Personal Stats):** `user001@example.com` / `123456` (or register a new account on the site)
+- **Admin (for `/admin` Management Dashboard):** `admin@gmail.com` / `123456`
+
+### Standalone CLI Inference (No Web Server Required)
+```bash
+python "mô hình nhận diện/predict.py" "front end/static/images/birds/amur_falcon.jpg" --top-k 5
+```
 
 ---
 
-## 🧪 Kiểm thử
+## 🧪 Running Tests
 ```bash
 python "back end/tests/comprehensive_test.py"
 ```
 
 ---
 
-## 📌 Hướng phát triển tiếp theo
-1. Gộp 2 nhãn trùng `012.Black_faced` và `017.Black-faced_bunting` trong tập Top-50 và áp dụng Bird Detection/Crop (YOLO/Faster R-CNN) trước bước phân loại để giảm nhiễu nền.
-2. Mở rộng mô hình lên toàn bộ **178 loài** đạt chuẩn dữ liệu bằng cách bổ sung thêm ảnh qua nguồn phản hồi người dùng và eBird/iNaturalist.
-3. Hoàn thiện xác thực OAuth2 (Google/Facebook) và gửi email SMTP thật trong `auth.py`.
+## 📌 Roadmap & Future Improvements
+1. Merge the duplicate label pair (`012.Black_faced` and `017.Black-faced_bunting`) discovered during confusion matrix analysis and add a bird detector/cropper (e.g., YOLO) before classification to reduce background noise.
+2. Expand model coverage from Top-50 to all **178 recognition-ready species** using user-contributed images and additional field/iNaturalist observations.
+3. Complete live OAuth2 token verification (Google/Facebook) and SMTP email verification in `auth.py`.
