@@ -1,0 +1,2703 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trang quản trị Admin - Vườn quốc gia Xuân Thủy</title>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Reset and base styles */
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+            height: 100vh;
+            background: linear-gradient(135deg, #0f766e 0%, #14b8a6 50%, #06b6d4 100%);
+            color: #0f172a;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar styles */
+        aside.sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, #0f766e 0%, #14b8a6 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+            box-shadow: 4px 0 15px rgba(15, 118, 110, 0.4);
+        }
+
+        aside.sidebar h2 {
+            margin: 0 0 30px 20px;
+            font-size: 1.8rem;
+            font-weight: 900;
+            user-select: none;
+            letter-spacing: 1.5px;
+        }
+
+        aside.sidebar button {
+            background: none;
+            border: none;
+            color: white;
+            text-align: left;
+            padding: 15px 35px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            width: 100%;
+            transition: background-color 0.35s ease;
+            outline: none;
+            border-left: 5px solid transparent;
+            letter-spacing: 0.03em;
+            user-select: none;
+        }
+
+        aside.sidebar button:hover,
+        aside.sidebar button.active {
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.2), rgba(168, 85, 247, 0.2));
+            border-left: 5px solid #f59e0b;
+            filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.3));
+        }
+
+        /* Main content area */
+        main.content-area {
+            flex-grow: 1;
+            padding: 30px 40px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.98));
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .banner {
+            background: linear-gradient(135deg, #f59e0b 0%, #ec4899 50%, #a855f7 100%);
+            padding: 25px 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3);
+            margin-bottom: 30px;
+            color: #fff;
+            font-size: 2rem;
+            font-weight: 700;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .banner img {
+            height: 40px;
+            width: 40px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.3));
+        }
+
+        .controls {
+            margin-bottom: 20px;
+        }
+
+        .controls button {
+            background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            margin-right: 12px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            user-select: none;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .controls button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: left 0.5s ease;
+        }
+
+        .controls button:hover::before {
+            left: 100%;
+        }
+
+        .controls button:hover {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(245, 158, 11, 0.5);
+        }
+
+        .controls button:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+        }
+
+        .data-list {
+            border-top: 2px solid #14b8a6;
+            padding-top: 15px;
+            font-size: 1rem;
+            color: #0f172a;
+            border-radius: 8px;
+            background: rgba(20, 184, 166, 0.05);
+            padding: 15px;
+        }
+
+        .data-list table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-list th,
+        .data-list td {
+            text-align: left;
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(20, 184, 166, 0.2);
+        }
+
+        .data-list th {
+            background: linear-gradient(135deg, #14b8a6 0%, #06b6d4 100%);
+            color: white;
+            user-select: none;
+            font-weight: 600;
+        }
+
+        .data-list tr:hover {
+            background-color: rgba(245, 158, 11, 0.08);
+        }
+
+        /* Header of admin area content */
+        header.admin-header {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #0f766e;
+            user-select: none;
+        }
+
+        /* Logout button styles */
+        .logout-button {
+            margin-top: auto;
+            background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+            border: none;
+            color: white;
+            padding: 15px 35px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 5px solid transparent;
+            letter-spacing: 0.03em;
+            user-select: none;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+        }
+
+        .logout-button:hover {
+            background: linear-gradient(135deg, #db2777 0%, #be185d 100%);
+            border-left: 5px solid #f59e0b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(236, 72, 153, 0.5);
+        }
+
+        /* Scrollbar for main content */
+        main.content-area::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        main.content-area::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #14b8a6, #06b6d4);
+            border-radius: 4px;
+            animation: gradientShift 3s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        main.content-area::-webkit-scrollbar-track {
+            background-color: rgba(20, 184, 166, 0.1);
+        }
+
+        /* Advanced animations for admin */
+        @keyframes slideInLeftAdmin {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 25px rgba(245, 158, 11, 0.6);
+            }
+        }
+
+        @keyframes slideInUpAdmin {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        aside.sidebar button {
+            animation: slideInLeftAdmin 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        aside.sidebar button:nth-child(2) { animation-delay: 0.1s; }
+        aside.sidebar button:nth-child(3) { animation-delay: 0.15s; }
+        aside.sidebar button:nth-child(4) { animation-delay: 0.2s; }
+        aside.sidebar button:nth-child(5) { animation-delay: 0.25s; }
+        aside.sidebar button:nth-child(6) { animation-delay: 0.3s; }
+        aside.sidebar button:nth-child(7) { animation-delay: 0.35s; }
+        aside.sidebar button:nth-child(8) { animation-delay: 0.4s; }
+
+        .data-list table {
+            animation: slideInUpAdmin 0.5s ease-out;
+        }
+
+        .data-list tr {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .data-list tr:hover {
+            background-color: rgba(245, 158, 11, 0.08);
+            transform: translateX(5px);
+        }
+
+        .data-list tr.selected {
+            background-color: rgba(20, 184, 166, 0.10);
+            outline: 2px solid rgba(20, 184, 166, 0.35);
+        }
+
+        .admin-toast {
+            margin: 12px 0;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            display: none;
+        }
+
+        .admin-toast.success {
+            display: block;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            color: #065f46;
+        }
+
+        .admin-toast.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            color: #7f1d1d;
+        }
+
+        .admin-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: 20000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .admin-modal.open { display: flex; }
+
+        .admin-modal-card {
+            width: 100%;
+            max-width: 520px;
+            background: #fff;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+            text-align: left;
+        }
+
+        .admin-form-row {
+            display: grid;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .admin-form-row input,
+        .admin-form-row select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid rgba(15, 23, 42, 0.15);
+            border-radius: 10px;
+            outline: none;
+        }
+
+        .admin-form-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 14px;
+        }
+
+        .admin-form-actions button {
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-secondary { background: #e5e7eb; color: #111827; }
+        .btn-primary { background: #14b8a6; color: #fff; }
+
+        /* Hide/show content sections depending on active class */
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* Statistics Dashboard Styles */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-card.blue { border-left-color: #3b82f6; }
+        .stat-card.green { border-left-color: #10b981; }
+        .stat-card.orange { border-left-color: #f59e0b; }
+        .stat-card.red { border-left-color: #ef4444; }
+        .stat-card.purple { border-left-color: #a855f7; }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+        }
+
+        .stat-card.blue .stat-icon { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .stat-card.green .stat-icon { background: linear-gradient(135deg, #10b981, #059669); }
+        .stat-card.orange .stat-icon { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .stat-card.red .stat-icon { background: linear-gradient(135deg, #ef4444, #dc2626); }
+        .stat-card.purple .stat-icon { background: linear-gradient(135deg, #a855f7, #9333ea); }
+
+        .stat-info {
+            flex: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .chart-card h3 {
+            margin: 0 0 20px 0;
+            color: #0f172a;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chart-card h3 i {
+            color: #14b8a6;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        .stats-refresh-btn {
+            background: linear-gradient(135deg, #14b8a6, #06b6d4);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .stats-refresh-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(20, 184, 166, 0.4);
+        }
+
+        .stats-refresh-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .stats-refresh-btn:hover i {
+            transform: rotate(180deg);
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #14b8a6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <aside class="sidebar" role="navigation" aria-label="Sidebar menu">
+            <h2>Quản lý</h2>
+            <button class="menu-btn active" data-content="user-management">Quản lý người dùng</button>
+            <button class="menu-btn" data-content="news-management">Quản lý tin tức</button>
+            <button class="menu-btn" data-content="activity-management">Quản lý hoạt động</button>
+            <button class="menu-btn" data-content="bird-management">Quản lý loài chim</button>
+            <button class="menu-btn" data-content="model-management">Quản lý mô hình</button>
+            <button class="menu-btn" data-content="stats-management">Quản lý thống kê</button>
+            <button class="menu-btn" data-content="feedback-management">Quản lý báo cáo phản hồi</button>
+            <button id="logout-sidebar-btn" class="logout-button">Đăng xuất</button>
+        </aside>
+        <main class="content-area" role="main" aria-live="polite">
+            <div class="banner">
+                <img src="{{ url_for('static', filename='images/logo/logo.jpg') }}" alt="Logo VQG Xuân Thủy">
+                <span id="banner-title">Quản lý người dùng</span>
+            </div>
+
+            <section id="user-management" class="content-section active">
+                <div class="controls">
+                    <button id="add-user-btn">Thêm tài khoản</button>
+                    <button id="edit-user-btn">Sửa tài khoản</button>
+                    <button id="delete-user-btn">Xóa tài khoản</button>
+                </div>
+
+                <div id="user-toast" class="admin-toast" role="status" aria-live="polite"></div>
+
+                <div class="data-list">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tên người dùng</th>
+                                <th>Email</th>
+                                <th>Vai trò</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div id="user-modal" class="admin-modal" aria-hidden="true">
+                <div class="admin-modal-card" role="dialog" aria-modal="true" aria-labelledby="user-modal-title">
+                    <h3 id="user-modal-title" style="margin-bottom: 6px;">Thêm/Sửa người dùng</h3>
+                    <div id="user-modal-sub" style="opacity:0.8; font-size:0.95rem;"></div>
+
+                    <form id="user-form">
+                        <input type="hidden" id="user-id" />
+
+                        <div class="admin-form-row">
+                            <label for="user-username">Tên đăng nhập</label>
+                            <input id="user-username" type="text" autocomplete="off" required />
+                        </div>
+
+                        <div class="admin-form-row">
+                            <label for="user-email">Email</label>
+                            <input id="user-email" type="email" autocomplete="off" required />
+                        </div>
+
+                        <div class="admin-form-row">
+                            <label for="user-role">Vai trò</label>
+                            <select id="user-role" required>
+                                <option value="user">Người dùng</option>
+                                <option value="admin">Quản trị viên</option>
+                            </select>
+                        </div>
+
+                        <div class="admin-form-row">
+                            <label for="user-password">Mật khẩu (để trống nếu không đổi)</label>
+                            <input id="user-password" type="password" autocomplete="new-password" />
+                        </div>
+
+                        <div class="admin-form-actions">
+                            <button type="button" id="user-cancel" class="btn-secondary">Hủy</button>
+                            <button type="submit" id="user-submit" class="btn-primary">Lưu</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <section id="news-management" class="content-section">
+                <div class="controls">
+                    <button id="add-news-btn">Thêm tin tức</button>
+                    <button id="edit-news-btn">Sửa tin tức</button>
+                    <button id="delete-news-btn">Xóa tin tức</button>
+                </div>
+                <div id="news-toast" class="admin-toast" role="status" aria-live="polite"></div>
+                <div class="data-list">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tiêu đề</th>
+                                <th>Ngày tạo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="news-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="activity-management" class="content-section">
+                <div class="controls">
+                    <button id="add-activity-btn">Thêm hoạt động</button>
+                    <button id="edit-activity-btn">Sửa hoạt động</button>
+                    <button id="delete-activity-btn">Xóa hoạt động</button>
+                </div>
+                <div id="activities-toast" class="admin-toast" role="status" aria-live="polite"></div>
+                <div class="data-list">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tiêu đề</th>
+                                <th>Danh mục</th>
+                                <th>Ngày tạo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activities-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="bird-management" class="content-section">
+                <div class="controls">
+                    <button id="add-bird-btn">Thêm loài chim</button>
+                    <button id="edit-bird-btn">Sửa loài chim</button>
+                    <button id="delete-bird-btn">Xóa loài chim</button>
+                </div>
+                <div id="birds-toast" class="admin-toast" role="status" aria-live="polite"></div>
+                <div class="data-list">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tên loài (VN)</th>
+                                <th>Tên loài (EN)</th>
+                                <th>Tên khoa học</th>
+                                <th>Sẵn sàng nhận diện</th>
+                            </tr>
+                        </thead>
+                        <tbody id="birds-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- NEWS MODAL -->
+            <div id="news-modal" class="admin-modal" aria-hidden="true">
+                <div class="admin-modal-card" role="dialog" aria-modal="true" aria-labelledby="news-modal-title">
+                    <h3 id="news-modal-title" style="margin-bottom: 6px;">Thêm/Sửa tin tức</h3>
+                    <div id="news-modal-sub" style="opacity:0.8; font-size:0.95rem;"></div>
+                    <form id="news-form">
+                        <input type="hidden" id="news-id" />
+                        <div class="admin-form-row">
+                            <label for="news-title">Tiêu đề</label>
+                            <input id="news-title" type="text" required />
+                        </div>
+                        <div class="admin-form-row">
+                            <label for="news-image">Ảnh (URL)</label>
+                            <input id="news-image" type="text" />
+                        </div>
+                        <div class="admin-form-row">
+                            <label for="news-content">Nội dung</label>
+                            <textarea id="news-content" rows="8" style="width:100%; padding:10px 12px; border:1px solid rgba(15, 23, 42, 0.15); border-radius:10px; outline:none; resize:vertical;" required></textarea>
+                        </div>
+                        <div class="admin-form-actions">
+                            <button type="button" id="news-cancel" class="btn-secondary">Hủy</button>
+                            <button type="submit" class="btn-primary">Lưu</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ACTIVITIES MODAL -->
+            <div id="activities-modal" class="admin-modal" aria-hidden="true">
+                <div class="admin-modal-card" role="dialog" aria-modal="true" aria-labelledby="activities-modal-title">
+                    <h3 id="activities-modal-title" style="margin-bottom: 6px;">Thêm/Sửa hoạt động</h3>
+                    <div id="activities-modal-sub" style="opacity:0.8; font-size:0.95rem;"></div>
+                    <form id="activities-form">
+                        <input type="hidden" id="activity-id" />
+                        <div class="admin-form-row">
+                            <label for="activity-title">Tiêu đề</label>
+                            <input id="activity-title" type="text" required />
+                        </div>
+                        <div class="admin-form-row">
+                            <label for="activity-category">Danh mục</label>
+                            <select id="activity-category" required>
+                                <option value="research">Nghiên cứu</option>
+                                <option value="conservation">Bảo tồn</option>
+                                <option value="environment">Môi trường</option>
+                                <option value="tourism">Du lịch</option>
+                            </select>
+                        </div>
+                        <div class="admin-form-row">
+                            <label for="activity-icon">Icon (emoji, tuỳ chọn)</label>
+                            <input id="activity-icon" type="text" />
+                        </div>
+                        <div class="admin-form-row">
+                            <label for="activity-image">Ảnh (URL)</label>
+                            <input id="activity-image" type="text" />
+                        </div>
+                        <div class="admin-form-row">
+                            <label for="activity-description">Mô tả</label>
+                            <textarea id="activity-description" rows="6" style="width:100%; padding:10px 12px; border:1px solid rgba(15, 23, 42, 0.15); border-radius:10px; outline:none; resize:vertical;" required></textarea>
+                        </div>
+                        <div class="admin-form-actions">
+                            <button type="button" id="activity-cancel" class="btn-secondary">Hủy</button>
+                            <button type="submit" class="btn-primary">Lưu</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- BIRDS MODAL -->
+            <div id="birds-modal" class="admin-modal" aria-hidden="true">
+                <div class="admin-modal-card" role="dialog" aria-modal="true" aria-labelledby="birds-modal-title">
+                    <h3 id="birds-modal-title" style="margin-bottom: 6px;">Thêm/Sửa loài chim</h3>
+                    <div id="birds-modal-sub" style="opacity:0.8; font-size:0.95rem;"></div>
+                    <form id="birds-form">
+                        <input type="hidden" id="bird-id" />
+
+                        <div class="admin-form-row">
+                            <label for="bird-name-vi">Tên loài (VN)</label>
+                            <input id="bird-name-vi" type="text" required />
+                        </div>
+                        <div class="admin-form-row">
+                            <label for="bird-name-en">Tên loài (EN)</label>
+                            <input id="bird-name-en" type="text" required />
+                        </div>
+                        <div class="admin-form-row">
+                            <label for="bird-name-sci">Tên khoa học</label>
+                            <input id="bird-name-sci" type="text" required />
+                        </div>
+                        <div class="admin-form-row">
+                            <label for="bird-image">Ảnh (URL)</label>
+                            <input id="bird-image" type="text" />
+                        </div>
+                        <div class="admin-form-row">
+                            <label for="bird-conservation">Tình trạng bảo tồn</label>
+                            <input id="bird-conservation" type="text" placeholder="LC/NT/VU/EN/CR" />
+                        </div>
+                        <div class="admin-form-row">
+                            <label for="bird-rarity">Độ hiếm</label>
+                            <input id="bird-rarity" type="text" placeholder="common/rare/endangered" />
+                        </div>
+                        <div class="admin-form-row" style="grid-template-columns: 1fr;">
+                            <label style="display:flex; align-items:center; gap:10px;">
+                                <input id="bird-ready" type="checkbox" style="width:auto;" />
+                                Sẵn sàng nhận diện
+                            </label>
+                        </div>
+                        <div class="admin-form-row">
+                            <label for="bird-training-count">Số ảnh training</label>
+                            <input id="bird-training-count" type="number" min="0" step="1" />
+                        </div>
+                        <div class="admin-form-row">
+                            <label for="bird-description">Mô tả</label>
+                            <textarea id="bird-description" rows="5" style="width:100%; padding:10px 12px; border:1px solid rgba(15, 23, 42, 0.15); border-radius:10px; outline:none; resize:vertical;"></textarea>
+                        </div>
+                        <div class="admin-form-actions">
+                            <button type="button" id="bird-cancel" class="btn-secondary">Hủy</button>
+                            <button type="submit" class="btn-primary">Lưu</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <section id="model-management" class="content-section">
+                <h1>Quản lý mô hình</h1>
+                <div class="controls">
+                    <button id="add-model-btn">Thêm mô hình</button>
+                    <button id="edit-model-btn">Sửa mô hình</button>
+                    <button id="delete-model-btn">Xóa mô hình</button>
+                </div>
+                <div id="models-toast" class="admin-toast" role="status" aria-live="polite"></div>
+                <div class="data-list">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tên mô hình</th>
+                                <th>Phiên bản</th>
+                                <th>Accuracy</th>
+                                <th>Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody id="models-table-body"></tbody>
+                    </table>
+                </div>
+                <!-- Modal for model details -->
+                <div id="model-modal" class="admin-modal" aria-hidden="true">
+                    <div class="admin-modal-card" role="dialog" aria-modal="true" aria-labelledby="model-modal-title">
+                        <h3 id="model-modal-title" style="margin-bottom: 6px;">Chi tiết mô hình</h3>
+                        <div id="model-modal-sub" style="opacity:0.8; font-size:0.95rem;"></div>
+                        <form id="model-form">
+                            <input type="hidden" id="model-id" />
+                            <div class="admin-form-row">
+                                <label for="model-name">Tên mô hình</label>
+                                <input id="model-name" type="text" required />
+                            </div>
+                            <div class="admin-form-row">
+                                <label for="model-version">Phiên bản</label>
+                                <input id="model-version" type="text" required />
+                            </div>
+                            <div class="admin-form-row">
+                                <label for="model-accuracy">Accuracy</label>
+                                <input id="model-accuracy" type="number" min="0" max="1" step="0.0001" />
+                            </div>
+                            <div class="admin-form-row">
+                                <label for="model-file-path">Trọng số (Weights file)</label>
+                                <input id="model-file-path" type="text" />
+                            </div>
+                            <div class="admin-form-row">
+                                <label for="model-description">Mô tả</label>
+                                <textarea id="model-description" rows="3" style="width:100%; padding:10px 12px; border:1px solid rgba(15, 23, 42, 0.15); border-radius:10px; outline:none; resize:vertical;"></textarea>
+                            </div>
+                            <div class="admin-form-row">
+                                <label for="model-is-active">Đang sử dụng</label>
+                                <input id="model-is-active" type="checkbox" style="width:auto;" />
+                            </div>
+                            <div class="admin-form-row">
+                                <label>Thông tin tập dữ liệu</label>
+                                <div id="model-dataset-info" style="background:#f1f5f9; border-radius:8px; padding:8px 12px; font-size:0.97em;"></div>
+                            </div>
+                            <div class="admin-form-actions">
+                                <button type="button" id="model-cancel" class="btn-secondary">Đóng</button>
+                                <button type="submit" class="btn-primary">Lưu</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <section id="stats-management" class="content-section">
+                <button class="stats-refresh-btn" onclick="loadStatistics()">
+                    <i class="fas fa-sync-alt"></i>
+                    Làm mới dữ liệu
+                </button>
+
+                <!-- Statistics Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card blue">
+                        <div class="stat-icon">
+                            <i class="fas fa-dove"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-label">Tổng số loài chim</div>
+                            <div class="stat-value" id="stat-total-species">0</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card green">
+                        <div class="stat-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-label">Lượt nhận diện</div>
+                            <div class="stat-value" id="stat-total-recognitions">0</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card orange">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-label">Người dùng</div>
+                            <div class="stat-value" id="stat-total-users">0</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card red">
+                        <div class="stat-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-label">Loài nguy cấp</div>
+                            <div class="stat-value" id="stat-endangered-species">0</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card purple">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-label">Nhận diện 7 ngày</div>
+                            <div class="stat-value" id="stat-recent-recognitions">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-pie"></i> Phân bố theo độ hiếm</h3>
+                        <div class="chart-container">
+                            <canvas id="rarityChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-bar"></i> Phân bố theo tình trạng bảo tồn</h3>
+                        <div class="chart-container">
+                            <canvas id="conservationChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3><i class="fas fa-trophy"></i> Top 10 loài được nhận diện nhiều nhất</h3>
+                        <div class="chart-container">
+                            <canvas id="topSpeciesChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3><i class="fas fa-calendar-alt"></i> Phân bố theo mùa</h3>
+                        <div class="chart-container">
+                            <canvas id="seasonChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card" style="grid-column: span 2;">
+                        <h3><i class="fas fa-chart-area"></i> Tóm tắt nhận diện hệ thống</h3>
+                        <div class="chart-container">
+                            <canvas id="recognitionSummaryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="feedback-management" class="content-section">
+                <!-- Tabs for switching between Reports and Feedback -->
+                <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                    <button id="tab-reports-btn" class="stats-refresh-btn" style="background: linear-gradient(135deg, #ef4444, #dc2626);" onclick="switchFeedbackTab('reports')">
+                        <i class="fas fa-exclamation-circle"></i>
+                        Báo cáo kết quả sai
+                    </button>
+                    <button id="tab-feedback-btn" class="stats-refresh-btn" style="background: linear-gradient(135deg, #3b82f6, #2563eb);" onclick="switchFeedbackTab('feedback')">
+                        <i class="fas fa-comments"></i>
+                        Phản hồi liên hệ
+                    </button>
+                </div>
+
+                <!-- Misidentification Reports Section -->
+                <div id="reports-section">
+                    <div class="controls">
+                        <button onclick="viewReportDetail()">Xem chi tiết</button>
+                        <button onclick="resolveReport()">Đánh dấu đã xử lý</button>
+                        <button onclick="rejectReport()">Từ chối</button>
+                        <button onclick="refreshReports()">Làm mới</button>
+                    </div>
+
+                    <div id="reports-toast" class="admin-toast" role="status" aria-live="polite"></div>
+
+                    <div class="data-list">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Người dùng</th>
+                                    <th>Loài nhận diện</th>
+                                    <th>Nội dung báo cáo</th>
+                                    <th>Trạng thái</th>
+                                    <th>Ngày báo cáo</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reports-table-body">
+                                <tr>
+                                    <td colspan="6" style="text-align:center; padding: 20px;">
+                                        Đang tải dữ liệu...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- User Feedback Section -->
+                <div id="feedback-section" style="display:none;">
+                    <div class="controls">
+                        <button onclick="viewFeedbackDetail()">Xem chi tiết</button>
+                        <button onclick="resolveFeedback()">Đánh dấu đã xử lý</button>
+                        <button onclick="refreshFeedback()">Làm mới</button>
+                    </div>
+
+                    <div id="feedback-toast" class="admin-toast" role="status" aria-live="polite"></div>
+
+                    <div class="data-list">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Tên</th>
+                                    <th>Email</th>
+                                    <th>Nội dung</th>
+                                    <th>Trạng thái</th>
+                                    <th>Ngày gửi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="feedback-table-body">
+                                <tr>
+                                    <td colspan="6" style="text-align:center; padding: 20px;">
+                                        Đang tải dữ liệu...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Report Detail Modal -->
+                <div id="report-modal" class="admin-modal" aria-hidden="true">
+                    <div class="admin-modal-card" role="dialog" aria-modal="true" style="max-width: 700px;">
+                        <h3>Chi tiết báo cáo</h3>
+                        <div id="report-detail-content" style="margin: 20px 0; max-height: 60vh; overflow-y: auto;">
+                            <!-- Content will be loaded here -->
+                        </div>
+                        <div class="admin-form-row">
+                            <label for="report-admin-note">Ghi chú xử lý</label>
+                            <textarea id="report-admin-note" rows="4" style="width:100%; padding:10px; border:1px solid #ccc; border-radius:5px;"></textarea>
+                        </div>
+                        <div class="admin-form-actions">
+                            <button type="button" onclick="closeReportModal()" class="btn-secondary">Đóng</button>
+                            <button type="button" onclick="saveReportNote()" class="btn-primary">Lưu ghi chú</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback Detail Modal -->
+                <div id="feedback-modal" class="admin-modal" aria-hidden="true">
+                    <div class="admin-modal-card" role="dialog" aria-modal="true" style="max-width: 700px;">
+                        <h3>Chi tiết phản hồi</h3>
+                        <div id="feedback-detail-content" style="margin: 20px 0; max-height: 60vh; overflow-y: auto;">
+                            <!-- Content will be loaded here -->
+                        </div>
+                        <div class="admin-form-row">
+                            <label for="feedback-admin-note">Ghi chú xử lý</label>
+                            <textarea id="feedback-admin-note" rows="4" style="width:100%; padding:10px; border:1px solid #ccc; border-radius:5px;"></textarea>
+                        </div>
+                        <div class="admin-form-actions">
+                            <button type="button" onclick="closeFeedbackModal()" class="btn-secondary">Đóng</button>
+                            <button type="button" onclick="saveFeedbackNote()" class="btn-primary">Lưu ghi chú</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Sidebar menu switching and banner title update
+        const menuButtons = document.querySelectorAll('.menu-btn');
+        const contentSections = document.querySelectorAll('.content-section');
+        const bannerTitle = document.getElementById('banner-title');
+
+        const sectionTitles = {
+            'user-management': 'Quản lý người dùng',
+            'news-management': 'Quản lý tin tức',
+            'activity-management': 'Quản lý hoạt động',
+            'bird-management': 'Quản lý loài chim',
+            'model-management': 'Quản lý mô hình',
+            'stats-management': 'Quản lý thống kê',
+            'feedback-management': 'Quản lý báo cáo phản hồi'
+        };
+
+        menuButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active from all buttons
+                menuButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active to clicked button
+                button.classList.add('active');
+                // Hide all content sections
+                contentSections.forEach(section => section.classList.remove('active'));
+                // Show content section matching data-content
+                const contentId = button.getAttribute('data-content');
+                const activeSection = document.getElementById(contentId);
+                if (activeSection) {
+                    activeSection.classList.add('active');
+                }
+                // Update banner title
+                bannerTitle.textContent = sectionTitles[contentId] || 'Trang Quản Trị Admin';
+            });
+        });
+
+        // Logout button in sidebar
+        document.getElementById('logout-sidebar-btn').addEventListener('click', async () => {
+            try {
+                const response = await fetch('/auth/logout', { method: 'POST' });
+                if (response.ok) {
+                    localStorage.removeItem('user');
+                    window.location.href = '/';
+                } else {
+                    alert('Đăng xuất không thành công, vui lòng thử lại.');
+                }
+            } catch (e) {
+                alert('Lỗi mạng, vui lòng thử lại.');
+            }
+        });
+
+        // =============================
+        // MODELS MANAGEMENT (CRUD)
+        // =============================
+        const modelsTableBody = document.getElementById('models-table-body');
+        const modelsToast = document.getElementById('models-toast');
+        const addModelBtn = document.getElementById('add-model-btn');
+        const editModelBtn = document.getElementById('edit-model-btn');
+        const deleteModelBtn = document.getElementById('delete-model-btn');
+
+        const modelModal = document.getElementById('model-modal');
+        const modelForm = document.getElementById('model-form');
+        const modelModalTitle = document.getElementById('model-modal-title');
+        const modelModalSub = document.getElementById('model-modal-sub');
+        const modelCancelBtn = document.getElementById('model-cancel');
+
+        const modelIdInput = document.getElementById('model-id');
+        const modelNameInput = document.getElementById('model-name');
+        const modelVersionInput = document.getElementById('model-version');
+        const modelAccuracyInput = document.getElementById('model-accuracy');
+        const modelFilePathInput = document.getElementById('model-file-path');
+        const modelDescriptionInput = document.getElementById('model-description');
+        const modelIsActiveInput = document.getElementById('model-is-active');
+        const modelDatasetInfoDiv = document.getElementById('model-dataset-info');
+
+        let selectedModelId = null;
+        let cachedModels = [];
+
+        function showModelsToast(type, message) {
+            modelsToast.className = 'admin-toast ' + (type === 'success' ? 'success' : 'error');
+            modelsToast.textContent = message;
+            modelsToast.style.display = 'block';
+            window.clearTimeout(modelsToast._t);
+            modelsToast._t = window.setTimeout(() => { modelsToast.style.display = 'none'; }, 4000);
+        }
+
+        function openModelModal(mode, item) {
+            modelModal.classList.add('open');
+            modelModal.setAttribute('aria-hidden', 'false');
+            if (mode === 'create') {
+                modelModalTitle.textContent = 'Thêm mô hình';
+                modelModalSub.textContent = 'Nhập thông tin mô hình mới.';
+                modelIdInput.value = '';
+                modelNameInput.value = '';
+                modelVersionInput.value = '';
+                modelAccuracyInput.value = '';
+                modelFilePathInput.value = '';
+                modelDescriptionInput.value = '';
+                modelIsActiveInput.checked = false;
+                modelDatasetInfoDiv.innerHTML = '';
+            } else {
+                modelModalTitle.textContent = 'Chi tiết mô hình';
+                modelModalSub.textContent = 'Xem và chỉnh sửa thông tin mô hình.';
+                modelIdInput.value = String(item.id);
+                modelNameInput.value = item.name || '';
+                modelVersionInput.value = item.version || '';
+                modelAccuracyInput.value = item.accuracy || '';
+                modelFilePathInput.value = item.file_path || '';
+                modelDescriptionInput.value = item.description || '';
+                modelIsActiveInput.checked = !!item.is_active;
+
+                if (item.dataset_info) {
+                    const di = item.dataset_info || {};
+                    const parts = [];
+                    if (di.images_total != null && di.classes != null) {
+                        const per = di.images_per_class != null ? `, ${di.images_per_class} ảnh/loài` : '';
+                        parts.push(`<b>Tổng:</b> ${di.images_total} ảnh (${di.classes} loài${per})`);
+                    }
+                    if (di.train != null || di.val != null || di.test != null) {
+                        parts.push(`<b>Train:</b> ${di.train ?? 0} ảnh<br><b>Val:</b> ${di.val ?? 0} ảnh<br><b>Test:</b> ${di.test ?? 0} ảnh`);
+                    }
+                    modelDatasetInfoDiv.innerHTML = parts.length ? parts.join('<br>') : '<i>Không có thông tin tập dữ liệu</i>';
+                } else {
+                    modelDatasetInfoDiv.innerHTML = '<i>Không có thông tin tập dữ liệu</i>';
+                }
+            }
+            modelNameInput.focus();
+        }
+
+        function closeModelModal() {
+            modelModal.classList.remove('open');
+            modelModal.setAttribute('aria-hidden', 'true');
+        }
+
+        modelCancelBtn.addEventListener('click', closeModelModal);
+        modelModal.addEventListener('click', (e) => { if (e.target === modelModal) closeModelModal(); });
+
+        function renderModels(items) {
+            modelsTableBody.innerHTML = '';
+            if (!items.length) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = '<td colspan="5" style="text-align:center; padding: 16px; opacity:0.8;">Chưa có mô hình</td>';
+                modelsTableBody.appendChild(tr);
+                return;
+            }
+
+            items.forEach(m => {
+                const tr = document.createElement('tr');
+                tr.dataset.modelId = String(m.id);
+                tr.innerHTML = `
+                    <td>${m.id}</td>
+                    <td>${(m.name || '').replace(/</g,'&lt;')}</td>
+                    <td>${m.version || ''}</td>
+                    <td>${m.accuracy != null ? m.accuracy : ''}</td>
+                    <td>${m.is_active ? 'Đang sử dụng' : 'Không'}</td>
+                `;
+                tr.addEventListener('click', () => {
+                    document.querySelectorAll('#models-table-body tr').forEach(r => r.classList.remove('selected'));
+                    tr.classList.add('selected');
+                    selectedModelId = m.id;
+                    openModelModal('edit', m);
+                });
+                modelsTableBody.appendChild(tr);
+            });
+        }
+
+        async function fetchModels() {
+            selectedModelId = null;
+            try {
+                const res = await fetch('/api/admin/ai-models');
+                const data = await res.json();
+                if (!res.ok || !data.success) throw new Error(data.message || 'Không tải được mô hình');
+                cachedModels = Array.isArray(data.models) ? data.models : [];
+                renderModels(cachedModels);
+            } catch (err) {
+                renderModels([]);
+                showModelsToast('error', err.message || 'Lỗi tải mô hình');
+            }
+        }
+
+        addModelBtn.addEventListener('click', () => openModelModal('create'));
+        editModelBtn.addEventListener('click', () => {
+            if (!selectedModelId) return showModelsToast('error', 'Vui lòng chọn 1 mô hình trong bảng');
+            const item = cachedModels.find(x => Number(x.id) === Number(selectedModelId));
+            if (!item) return showModelsToast('error', 'Không tìm thấy mô hình đã chọn');
+            openModelModal('edit', item);
+        });
+        deleteModelBtn.addEventListener('click', async () => {
+            if (!selectedModelId) return showModelsToast('error', 'Vui lòng chọn 1 mô hình trong bảng');
+            const item = cachedModels.find(x => Number(x.id) === Number(selectedModelId));
+            const name = item?.name || ('ID ' + selectedModelId);
+            if (!confirm(`Xóa mô hình "${name}"?`)) return;
+            try {
+                const res = await fetch(`/api/admin/ai-models/${selectedModelId}`, { method: 'DELETE' });
+                const data = await res.json();
+                if (!res.ok || !data.success) throw new Error(data.message || 'Xóa thất bại');
+                showModelsToast('success', data.message || 'Xóa thành công');
+                await fetchModels();
+            } catch (err) {
+                showModelsToast('error', err.message || 'Xóa thất bại');
+            }
+        });
+        modelForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                name: modelNameInput.value.trim(),
+                version: modelVersionInput.value.trim(),
+                accuracy: modelAccuracyInput.value,
+                file_path: modelFilePathInput.value.trim(),
+                description: modelDescriptionInput.value.trim(),
+                is_active: modelIsActiveInput.checked
+            };
+            const id = modelIdInput.value ? Number(modelIdInput.value) : null;
+            const method = id ? 'PUT' : 'POST';
+            const url = id ? `/api/admin/ai-models/${id}` : '/api/admin/ai-models';
+            try {
+                const res = await fetch(url, {
+                    method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) throw new Error(data.message || 'Lưu thất bại');
+                showModelsToast('success', data.message || 'Lưu thành công');
+                closeModelModal();
+                await fetchModels();
+            } catch (err) {
+                showModelsToast('error', err.message || 'Lưu thất bại');
+            }
+        });
+
+        // =============================
+        // USER MANAGEMENT (CRUD)
+        // =============================
+        const usersTableBody = document.getElementById('users-table-body');
+        const userToast = document.getElementById('user-toast');
+        const addUserBtn = document.getElementById('add-user-btn');
+        const editUserBtn = document.getElementById('edit-user-btn');
+        const deleteUserBtn = document.getElementById('delete-user-btn');
+
+        const userModal = document.getElementById('user-modal');
+        const userForm = document.getElementById('user-form');
+        const userModalTitle = document.getElementById('user-modal-title');
+        const userModalSub = document.getElementById('user-modal-sub');
+        const userCancelBtn = document.getElementById('user-cancel');
+
+        const userIdInput = document.getElementById('user-id');
+        const usernameInput = document.getElementById('user-username');
+        const emailInput = document.getElementById('user-email');
+        const roleInput = document.getElementById('user-role');
+        const passwordInput = document.getElementById('user-password');
+
+        let selectedUserId = null;
+        let cachedUsers = [];
+
+        function showToast(type, message) {
+            userToast.className = 'admin-toast ' + (type === 'success' ? 'success' : 'error');
+            userToast.textContent = message;
+            userToast.style.display = 'block';
+            window.clearTimeout(userToast._t);
+            userToast._t = window.setTimeout(() => {
+                userToast.style.display = 'none';
+            }, 4000);
+        }
+
+        function openUserModal(mode, user) {
+            userModal.classList.add('open');
+            userModal.setAttribute('aria-hidden', 'false');
+            passwordInput.value = '';
+
+            if (mode === 'create') {
+                userModalTitle.textContent = 'Thêm người dùng';
+                userModalSub.textContent = 'Nhập thông tin tài khoản mới.';
+                userIdInput.value = '';
+                usernameInput.value = '';
+                emailInput.value = '';
+                roleInput.value = 'user';
+            } else {
+                userModalTitle.textContent = 'Sửa người dùng';
+                userModalSub.textContent = 'Cập nhật thông tin (mật khẩu có thể để trống).';
+                userIdInput.value = String(user.id);
+                usernameInput.value = user.username || '';
+                emailInput.value = user.email || '';
+                roleInput.value = (user.role || 'user');
+            }
+            usernameInput.focus();
+        }
+
+        function closeUserModal() {
+            userModal.classList.remove('open');
+            userModal.setAttribute('aria-hidden', 'true');
+        }
+
+        userCancelBtn.addEventListener('click', closeUserModal);
+        userModal.addEventListener('click', (e) => {
+            if (e.target === userModal) closeUserModal();
+        });
+
+        async function fetchUsers() {
+            selectedUserId = null;
+            try {
+                const res = await fetch('/api/admin/users');
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    throw new Error(data.message || 'Không tải được danh sách người dùng');
+                }
+                cachedUsers = Array.isArray(data.users) ? data.users : [];
+                renderUsers(cachedUsers);
+            } catch (err) {
+                renderUsers([]);
+                showToast('error', err.message || 'Lỗi tải người dùng');
+            }
+        }
+
+        function roleLabel(role) {
+            return role === 'admin' ? 'Quản trị viên' : 'Người dùng';
+        }
+
+        function renderUsers(users) {
+            usersTableBody.innerHTML = '';
+            if (!users.length) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = '<td colspan="4" style="text-align:center; padding: 16px; opacity:0.8;">Chưa có người dùng</td>';
+                usersTableBody.appendChild(tr);
+                return;
+            }
+
+            users.forEach(u => {
+                const tr = document.createElement('tr');
+                tr.dataset.userId = String(u.id);
+                tr.innerHTML = `
+                    <td>${u.id}</td>
+                    <td>${(u.username || '').replace(/</g,'&lt;')}</td>
+                    <td>${(u.email || '').replace(/</g,'&lt;')}</td>
+                    <td>${roleLabel(u.role)}</td>
+                `;
+                tr.addEventListener('click', () => {
+                    document.querySelectorAll('#users-table-body tr').forEach(r => r.classList.remove('selected'));
+                    tr.classList.add('selected');
+                    selectedUserId = u.id;
+                });
+                usersTableBody.appendChild(tr);
+            });
+        }
+
+        addUserBtn.addEventListener('click', () => openUserModal('create'));
+
+        editUserBtn.addEventListener('click', () => {
+            if (!selectedUserId) {
+                showToast('error', 'Vui lòng chọn 1 người dùng trong bảng');
+                return;
+            }
+            const user = cachedUsers.find(x => Number(x.id) === Number(selectedUserId));
+            if (!user) {
+                showToast('error', 'Không tìm thấy người dùng đã chọn');
+                return;
+            }
+            openUserModal('edit', user);
+        });
+
+        deleteUserBtn.addEventListener('click', async () => {
+            if (!selectedUserId) {
+                showToast('error', 'Vui lòng chọn 1 người dùng trong bảng');
+                return;
+            }
+            const user = cachedUsers.find(x => Number(x.id) === Number(selectedUserId));
+            const name = user?.username || ('ID ' + selectedUserId);
+            if (!confirm(`Xóa người dùng "${name}"?`)) return;
+
+            try {
+                const res = await fetch(`/api/admin/users/${selectedUserId}`, { method: 'DELETE' });
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    throw new Error(data.message || 'Xóa thất bại');
+                }
+                showToast('success', data.message || 'Xóa thành công');
+                await fetchUsers();
+            } catch (err) {
+                showToast('error', err.message || 'Xóa thất bại');
+            }
+        });
+
+        userForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                username: usernameInput.value.trim(),
+                email: emailInput.value.trim(),
+                role: roleInput.value
+            };
+            const pwd = passwordInput.value;
+            if (pwd) payload.password = pwd;
+
+            const id = userIdInput.value ? Number(userIdInput.value) : null;
+            const method = id ? 'PUT' : 'POST';
+            const url = id ? `/api/admin/users/${id}` : '/api/admin/users';
+
+            try {
+                const res = await fetch(url, {
+                    method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    throw new Error(data.message || 'Lưu thất bại');
+                }
+                showToast('success', data.message || 'Lưu thành công');
+                closeUserModal();
+                await fetchUsers();
+            } catch (err) {
+                showToast('error', err.message || 'Lưu thất bại');
+            }
+        });
+
+        // Initial load
+        fetchUsers();
+
+        // =============================
+        // NEWS MANAGEMENT (CRUD)
+        // =============================
+        const newsTableBody = document.getElementById('news-table-body');
+        const newsToast = document.getElementById('news-toast');
+        const addNewsBtn = document.getElementById('add-news-btn');
+        const editNewsBtn = document.getElementById('edit-news-btn');
+        const deleteNewsBtn = document.getElementById('delete-news-btn');
+
+        const newsModal = document.getElementById('news-modal');
+        const newsForm = document.getElementById('news-form');
+        const newsModalTitle = document.getElementById('news-modal-title');
+        const newsModalSub = document.getElementById('news-modal-sub');
+        const newsCancelBtn = document.getElementById('news-cancel');
+
+        const newsIdInput = document.getElementById('news-id');
+        const newsTitleInput = document.getElementById('news-title');
+        const newsImageInput = document.getElementById('news-image');
+        const newsContentInput = document.getElementById('news-content');
+
+        let selectedNewsId = null;
+        let cachedNews = [];
+
+        function showNewsToast(type, message) {
+            newsToast.className = 'admin-toast ' + (type === 'success' ? 'success' : 'error');
+            newsToast.textContent = message;
+            newsToast.style.display = 'block';
+            window.clearTimeout(newsToast._t);
+            newsToast._t = window.setTimeout(() => { newsToast.style.display = 'none'; }, 4000);
+        }
+
+        function openNewsModal(mode, item) {
+            newsModal.classList.add('open');
+            newsModal.setAttribute('aria-hidden', 'false');
+            if (mode === 'create') {
+                newsModalTitle.textContent = 'Thêm tin tức';
+                newsModalSub.textContent = 'Nhập tiêu đề và nội dung.';
+                newsIdInput.value = '';
+                newsTitleInput.value = '';
+                newsImageInput.value = '';
+                newsContentInput.value = '';
+            } else {
+                newsModalTitle.textContent = 'Sửa tin tức';
+                newsModalSub.textContent = 'Cập nhật thông tin tin tức.';
+                newsIdInput.value = String(item.id);
+                newsTitleInput.value = item.title || '';
+                newsImageInput.value = item.image || '';
+                newsContentInput.value = item.content || '';
+            }
+            newsTitleInput.focus();
+        }
+
+        function closeNewsModal() {
+            newsModal.classList.remove('open');
+            newsModal.setAttribute('aria-hidden', 'true');
+        }
+
+        newsCancelBtn.addEventListener('click', closeNewsModal);
+        newsModal.addEventListener('click', (e) => { if (e.target === newsModal) closeNewsModal(); });
+
+        function fmtDate(iso) {
+            if (!iso) return '';
+            try { return new Date(iso).toLocaleString(); } catch { return iso; }
+        }
+
+        function renderNews(items) {
+            newsTableBody.innerHTML = '';
+            if (!items.length) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = '<td colspan="3" style="text-align:center; padding: 16px; opacity:0.8;">Chưa có tin tức</td>';
+                newsTableBody.appendChild(tr);
+                return;
+            }
+            items.forEach(n => {
+                const tr = document.createElement('tr');
+                tr.dataset.newsId = String(n.id);
+                tr.innerHTML = `
+                    <td>${n.id}</td>
+                    <td>${(n.title || '').replace(/</g,'&lt;')}</td>
+                    <td>${fmtDate(n.created_at)}</td>
+                `;
+                tr.addEventListener('click', () => {
+                    document.querySelectorAll('#news-table-body tr').forEach(r => r.classList.remove('selected'));
+                    tr.classList.add('selected');
+                    selectedNewsId = n.id;
+                });
+                newsTableBody.appendChild(tr);
+            });
+        }
+
+        async function fetchNews() {
+            selectedNewsId = null;
+            try {
+                const res = await fetch('/api/admin/news');
+                const data = await res.json();
+                if (!res.ok || !data.success) throw new Error(data.message || 'Không tải được tin tức');
+                cachedNews = Array.isArray(data.news) ? data.news : [];
+                renderNews(cachedNews);
+            } catch (err) {
+                renderNews([]);
+                showNewsToast('error', err.message || 'Lỗi tải tin tức');
+            }
+        }
+
+        addNewsBtn.addEventListener('click', () => openNewsModal('create'));
+        editNewsBtn.addEventListener('click', () => {
+            if (!selectedNewsId) return showNewsToast('error', 'Vui lòng chọn 1 tin tức trong bảng');
+            const item = cachedNews.find(x => Number(x.id) === Number(selectedNewsId));
+            if (!item) return showNewsToast('error', 'Không tìm thấy tin tức đã chọn');
+            openNewsModal('edit', item);
+        });
+        deleteNewsBtn.addEventListener('click', async () => {
+            if (!selectedNewsId) return showNewsToast('error', 'Vui lòng chọn 1 tin tức trong bảng');
+            const item = cachedNews.find(x => Number(x.id) === Number(selectedNewsId));
+            const title = item?.title || ('ID ' + selectedNewsId);
+            if (!confirm(`Xóa tin tức "${title}"?`)) return;
+            try {
+                const res = await fetch(`/api/admin/news/${selectedNewsId}`, { method: 'DELETE' });
+                const data = await res.json();
+                if (!res.ok || !data.success) throw new Error(data.message || 'Xóa thất bại');
+                showNewsToast('success', data.message || 'Xóa thành công');
+                await fetchNews();
+            } catch (err) {
+                showNewsToast('error', err.message || 'Xóa thất bại');
+            }
+        });
+        newsForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                title: newsTitleInput.value.trim(),
+                content: newsContentInput.value.trim(),
+                image: newsImageInput.value.trim()
+            };
+            const id = newsIdInput.value ? Number(newsIdInput.value) : null;
+            const method = id ? 'PUT' : 'POST';
+            const url = id ? `/api/admin/news/${id}` : '/api/admin/news';
+            try {
+                const res = await fetch(url, {
+                    method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) throw new Error(data.message || 'Lưu thất bại');
+                showNewsToast('success', data.message || 'Lưu thành công');
+                closeNewsModal();
+                await fetchNews();
+            } catch (err) {
+                showNewsToast('error', err.message || 'Lưu thất bại');
+            }
+        });
+
+        // =============================
+        // ACTIVITIES MANAGEMENT (CRUD)
+        // =============================
+        const activitiesTableBody = document.getElementById('activities-table-body');
+        const activitiesToast = document.getElementById('activities-toast');
+        const addActivityBtn = document.getElementById('add-activity-btn');
+        const editActivityBtn = document.getElementById('edit-activity-btn');
+        const deleteActivityBtn = document.getElementById('delete-activity-btn');
+
+        const activitiesModal = document.getElementById('activities-modal');
+        const activitiesForm = document.getElementById('activities-form');
+        const activitiesModalTitle = document.getElementById('activities-modal-title');
+        const activitiesModalSub = document.getElementById('activities-modal-sub');
+        const activityCancelBtn = document.getElementById('activity-cancel');
+
+        const activityIdInput = document.getElementById('activity-id');
+        const activityTitleInput = document.getElementById('activity-title');
+        const activityCategoryInput = document.getElementById('activity-category');
+        const activityIconInput = document.getElementById('activity-icon');
+        const activityImageInput = document.getElementById('activity-image');
+        const activityDescriptionInput = document.getElementById('activity-description');
+
+        let selectedActivityId = null;
+        let cachedActivities = [];
+
+        function showActivitiesToast(type, message) {
+            activitiesToast.className = 'admin-toast ' + (type === 'success' ? 'success' : 'error');
+            activitiesToast.textContent = message;
+            activitiesToast.style.display = 'block';
+            window.clearTimeout(activitiesToast._t);
+            activitiesToast._t = window.setTimeout(() => { activitiesToast.style.display = 'none'; }, 4000);
+        }
+
+        function openActivitiesModal(mode, item) {
+            activitiesModal.classList.add('open');
+            activitiesModal.setAttribute('aria-hidden', 'false');
+            if (mode === 'create') {
+                activitiesModalTitle.textContent = 'Thêm hoạt động';
+                activitiesModalSub.textContent = 'Nhập thông tin hoạt động.';
+                activityIdInput.value = '';
+                activityTitleInput.value = '';
+                activityCategoryInput.value = 'research';
+                activityIconInput.value = '';
+                activityImageInput.value = '';
+                activityDescriptionInput.value = '';
+            } else {
+                activitiesModalTitle.textContent = 'Sửa hoạt động';
+                activitiesModalSub.textContent = 'Cập nhật thông tin hoạt động.';
+                activityIdInput.value = String(item.id);
+                activityTitleInput.value = item.title || '';
+                activityCategoryInput.value = item.category || 'research';
+                activityIconInput.value = item.icon || '';
+                activityImageInput.value = item.image || '';
+                activityDescriptionInput.value = item.description || '';
+            }
+            activityTitleInput.focus();
+        }
+
+        function closeActivitiesModal() {
+            activitiesModal.classList.remove('open');
+            activitiesModal.setAttribute('aria-hidden', 'true');
+        }
+
+        activityCancelBtn.addEventListener('click', closeActivitiesModal);
+        activitiesModal.addEventListener('click', (e) => { if (e.target === activitiesModal) closeActivitiesModal(); });
+
+        function categoryLabel(value) {
+            const map = { research: 'Nghiên cứu', conservation: 'Bảo tồn', environment: 'Môi trường', tourism: 'Du lịch' };
+            return map[value] || value || '';
+        }
+
+        function renderActivities(items) {
+            activitiesTableBody.innerHTML = '';
+            if (!items.length) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = '<td colspan="4" style="text-align:center; padding: 16px; opacity:0.8;">Chưa có hoạt động</td>';
+                activitiesTableBody.appendChild(tr);
+                return;
+            }
+            items.forEach(a => {
+                const tr = document.createElement('tr');
+                tr.dataset.activityId = String(a.id);
+                tr.innerHTML = `
+                    <td>${a.id}</td>
+                    <td>${(a.title || '').replace(/</g,'&lt;')}</td>
+                    <td>${categoryLabel(a.category)}</td>
+                    <td>${fmtDate(a.created_at)}</td>
+                `;
+                tr.addEventListener('click', () => {
+                    document.querySelectorAll('#activities-table-body tr').forEach(r => r.classList.remove('selected'));
+                    tr.classList.add('selected');
+                    selectedActivityId = a.id;
+                });
+                activitiesTableBody.appendChild(tr);
+            });
+        }
+
+        async function fetchActivities() {
+            selectedActivityId = null;
+            try {
+                const res = await fetch('/api/admin/activities');
+                const data = await res.json();
+                if (!res.ok || !data.success) throw new Error(data.message || 'Không tải được hoạt động');
+                cachedActivities = Array.isArray(data.activities) ? data.activities : [];
+                renderActivities(cachedActivities);
+            } catch (err) {
+                renderActivities([]);
+                showActivitiesToast('error', err.message || 'Lỗi tải hoạt động');
+            }
+        }
+
+        addActivityBtn.addEventListener('click', () => openActivitiesModal('create'));
+        editActivityBtn.addEventListener('click', () => {
+            if (!selectedActivityId) return showActivitiesToast('error', 'Vui lòng chọn 1 hoạt động trong bảng');
+            const item = cachedActivities.find(x => Number(x.id) === Number(selectedActivityId));
+            if (!item) return showActivitiesToast('error', 'Không tìm thấy hoạt động đã chọn');
+            openActivitiesModal('edit', item);
+        });
+        deleteActivityBtn.addEventListener('click', async () => {
+            if (!selectedActivityId) return showActivitiesToast('error', 'Vui lòng chọn 1 hoạt động trong bảng');
+            const item = cachedActivities.find(x => Number(x.id) === Number(selectedActivityId));
+            const title = item?.title || ('ID ' + selectedActivityId);
+            if (!confirm(`Xóa hoạt động "${title}"?`)) return;
+            try {
+                const res = await fetch(`/api/admin/activities/${selectedActivityId}`, { method: 'DELETE' });
+                const data = await res.json();
+                if (!res.ok || !data.success) throw new Error(data.message || 'Xóa thất bại');
+                showActivitiesToast('success', data.message || 'Xóa thành công');
+                await fetchActivities();
+            } catch (err) {
+                showActivitiesToast('error', err.message || 'Xóa thất bại');
+            }
+        });
+        activitiesForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                title: activityTitleInput.value.trim(),
+                category: activityCategoryInput.value,
+                icon: activityIconInput.value.trim(),
+                image: activityImageInput.value.trim(),
+                description: activityDescriptionInput.value.trim()
+            };
+            const id = activityIdInput.value ? Number(activityIdInput.value) : null;
+            const method = id ? 'PUT' : 'POST';
+            const url = id ? `/api/admin/activities/${id}` : '/api/admin/activities';
+            try {
+                const res = await fetch(url, {
+                    method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) throw new Error(data.message || 'Lưu thất bại');
+                showActivitiesToast('success', data.message || 'Lưu thành công');
+                closeActivitiesModal();
+                await fetchActivities();
+            } catch (err) {
+                showActivitiesToast('error', err.message || 'Lưu thất bại');
+            }
+        });
+
+        // =============================
+        // BIRDS MANAGEMENT (CRUD)
+        // =============================
+        const birdsTableBody = document.getElementById('birds-table-body');
+        const birdsToast = document.getElementById('birds-toast');
+        const addBirdBtn = document.getElementById('add-bird-btn');
+        const editBirdBtn = document.getElementById('edit-bird-btn');
+        const deleteBirdBtn = document.getElementById('delete-bird-btn');
+
+        const birdsModal = document.getElementById('birds-modal');
+        const birdsForm = document.getElementById('birds-form');
+        const birdsModalTitle = document.getElementById('birds-modal-title');
+        const birdsModalSub = document.getElementById('birds-modal-sub');
+        const birdCancelBtn = document.getElementById('bird-cancel');
+
+        const birdIdInput = document.getElementById('bird-id');
+        const birdNameViInput = document.getElementById('bird-name-vi');
+        const birdNameEnInput = document.getElementById('bird-name-en');
+        const birdNameSciInput = document.getElementById('bird-name-sci');
+        const birdImageInput = document.getElementById('bird-image');
+        const birdConservationInput = document.getElementById('bird-conservation');
+        const birdRarityInput = document.getElementById('bird-rarity');
+        const birdReadyInput = document.getElementById('bird-ready');
+        const birdTrainingCountInput = document.getElementById('bird-training-count');
+        const birdDescriptionInput = document.getElementById('bird-description');
+
+        let selectedBirdId = null;
+        let cachedBirds = [];
+
+        function showBirdsToast(type, message) {
+            birdsToast.className = 'admin-toast ' + (type === 'success' ? 'success' : 'error');
+            birdsToast.textContent = message;
+            birdsToast.style.display = 'block';
+            window.clearTimeout(birdsToast._t);
+            birdsToast._t = window.setTimeout(() => { birdsToast.style.display = 'none'; }, 4000);
+        }
+
+        function openBirdsModal(mode, item) {
+            birdsModal.classList.add('open');
+            birdsModal.setAttribute('aria-hidden', 'false');
+            if (mode === 'create') {
+                birdsModalTitle.textContent = 'Thêm loài chim';
+                birdsModalSub.textContent = 'Nhập các thông tin cơ bản.';
+                birdIdInput.value = '';
+                birdNameViInput.value = '';
+                birdNameEnInput.value = '';
+                birdNameSciInput.value = '';
+                birdImageInput.value = '';
+                birdConservationInput.value = '';
+                birdRarityInput.value = '';
+                birdReadyInput.checked = false;
+                birdTrainingCountInput.value = '';
+                birdDescriptionInput.value = '';
+            } else {
+                birdsModalTitle.textContent = 'Sửa loài chim';
+                birdsModalSub.textContent = 'Cập nhật thông tin loài.';
+                birdIdInput.value = String(item.id);
+                birdNameViInput.value = item.name_vi || '';
+                birdNameEnInput.value = item.name_en || '';
+                birdNameSciInput.value = item.name_sci || '';
+                birdImageInput.value = item.image || '';
+                birdConservationInput.value = item.conservation_status || '';
+                birdRarityInput.value = item.rarity_level || '';
+                birdReadyInput.checked = !!item.ready_for_recognition;
+                birdTrainingCountInput.value = (item.training_images_count ?? '');
+                birdDescriptionInput.value = item.description || '';
+            }
+            birdNameViInput.focus();
+        }
+
+        function closeBirdsModal() {
+            birdsModal.classList.remove('open');
+            birdsModal.setAttribute('aria-hidden', 'true');
+        }
+
+        birdCancelBtn.addEventListener('click', closeBirdsModal);
+        birdsModal.addEventListener('click', (e) => { if (e.target === birdsModal) closeBirdsModal(); });
+
+        function renderBirds(items) {
+            birdsTableBody.innerHTML = '';
+            if (!items.length) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = '<td colspan="5" style="text-align:center; padding: 16px; opacity:0.8;">Chưa có loài chim</td>';
+                birdsTableBody.appendChild(tr);
+                return;
+            }
+            items.forEach(b => {
+                const tr = document.createElement('tr');
+                tr.dataset.birdId = String(b.id);
+                tr.innerHTML = `
+                    <td>${b.id}</td>
+                    <td>${(b.name_vi || '').replace(/</g,'&lt;')}</td>
+                    <td>${(b.name_en || '').replace(/</g,'&lt;')}</td>
+                    <td>${(b.name_sci || '').replace(/</g,'&lt;')}</td>
+                    <td>${b.ready_for_recognition ? 'Có' : 'Chưa'}</td>
+                `;
+                tr.addEventListener('click', () => {
+                    document.querySelectorAll('#birds-table-body tr').forEach(r => r.classList.remove('selected'));
+                    tr.classList.add('selected');
+                    selectedBirdId = b.id;
+                });
+                birdsTableBody.appendChild(tr);
+            });
+        }
+
+        async function fetchBirds() {
+            selectedBirdId = null;
+            try {
+                const res = await fetch('/api/admin/birds');
+                const data = await res.json();
+                if (!res.ok || !data.success) throw new Error(data.message || 'Không tải được loài chim');
+                cachedBirds = Array.isArray(data.birds) ? data.birds : [];
+                renderBirds(cachedBirds);
+            } catch (err) {
+                renderBirds([]);
+                showBirdsToast('error', err.message || 'Lỗi tải loài chim');
+            }
+        }
+
+        addBirdBtn.addEventListener('click', () => openBirdsModal('create'));
+        editBirdBtn.addEventListener('click', () => {
+            if (!selectedBirdId) return showBirdsToast('error', 'Vui lòng chọn 1 loài trong bảng');
+            const item = cachedBirds.find(x => Number(x.id) === Number(selectedBirdId));
+            if (!item) return showBirdsToast('error', 'Không tìm thấy loài đã chọn');
+            openBirdsModal('edit', item);
+        });
+        deleteBirdBtn.addEventListener('click', async () => {
+            if (!selectedBirdId) return showBirdsToast('error', 'Vui lòng chọn 1 loài trong bảng');
+            const item = cachedBirds.find(x => Number(x.id) === Number(selectedBirdId));
+            const title = item?.name_vi || ('ID ' + selectedBirdId);
+            if (!confirm(`Xóa loài chim "${title}"?`)) return;
+            try {
+                const res = await fetch(`/api/admin/birds/${selectedBirdId}`, { method: 'DELETE' });
+                const data = await res.json();
+                if (!res.ok || !data.success) throw new Error(data.message || 'Xóa thất bại');
+                showBirdsToast('success', data.message || 'Xóa thành công');
+                await fetchBirds();
+            } catch (err) {
+                showBirdsToast('error', err.message || 'Xóa thất bại');
+            }
+        });
+        birdsForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                name_vi: birdNameViInput.value.trim(),
+                name_en: birdNameEnInput.value.trim(),
+                name_sci: birdNameSciInput.value.trim(),
+                image: birdImageInput.value.trim(),
+                conservation_status: birdConservationInput.value.trim(),
+                rarity_level: birdRarityInput.value.trim(),
+                ready_for_recognition: birdReadyInput.checked,
+                training_images_count: birdTrainingCountInput.value,
+                description: birdDescriptionInput.value.trim()
+            };
+            const id = birdIdInput.value ? Number(birdIdInput.value) : null;
+            const method = id ? 'PUT' : 'POST';
+            const url = id ? `/api/admin/birds/${id}` : '/api/admin/birds';
+            try {
+                const res = await fetch(url, {
+                    method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) throw new Error(data.message || 'Lưu thất bại');
+                showBirdsToast('success', data.message || 'Lưu thành công');
+                closeBirdsModal();
+                await fetchBirds();
+            } catch (err) {
+                showBirdsToast('error', err.message || 'Lưu thất bại');
+            }
+        });
+
+        // Initial loads for other sections
+        fetchModels();
+        fetchNews();
+        fetchActivities();
+        fetchBirds();
+
+        // ==============================================
+        // STATISTICS MANAGEMENT
+        // ==============================================
+        let rarityChart, conservationChart, topSpeciesChart, seasonChart, recognitionSummaryChart;
+
+        // Load statistics data and render charts
+        async function loadStatistics() {
+            try {
+                // Show loading overlay
+                const loadingOverlay = document.createElement('div');
+                loadingOverlay.className = 'loading-overlay';
+                loadingOverlay.style.display = 'flex';
+                loadingOverlay.innerHTML = '<div class="loading-spinner"></div>';
+                document.body.appendChild(loadingOverlay);
+
+                // Fetch all statistics data in parallel
+                const [overviewRes, rarityRes, conservationRes, topSpeciesRes, seasonRes, summaryRes] = await Promise.all([
+                    fetch('/api/statistics/overview'),
+                    fetch('/api/statistics/species-count'),
+                    fetch('/api/statistics/species-count'),
+                    fetch('/api/statistics/recognition-by-species?limit=10'),
+                    fetch('/api/statistics/recognition-by-season'),
+                    fetch('/api/statistics/recognition-summary')
+                ]);
+
+                const overview = await overviewRes.json();
+                const rarity = await rarityRes.json();
+                const conservation = await conservationRes.json();
+                const topSpecies = await topSpeciesRes.json();
+                const season = await seasonRes.json();
+                const summary = await summaryRes.json();
+
+                // Update statistics cards
+                if (overview.success) {
+                    document.getElementById('stat-total-species').textContent = overview.statistics.total_species.toLocaleString();
+                    document.getElementById('stat-total-recognitions').textContent = overview.statistics.total_recognitions.toLocaleString();
+                    document.getElementById('stat-total-users').textContent = overview.statistics.total_users.toLocaleString();
+                    document.getElementById('stat-endangered-species').textContent = overview.statistics.endangered_species.toLocaleString();
+                    document.getElementById('stat-recent-recognitions').textContent = overview.statistics.recent_recognitions.toLocaleString();
+                }
+
+                // Render charts
+                if (rarity.success && rarity.data.by_rarity) {
+                    renderRarityChart(rarity.data.by_rarity);
+                }
+
+                if (conservation.success && conservation.data.by_conservation) {
+                    renderConservationChart(conservation.data.by_conservation);
+                }
+
+                if (topSpecies.success) {
+                    renderTopSpeciesChart(topSpecies.data);
+                }
+
+                if (season.success) {
+                    renderSeasonChart(season.data);
+                }
+
+                if (summary.success) {
+                    renderRecognitionSummaryChart(summary.statistics);
+                }
+
+                // Remove loading overlay
+                document.body.removeChild(loadingOverlay);
+            } catch (error) {
+                console.error('Error loading statistics:', error);
+                alert('Không thể tải dữ liệu thống kê. Vui lòng thử lại.');
+            }
+        }
+
+        // Render Rarity Chart
+        function renderRarityChart(data) {
+            const ctx = document.getElementById('rarityChart');
+            if (rarityChart) rarityChart.destroy();
+
+            const rarityLabels = {
+                'Common': 'Phổ biến',
+                'Uncommon': 'Không phổ biến',
+                'Rare': 'Hiếm',
+                'Very rare': 'Rất hiếm',
+                'Unknown': 'Không xác định'
+            };
+
+            rarityChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: data.map(d => rarityLabels[d.rarity_level] || d.rarity_level),
+                    datasets: [{
+                        data: data.map(d => d.count),
+                        backgroundColor: [
+                            '#10b981', '#3b82f6', '#f59e0b', '#ef4444', '#94a3b8'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Render Conservation Chart
+        function renderConservationChart(data) {
+            const ctx = document.getElementById('conservationChart');
+            if (conservationChart) conservationChart.destroy();
+
+            const conservationLabels = {
+                'LC': 'Ít quan tâm (LC)',
+                'NT': 'Sắp bị đe dọa (NT)',
+                'VU': 'Sẽ nguy cấp (VU)',
+                'EN': 'Nguy cấp (EN)',
+                'CR': 'Cực kỳ nguy cấp (CR)',
+                'Unknown': 'Không xác định'
+            };
+
+            conservationChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.map(d => conservationLabels[d.conservation_status] || d.conservation_status),
+                    datasets: [{
+                        label: 'Số lượng loài',
+                        data: data.map(d => d.count),
+                        backgroundColor: [
+                            '#10b981', '#3b82f6', '#f59e0b', '#ef4444', '#dc2626', '#94a3b8'
+                        ],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Render Top Species Chart
+        function renderTopSpeciesChart(data) {
+            const ctx = document.getElementById('topSpeciesChart');
+            if (topSpeciesChart) topSpeciesChart.destroy();
+
+            topSpeciesChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.map(d => d.name_vi || d.name_en),
+                    datasets: [{
+                        label: 'Lượt nhận diện',
+                        data: data.map(d => d.recognition_count),
+                        backgroundColor: 'rgba(20, 184, 166, 0.8)',
+                        borderColor: '#14b8a6',
+                        borderWidth: 2,
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        // Render Season Chart
+        function renderSeasonChart(data) {
+            const ctx = document.getElementById('seasonChart');
+            if (seasonChart) seasonChart.destroy();
+
+            seasonChart = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: data.map(d => d.season || 'Không xác định'),
+                    datasets: [{
+                        data: data.map(d => d.recognition_count),
+                        backgroundColor: [
+                            '#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#a855f7', '#ec4899'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Render Recognition Summary Chart
+        function renderRecognitionSummaryChart(data) {
+            const ctx = document.getElementById('recognitionSummaryChart');
+            if (recognitionSummaryChart) recognitionSummaryChart.destroy();
+
+            recognitionSummaryChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: [
+                        `Nhận diện thành công (≥${Math.round(data.min_conf_recognized * 100)}%)`,
+                        `Độ tin cậy thấp (${Math.round(data.min_conf_low * 100)}-${Math.round(data.min_conf_recognized * 100)}%)`,
+                        `Không nhận diện được (<${Math.round(data.min_conf_low * 100)}%)`
+                    ],
+                    datasets: [{
+                        data: [
+                            data.recognized_count,
+                            data.low_confidence_count,
+                            data.unrecognized_count
+                        ],
+                        backgroundColor: [
+                            '#10b981',
+                            '#f59e0b',
+                            '#ef4444'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.parsed || 0;
+                                    const total = data.total_uploads;
+                                    const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
+                                    return `${label}: ${value} (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Load statistics when stats tab is clicked
+        document.querySelector('.menu-btn[data-content="stats-management"]').addEventListener('click', function() {
+            // Load statistics after a small delay to ensure the section is visible
+            setTimeout(() => {
+                if (!rarityChart) {
+                    loadStatistics();
+                }
+            }, 100);
+        });
+
+        // ==============================================
+        // FEEDBACK MANAGEMENT
+        // ==============================================
+        let selectedReportId = null;
+        let selectedFeedbackId = null;
+        let currentFeedbackTab = 'reports';
+
+        // Switch between reports and feedback tabs
+        function switchFeedbackTab(tab) {
+            currentFeedbackTab = tab;
+            const reportsSection = document.getElementById('reports-section');
+            const feedbackSection = document.getElementById('feedback-section');
+            const tabReportsBtn = document.getElementById('tab-reports-btn');
+            const tabFeedbackBtn = document.getElementById('tab-feedback-btn');
+
+            if (tab === 'reports') {
+                reportsSection.style.display = 'block';
+                feedbackSection.style.display = 'none';
+                tabReportsBtn.style.opacity = '1';
+                tabFeedbackBtn.style.opacity = '0.6';
+                refreshReports();
+            } else {
+                reportsSection.style.display = 'none';
+                feedbackSection.style.display = 'block';
+                tabReportsBtn.style.opacity = '0.6';
+                tabFeedbackBtn.style.opacity = '1';
+                refreshFeedback();
+            }
+        }
+
+        // Load reports data
+        async function refreshReports() {
+            try {
+                const response = await fetch('/api/feedback/reports');
+                const data = await response.json();
+                
+                const tbody = document.getElementById('reports-table-body');
+                tbody.innerHTML = '';
+
+                if (!data.success || !data.reports || data.reports.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:20px;">Chưa có báo cáo nào</td></tr>';
+                    return;
+                }
+
+                data.reports.forEach(report => {
+                    const row = document.createElement('tr');
+                    row.dataset.reportId = report.id;
+                    
+                    const statusBadge = getStatusBadge(report.status);
+                    const userName = report.user ? report.user.username : `User #${report.user_id}`;
+                    const birdName = report.result && report.result.bird ? report.result.bird.name_vi : 'Không xác định';
+                    const shortContent = report.report_content.substring(0, 50) + (report.report_content.length > 50 ? '...' : '');
+
+                    row.innerHTML = `
+                        <td>${report.id}</td>
+                        <td>${userName}</td>
+                        <td>${birdName}</td>
+                        <td>${shortContent}</td>
+                        <td>${statusBadge}</td>
+                        <td>${formatDate(report.created_at)}</td>
+                    `;
+                    
+                    row.addEventListener('click', () => {
+                        document.querySelectorAll('#reports-table-body tr').forEach(r => r.classList.remove('selected'));
+                        row.classList.add('selected');
+                        selectedReportId = report.id;
+                    });
+                    
+                    tbody.appendChild(row);
+                });
+            } catch (error) {
+                console.error('Error loading reports:', error);
+                showReportsToast('error', 'Không thể tải dữ liệu báo cáo');
+            }
+        }
+
+        // Load feedback data
+        async function refreshFeedback() {
+            try {
+                const response = await fetch('/api/feedback/list');
+                const data = await response.json();
+                
+                const tbody = document.getElementById('feedback-table-body');
+                tbody.innerHTML = '';
+
+                if (!data.success || !data.feedback || data.feedback.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:20px;">Chưa có phản hồi nào</td></tr>';
+                    return;
+                }
+
+                data.feedback.forEach(fb => {
+                    const row = document.createElement('tr');
+                    row.dataset.feedbackId = fb.id;
+                    
+                    const statusBadge = getStatusBadge(fb.status);
+                    const shortMessage = fb.message.substring(0, 50) + (fb.message.length > 50 ? '...' : '');
+
+                    row.innerHTML = `
+                        <td>${fb.id}</td>
+                        <td>${fb.name}</td>
+                        <td>${fb.email}</td>
+                        <td>${shortMessage}</td>
+                        <td>${statusBadge}</td>
+                        <td>${formatDate(fb.created_at)}</td>
+                    `;
+                    
+                    row.addEventListener('click', () => {
+                        document.querySelectorAll('#feedback-table-body tr').forEach(r => r.classList.remove('selected'));
+                        row.classList.add('selected');
+                        selectedFeedbackId = fb.id;
+                    });
+                    
+                    tbody.appendChild(row);
+                });
+            } catch (error) {
+                console.error('Error loading feedback:', error);
+                showFeedbackToast('error', 'Không thể tải dữ liệu phản hồi');
+            }
+        }
+
+        // View report detail
+        async function viewReportDetail() {
+            if (!selectedReportId) {
+                showReportsToast('error', 'Vui lòng chọn báo cáo để xem');
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/feedback/reports/${selectedReportId}`);
+                const data = await response.json();
+
+                if (!data.success) {
+                    showReportsToast('error', 'Không thể tải chi tiết báo cáo');
+                    return;
+                }
+
+                const report = data.report;
+                const userName = report.user ? report.user.username : `User #${report.user_id}`;
+                const birdName = report.result && report.result.bird ? report.result.bird.name_vi : 'Không xác định';
+                const confidence = report.result ? (report.result.confidence * 100).toFixed(1) + '%' : 'N/A';
+                const uploadedImageUrl = report.result && report.result.image_url ? report.result.image_url : null;
+
+                document.getElementById('report-detail-content').innerHTML = `
+                    <div style="background:#f8f9fa; padding:15px; border-radius:8px; margin-bottom:15px;">
+                        <p><strong>ID báo cáo:</strong> ${report.id}</p>
+                        <p><strong>Người dùng:</strong> ${userName}</p>
+                        <p><strong>Loài nhận diện:</strong> ${birdName}</p>
+                        <p><strong>Độ tin cậy:</strong> ${confidence}</p>
+                        <p><strong>Trạng thái:</strong> ${getStatusBadge(report.status)}</p>
+                        <p><strong>Ngày báo cáo:</strong> ${formatDate(report.created_at)}</p>
+                    </div>
+                    <div style="margin-bottom:15px;">
+                        <p><strong>Ảnh người dùng chụp:</strong></p>
+                        ${uploadedImageUrl ? `
+                            <img src="${uploadedImageUrl}" alt="Ảnh upload" style="max-width:100%; max-height:320px; border:1px solid #ddd; border-radius:8px; background:#fff; object-fit:contain;" />
+                        ` : `
+                            <div style="background:#fff; padding:12px; border:1px solid #ddd; border-radius:8px;">Không có ảnh</div>
+                        `}
+                    </div>
+                    <div>
+                        <p><strong>Nội dung báo cáo:</strong></p>
+                        <div style="background:#fff; padding:15px; border:1px solid #ddd; border-radius:8px; white-space:pre-wrap;">
+                            ${report.report_content}
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById('report-admin-note').value = report.admin_note || '';
+                document.getElementById('report-modal').classList.add('open');
+                document.getElementById('report-modal').setAttribute('aria-hidden', 'false');
+            } catch (error) {
+                console.error('Error loading report detail:', error);
+                showReportsToast('error', 'Không thể tải chi tiết báo cáo');
+            }
+        }
+
+        // View feedback detail
+        async function viewFeedbackDetail() {
+            if (!selectedFeedbackId) {
+                showFeedbackToast('error', 'Vui lòng chọn phản hồi để xem');
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/feedback/${selectedFeedbackId}`);
+                const data = await response.json();
+
+                if (!data.success) {
+                    showFeedbackToast('error', 'Không thể tải chi tiết phản hồi');
+                    return;
+                }
+
+                const fb = data.feedback;
+
+                document.getElementById('feedback-detail-content').innerHTML = `
+                    <div style="background:#f8f9fa; padding:15px; border-radius:8px; margin-bottom:15px;">
+                        <p><strong>ID phản hồi:</strong> ${fb.id}</p>
+                        <p><strong>Tên:</strong> ${fb.name}</p>
+                        <p><strong>Email:</strong> ${fb.email}</p>
+                        <p><strong>Trạng thái:</strong> ${getStatusBadge(fb.status)}</p>
+                        <p><strong>Ngày gửi:</strong> ${formatDate(fb.created_at)}</p>
+                    </div>
+                    <div>
+                        <p><strong>Nội dung phản hồi:</strong></p>
+                        <div style="background:#fff; padding:15px; border:1px solid #ddd; border-radius:8px; white-space:pre-wrap;">
+                            ${fb.message}
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById('feedback-admin-note').value = fb.admin_note || '';
+                document.getElementById('feedback-modal').classList.add('open');
+                document.getElementById('feedback-modal').setAttribute('aria-hidden', 'false');
+            } catch (error) {
+                console.error('Error loading feedback detail:', error);
+                showFeedbackToast('error', 'Không thể tải chi tiết phản hồi');
+            }
+        }
+
+        // Save report note
+        async function saveReportNote() {
+            if (!selectedReportId) return;
+
+            const adminNote = document.getElementById('report-admin-note').value;
+
+            try {
+                const response = await fetch(`/api/feedback/reports/${selectedReportId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ admin_note: adminNote })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showReportsToast('success', 'Đã lưu ghi chú thành công');
+                    closeReportModal();
+                    refreshReports();
+                } else {
+                    showReportsToast('error', data.message || 'Không thể lưu ghi chú');
+                }
+            } catch (error) {
+                console.error('Error saving report note:', error);
+                showReportsToast('error', 'Không thể lưu ghi chú');
+            }
+        }
+
+        // Save feedback note
+        async function saveFeedbackNote() {
+            if (!selectedFeedbackId) return;
+
+            const adminNote = document.getElementById('feedback-admin-note').value;
+
+            try {
+                const response = await fetch(`/api/feedback/${selectedFeedbackId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ admin_note: adminNote })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showFeedbackToast('success', 'Đã lưu ghi chú thành công');
+                    closeFeedbackModal();
+                    refreshFeedback();
+                } else {
+                    showFeedbackToast('error', data.message || 'Không thể lưu ghi chú');
+                }
+            } catch (error) {
+                console.error('Error saving feedback note:', error);
+                showFeedbackToast('error', 'Không thể lưu ghi chú');
+            }
+        }
+
+        // Resolve report
+        async function resolveReport() {
+            if (!selectedReportId) {
+                showReportsToast('error', 'Vui lòng chọn báo cáo');
+                return;
+            }
+
+            if (!confirm('Đánh dấu báo cáo này đã xử lý?')) return;
+
+            try {
+                const response = await fetch(`/api/feedback/reports/${selectedReportId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: 'resolved' })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showReportsToast('success', 'Đã đánh dấu đã xử lý');
+                    refreshReports();
+                    selectedReportId = null;
+                } else {
+                    showReportsToast('error', data.message || 'Không thể cập nhật trạng thái');
+                }
+            } catch (error) {
+                console.error('Error resolving report:', error);
+                showReportsToast('error', 'Không thể cập nhật trạng thái');
+            }
+        }
+
+        // Reject report
+        async function rejectReport() {
+            if (!selectedReportId) {
+                showReportsToast('error', 'Vui lòng chọn báo cáo');
+                return;
+            }
+
+            if (!confirm('Từ chối báo cáo này?')) return;
+
+            try {
+                const response = await fetch(`/api/feedback/reports/${selectedReportId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: 'rejected' })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showReportsToast('success', 'Đã từ chối báo cáo');
+                    refreshReports();
+                    selectedReportId = null;
+                } else {
+                    showReportsToast('error', data.message || 'Không thể cập nhật trạng thái');
+                }
+            } catch (error) {
+                console.error('Error rejecting report:', error);
+                showReportsToast('error', 'Không thể cập nhật trạng thái');
+            }
+        }
+
+        // Resolve feedback
+        async function resolveFeedback() {
+            if (!selectedFeedbackId) {
+                showFeedbackToast('error', 'Vui lòng chọn phản hồi');
+                return;
+            }
+
+            if (!confirm('Đánh dấu phản hồi này đã xử lý?')) return;
+
+            try {
+                const response = await fetch(`/api/feedback/${selectedFeedbackId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: 'resolved' })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showFeedbackToast('success', 'Đã đánh dấu đã xử lý');
+                    refreshFeedback();
+                    selectedFeedbackId = null;
+                } else {
+                    showFeedbackToast('error', data.message || 'Không thể cập nhật trạng thái');
+                }
+            } catch (error) {
+                console.error('Error resolving feedback:', error);
+                showFeedbackToast('error', 'Không thể cập nhật trạng thái');
+            }
+        }
+
+        // Helper functions
+        function getStatusBadge(status) {
+            const badges = {
+                'pending': '<span style="background:#f59e0b; color:#fff; padding:4px 12px; border-radius:12px; font-size:0.85rem;">Chờ xử lý</span>',
+                'resolved': '<span style="background:#10b981; color:#fff; padding:4px 12px; border-radius:12px; font-size:0.85rem;">Đã xử lý</span>',
+                'rejected': '<span style="background:#ef4444; color:#fff; padding:4px 12px; border-radius:12px; font-size:0.85rem;">Từ chối</span>'
+            };
+            return badges[status] || status;
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            const date = new Date(dateString);
+            return date.toLocaleString('vi-VN');
+        }
+
+        function closeReportModal() {
+            document.getElementById('report-modal').classList.remove('open');
+            document.getElementById('report-modal').setAttribute('aria-hidden', 'true');
+        }
+
+        function closeFeedbackModal() {
+            document.getElementById('feedback-modal').classList.remove('open');
+            document.getElementById('feedback-modal').setAttribute('aria-hidden', 'true');
+        }
+
+        function showReportsToast(type, message) {
+            const toast = document.getElementById('reports-toast');
+            toast.textContent = message;
+            toast.className = `admin-toast ${type}`;
+            setTimeout(() => {
+                toast.className = 'admin-toast';
+            }, 3000);
+        }
+
+        function showFeedbackToast(type, message) {
+            const toast = document.getElementById('feedback-toast');
+            toast.textContent = message;
+            toast.className = `admin-toast ${type}`;
+            setTimeout(() => {
+                toast.className = 'admin-toast';
+            }, 3000);
+        }
+
+        // Load feedback data when tab is first opened
+        document.querySelector('.menu-btn[data-content="feedback-management"]').addEventListener('click', function() {
+            setTimeout(() => {
+                if (currentFeedbackTab === 'reports') {
+                    refreshReports();
+                } else {
+                    refreshFeedback();
+                }
+            }, 100);
+        });
+    </script>
+    <script src="{{ url_for('static', filename='js/header.js') }}"></script>
+</body>
+
+</html>

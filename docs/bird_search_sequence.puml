@@ -1,0 +1,152 @@
+@startuml bird_search_sequence
+
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam sequenceMessageAlign center
+skinparam BoxPadding 3
+skinparam ParticipantPadding 30
+skinparam SequenceBoxBorderColor #2E86AB
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 300
+skinparam sequenceArrowThickness 2
+skinparam sequenceLifeLineBorderThickness 2
+
+title Sơ đồ tuần tự - Use Case Tra cứu Loài chim\n(Hệ thống nhận diện chim - VQG Xuân Thủy)
+
+actor "Người dùng" as User #LightBlue
+participant "Search Page\n(tracuu.html)" as SearchPage #LightGreen
+participant "Flask Server\n(app.py)" as Flask #LightYellow
+database "Database\n(Birds)" as DB #LightCoral
+participant "Cache\n(Optional)" as Cache #LightPink
+
+== Truy cập trang tra cứu ==
+
+User -> SearchPage: GET /tracuu
+activate SearchPage
+
+SearchPage -> Flask: Request page
+activate Flask
+
+Flask -> DB: SELECT DISTINCT rarity_level,\nconservation_status
+activate DB
+DB --> Flask: Filter options
+deactivate DB
+
+Flask --> SearchPage: Render tracuu.html\n(filters, bird_count)
+deactivate Flask
+
+SearchPage --> User: Hiển thị form tìm kiếm:\nTên, độ hiếm, tình trạng bảo tồn
+deactivate SearchPage
+
+== Tìm kiếm loài chim ==
+
+User -> SearchPage: Nhập từ khóa/chọn filter
+activate SearchPage
+
+User -> SearchPage: Click "Tìm kiếm"
+
+SearchPage -> Flask: GET /api/birds/search?\nq={keyword}&rarity={level}&status={status}
+activate Flask
+
+Flask -> Cache: Check cached results
+activate Cache
+alt Cache hit
+    Cache --> Flask: Cached bird list
+    deactivate Cache
+else Cache miss
+    deactivate Cache
+    
+    Flask -> DB: SELECT * FROM birds\nWHERE name LIKE '%keyword%'\nAND rarity_level={level}\nAND conservation_status={status}
+    activate DB
+    DB --> Flask: List<Bird>
+    deactivate DB
+    
+    Flask -> Cache: Store results
+    activate Cache
+    Cache --> Flask: Cached
+    deactivate Cache
+end
+
+Flask --> SearchPage: JSON {\nbirds: [...],\ntotal: count,\nfilters_applied: {...}\n}
+deactivate Flask
+
+SearchPage --> User: Hiển thị kết quả:\nDanh sách chim với ảnh, tên,\ntên khoa học, độ hiếm
+deactivate SearchPage
+
+note right of User: Người dùng có thể:\n- Sắp xếp theo tên, độ hiếm\n- Lọc thêm các tiêu chí\n- Xem dạng lưới hoặc danh sách
+
+== Xem chi tiết loài chim ==
+
+User -> SearchPage: Click vào một loài chim
+activate SearchPage
+
+SearchPage -> Flask: GET /api/birds/{id}
+activate Flask
+
+Flask -> DB: SELECT * FROM birds\nWHERE id={id}
+activate DB
+DB --> Flask: Bird object
+deactivate DB
+
+Flask -> DB: SELECT * FROM news\nWHERE bird_id={id}\nLIMIT 5
+activate DB
+DB --> Flask: Related news
+deactivate DB
+
+Flask --> SearchPage: JSON {\nid, name, scientific_name,\nfamily, order, description,\nrarity_level, conservation_status,\nimages: [...],\nrelated_news: [...]\n}
+deactivate Flask
+
+SearchPage --> User: Hiển thị modal chi tiết:\n- Thông tin đầy đủ\n- Hình ảnh album\n- Tin tức liên quan\n- Mô tả đặc điểm
+deactivate SearchPage
+
+== Lọc và sắp xếp kết quả ==
+
+User -> SearchPage: Thay đổi filter/sort
+activate SearchPage
+
+SearchPage -> Flask: GET /api/birds/search?\nsort_by={field}&order={asc/desc}\n&rarity={level}
+activate Flask
+
+Flask -> DB: SELECT * FROM birds\nWHERE conditions\nORDER BY {field} {order}
+activate DB
+DB --> Flask: Sorted/filtered list
+deactivate DB
+
+Flask --> SearchPage: JSON birds list
+deactivate Flask
+
+SearchPage --> User: Cập nhật danh sách
+deactivate SearchPage
+
+== Xem thống kê loài chim ==
+
+User -> SearchPage: Click "Thống kê"
+activate SearchPage
+
+SearchPage -> Flask: GET /api/birds/statistics
+activate Flask
+
+Flask -> DB: SELECT COUNT(*) as total\nFROM birds
+activate DB
+DB --> Flask: total_count
+deactivate DB
+
+Flask -> DB: SELECT rarity_level,\nCOUNT(*) as count\nFROM birds\nGROUP BY rarity_level
+activate DB
+DB --> Flask: rarity_distribution
+deactivate DB
+
+Flask -> DB: SELECT conservation_status,\nCOUNT(*) as count\nFROM birds\nGROUP BY conservation_status
+activate DB
+DB --> Flask: status_distribution
+deactivate DB
+
+Flask --> SearchPage: JSON {\ntotal, by_rarity, by_status,\nfamilies_count, orders_count\n}
+deactivate Flask
+
+SearchPage --> User: Hiển thị biểu đồ thống kê:\nPhân bố độ hiếm, tình trạng bảo tồn
+deactivate SearchPage
+
+@enduml

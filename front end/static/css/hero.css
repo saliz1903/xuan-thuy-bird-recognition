@@ -1,0 +1,327 @@
+/* Introduction section with slideshow */
+.introduction-section {
+    position: relative;
+    text-align: center;
+    padding: 40px 0 40px 0;
+    margin-top: 140px;
+    background: linear-gradient(135deg, rgba(15, 118, 110, 0.9) 0%, rgba(20, 184, 166, 0.85) 50%, rgba(6, 182, 212, 0.9) 100%); /* Teal to cyan overlay */
+    box-shadow: inset 0 -2px 10px rgba(0,0,0,0.2), 0 10px 30px rgba(15, 118, 110, 0.3);
+    overflow: visible;
+    animation: fadeInUp 1s ease-out;
+}
+
+.introduction-section h2 {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 2.2rem;
+    color: #fff;
+    margin-bottom: 30px;
+    padding: 0 20px;
+    animation: bounceIn 1.2s ease-out;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    font-weight: 700;
+}
+
+.intro-slideshow-wrapper {
+    position: relative;
+    width: 100%;
+    display: block !important;
+    visibility: visible !important;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.intro-slideshow-container {
+    position: relative;
+    width: 100vw; /* span full viewport width */
+    max-width: none;
+    margin-left: calc(50% - 50vw); /* center full-bleed element */
+    height: 450px; /* fixed height for proper proportions */
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(76, 175, 80, 0.15);
+    border-radius: 0;
+    overflow: hidden;
+    animation: none;
+    border: none;
+    margin: 0 0 20px 0;
+    background: #000;
+    display: block !important;
+    visibility: visible !important;
+}
+
+.intro-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+    overflow: hidden;
+    display: block !important;
+}
+
+.intro-slide.active {
+    opacity: 1 !important;
+    z-index: 2;
+    display: block !important;
+}
+
+.intro-slide img {
+    /* Image spans full viewport width (100vw) and covers the container height */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;       /* fit to full viewport width */
+    height: 100%;       /* match container height */
+    object-fit: cover;  /* cover container, centered */
+    object-position: center center;
+    transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1);
+    filter: brightness(0.9) contrast(1.05);
+    z-index: 0;
+}
+
+/* Prevent horizontal scroll when slideshow is full-bleed */
+body {
+    overflow-x: hidden;
+}
+
+.intro-slide:hover img {
+    /* brighten on hover */
+    filter: brightness(1) contrast(1.1);
+}
+
+.intro-slide-content {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px; /* nằm sát cạnh dưới của ảnh */
+    z-index: 4;
+    background: linear-gradient(180deg, rgba(0,0,0,0.0) 0%, rgba(8,25,48,0.56) 35%, rgba(8,25,48,0.8) 100%);
+    padding: 14px 18px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+    border: 1px solid rgba(255,255,255,0.06);
+    color: #fff;
+    text-align: left;
+}
+
+.intro-content-wrapper {
+    position: relative;
+    min-height: 150px;
+}
+
+.intro-content-item {
+    opacity: 0;
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    position: absolute;
+    width: 100%;
+}
+
+.intro-content-item.active {
+    opacity: 1;
+    position: relative;
+}
+
+.intro-content-item h3 {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1.75rem;
+    margin: 0 0 12px 0;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    font-weight: 700;
+    color: #fff;
+}
+
+.intro-content-item p {
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.92rem;
+    margin: 0;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    line-height: 1.6;
+    font-weight: 300;
+    color: #f5f5f5;
+}
+
+/* Navigation arrows */
+.intro-prev, .intro-next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    margin-top: -30px;
+    padding: 18px 22px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 26px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 50%;
+    user-select: none;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.9) 0%, rgba(249, 115, 22, 0.9) 100%);
+    box-shadow: 0 8px 25px rgba(245, 158, 11, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    z-index: 3;
+    backdrop-filter: blur(10px);
+    animation: floatUp 0.6s ease-out;
+}
+
+.intro-next {
+    right: 20px;
+}
+
+.intro-prev {
+    left: 20px;
+}
+
+.intro-prev:hover, .intro-next:hover {
+    background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+    transform: scale(1.15) translateY(-2px);
+    box-shadow: 0 12px 35px rgba(245, 158, 11, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+    animation: shimmerGlow 0.6s ease;
+}
+
+/* Dots */
+.intro-dots {
+    text-align: center;
+    position: absolute;
+    bottom: 12px; /* canh sát đáy ảnh */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.intro-dot {
+    cursor: pointer;
+    height: 14px;
+    width: 14px;
+    margin: 0 6px;
+    background-color: rgba(255,255,255,0.4);
+    border-radius: 50%;
+    display: inline-block;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid rgba(255,255,255,0.6);
+    animation: floatUp 0.5s ease-out;
+    animation-fill-mode: both;
+}
+
+.intro-dot:nth-child(1) { animation-delay: 0.1s; }
+.intro-dot:nth-child(2) { animation-delay: 0.2s; }
+.intro-dot:nth-child(3) { animation-delay: 0.3s; }
+
+.intro-dot:hover {
+    background-color: #f59e0b;
+    transform: scale(1.25);
+    border-color: rgba(255, 255, 255, 1);
+    animation: pulse 0.6s ease;
+}
+
+.intro-dot:hover {
+    background-color: #f59e0b;
+    transform: scale(1.25);
+    border-color: rgba(255, 255, 255, 1);
+}
+
+.intro-dot.active {
+    background: linear-gradient(135deg, #f59e0b, #ec4899);
+    transform: scale(1.35);
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.8), 0 0 30px rgba(236, 72, 153, 0.5);
+    border-color: rgba(255, 255, 255, 1);
+}
+
+/* Animation keyframes */
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes enhancedFade {
+    from {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Smooth fade animation for intro slides */
+.fade {
+    /* disable extra fade entrance animation; slides still crossfade via opacity */
+    animation: none;
+}
+
+/* Additional smooth animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Responsive tweaks for mobile/tablet */
+@media (max-width: 768px) {
+    .intro-slideshow-container {
+        aspect-ratio: 5/3;
+        border-radius: 12px;
+    }
+    .intro-slide-content {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        padding: 10px 12px;
+        border-radius: 10px;
+    }
+    .intro-content-item h3 {
+        font-size: 1.2rem;
+    }
+    .intro-content-item p {
+        font-size: 0.92rem;
+    }
+    .intro-prev, .intro-next {
+        padding: 12px 14px;
+        font-size: 20px;
+    }
+    .intro-dot {
+        height: 10px;
+        width: 10px;
+        margin: 0 4px;
+    }
+}

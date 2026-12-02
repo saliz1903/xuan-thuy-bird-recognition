@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ thống nhận diện chim - Vườn quốc gia Xuân Thủy</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/header.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/hero.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sections.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/interactions.css') }}">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/logo/logo.jpg') }}" alt="Logo VQG Xuân Thủy">
+            <h1>Hệ thống nhận diện chim - Vườn quốc gia Xuân Thủy</h1>
+        </div>
+        <nav>
+            <a href="/">Trang chủ</a>
+            <a href="/gioithieu">Giới thiệu</a>
+            <a href="/tintuc">Tin tức</a>
+            <a href="/hoatdong">Hoạt động</a>
+            <a href="/nhandien">Nhận diện</a>
+            <a href="/tracuu">Tra cứu loài</a>
+            <a href="/thongke">Thống kê</a>
+            <a href="#contact">Liên hệ</a>
+
+            {% if session.get('role') == 'admin' %}
+            <div class="auth" id="auth-links">
+                <a href="/admin" class="login hover-lift" style="display:flex; align-items:center; gap:8px;">
+                    <img src="{{ url_for('static', filename='images/logo/Admin_logo.png') }}" alt="Admin" class="admin-avatar-small"/>
+                    <span>Chào Admin</span>
+                </a>
+                <a href="/auth/logout" class="signup hover-lift"><i class="fas fa-sign-out-alt icon-bounce"></i> Đăng xuất</a>
+            </div>
+            {% elif session.get('role') == 'user' %}
+            <div class="auth" id="auth-links">
+                <a href="#" class="login hover-lift" style="pointer-events:none;"><i class="fas fa-user icon-bounce"></i> {{ session.get('username') }}</a>
+                <a href="/auth/logout" class="signup hover-lift"><i class="fas fa-sign-out-alt icon-bounce"></i> Đăng xuất</a>
+            </div>
+            {% else %}
+            <div class="auth" id="auth-links">
+                <a href="/auth/login" class="login hover-lift"><i class="fas fa-sign-in-alt icon-bounce"></i> Đăng nhập</a>
+                <a href="/auth/register" class="signup hover-lift"><i class="fas fa-user-plus icon-bounce"></i> Đăng ký</a>
+            </div>
+            {% endif %}
+        </nav>
+    </header>
+
+
+
+    <!-- GIỚI THIỆU SECTION -->
+    <section id="introduction" style="padding: 60px 0 100px 0; background: linear-gradient(180deg, #f8fafc, #ffffff); text-align: center; position: relative; overflow: visible; min-height: 750px; z-index: 5;">
+        <h2 style="font-size: 2rem; margin-bottom: 40px; color: #0f766e;"><i class="fas fa-leaf"></i> GIỚI THIỆU VỀ VƯỜN QUỐC GIA XUÂN THỦY</h2>
+        
+        <div id="slideshow-container" style="position: relative; width: 100%; margin: 0 0 40px 0; height: 600px; overflow: hidden; background: #000; box-shadow: 0 4px 20px rgba(0,0,0,0.3); display: block !important; visibility: visible !important;">
+            <!-- Slide 1 -->
+            <div class="simple-slide" style="display: block; position: absolute; width: 100%; height: 100%; opacity: 1; transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;">
+                <img src="{{ url_for('static', filename='images/slides/intro1.jpg') }}" 
+                     style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease-in-out;" alt="Slide 1">
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(46, 204, 113, 0.9); color: white; padding: 20px; text-align: center;">
+                    <h3 style="margin: 0 0 10px 0; font-size: 1.5rem;">Khu Ramsar đầu tiên của khu vực</h3>
+                    <p style="margin: 0; font-size: 1rem;">Vườn quốc gia Xuân Thủy chính thức được công nhận là Khu Ramsar đầu tiên của Việt Nam và Đông Nam Á.</p>
+                </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="simple-slide" style="display: none; position: absolute; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;">
+                <img src="{{ url_for('static', filename='images/slides/intro2.jpg') }}" 
+                     style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease-in-out;" alt="Slide 2">
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(46, 204, 113, 0.9); color: white; padding: 20px; text-align: center;">
+                    <h3 style="margin: 0 0 10px 0; font-size: 1.5rem;">Đa dạng sinh học phong phú</h3>
+                    <p style="margin: 0; font-size: 1rem;">Nơi sinh sống của hàng trăm loài chim di cư và nhiều loài động thực vật quý hiếm.</p>
+                </div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="simple-slide" style="display: none; position: absolute; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;">
+                <img src="{{ url_for('static', filename='images/slides/intro3.jpg') }}" 
+                     style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease-in-out;" alt="Slide 3">
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(46, 204, 113, 0.9); color: white; padding: 20px; text-align: center;">
+                    <h3 style="margin: 0 0 10px 0; font-size: 1.5rem;">Công nghệ AI hỗ trợ bảo tồn</h3>
+                    <p style="margin: 0; font-size: 1rem;">Hệ thống nhận diện chim tự động bằng AI giúp theo dõi và bảo vệ các loài chim quý hiếm.</p>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <a class="slide-arrow" onclick="moveSlide(-1)" style="cursor: pointer; position: absolute; top: 50%; left: 20px; transform: translateY(-50%); font-size: 30px; color: white; background: linear-gradient(135deg, rgba(20, 184, 166, 0.9), rgba(15, 118, 110, 0.9)); padding: 12px 18px; user-select: none; border-radius: 50%; z-index: 10; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.3); opacity: 0;" onmouseover="this.style.transform='translateY(-50%) scale(1.1)'; this.style.boxShadow='0 6px 20px rgba(20, 184, 166, 0.5)';" onmouseout="this.style.transform='translateY(-50%) scale(1)'; this.style.boxShadow='0 4px 15px rgba(0,0,0,0.3)';">&#10094;</a>
+            <a class="slide-arrow" onclick="moveSlide(1)" style="cursor: pointer; position: absolute; top: 50%; right: 20px; transform: translateY(-50%); font-size: 30px; color: white; background: linear-gradient(135deg, rgba(20, 184, 166, 0.9), rgba(15, 118, 110, 0.9)); padding: 12px 18px; user-select: none; border-radius: 50%; z-index: 10; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.3); opacity: 0;" onmouseover="this.style.transform='translateY(-50%) scale(1.1)'; this.style.boxShadow='0 6px 20px rgba(20, 184, 166, 0.5)';" onmouseout="this.style.transform='translateY(-50%) scale(1)'; this.style.boxShadow='0 4px 15px rgba(0,0,0,0.3)';">&#10095;</a>
+        </div>
+        
+        <script>
+            // Show/hide arrows on hover
+            const slideshowContainer = document.getElementById('slideshow-container');
+            const arrows = document.querySelectorAll('.slide-arrow');
+            
+            slideshowContainer.addEventListener('mouseenter', function() {
+                arrows.forEach(arrow => {
+                    arrow.style.opacity = '1';
+                });
+            });
+            
+            slideshowContainer.addEventListener('mouseleave', function() {
+                arrows.forEach(arrow => {
+                    arrow.style.opacity = '0';
+                });
+            });
+        </script>
+        
+        <script>
+            (function () {
+                let currentSlideIndex = 0;
+                const slides = document.getElementsByClassName('simple-slide');
+
+                function showSlide(nextIndex) {
+                    if (!slides || slides.length === 0) return;
+
+                    currentSlideIndex = nextIndex;
+                    if (currentSlideIndex >= slides.length) currentSlideIndex = 0;
+                    if (currentSlideIndex < 0) currentSlideIndex = slides.length - 1;
+
+                    for (let i = 0; i < slides.length; i++) {
+                        slides[i].style.opacity = '0';
+                        setTimeout(() => {
+                            slides[i].style.display = 'none';
+                        }, 300);
+                    }
+
+                    setTimeout(() => {
+                        slides[currentSlideIndex].style.display = 'block';
+                        setTimeout(() => {
+                            slides[currentSlideIndex].style.opacity = '1';
+                        }, 50);
+                    }, 300);
+                }
+
+                // Expose for inline onclick handlers
+                window.moveSlide = function (direction) {
+                    showSlide(currentSlideIndex + direction);
+                };
+
+                // Initialize and auto-advance
+                showSlide(0);
+                setInterval(() => {
+                    showSlide(currentSlideIndex + 1);
+                }, 5000);
+            })();
+        </script>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <div class="main-wrapper">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h4><i class="fas fa-search"></i> TÌM KIẾM & LỌC</h4>
+                <div class="home-filter-form" id="homeSearchPanel">
+                    <input
+                        type="text"
+                        id="homeSearchInput"
+                        placeholder="Tìm kiếm loài chim..."
+                        class="search-input"
+                        autocomplete="off"
+                    >
+
+                    <div class="filter-options" id="homeQuickFilters" style="margin-top: 12px;">
+                        <label><input type="checkbox" id="homeFilterReady"> Chỉ loài sẵn sàng nhận diện</label>
+                        <label><input type="checkbox" id="homeFilterRedbook"> Chỉ loài sách đỏ (VU/EN/CR)</label>
+                        <label><input type="checkbox" id="homeFilterRare"> Chỉ loài hiếm / nguy cấp</label>
+                    </div>
+
+                    <p style="font-size: 0.85rem; margin-top: 10px; opacity: 0.85;">
+                        Nhấn <strong>Enter</strong> hoặc dừng gõ để xem kết quả.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h4><i class="fas fa-bolt"></i> TRUY CẬP NHANH</h4>
+                <ul>
+                    <li><a href="#" class="quick-open" data-quick="birds"><i class="fas fa-list"></i> Danh sách loài</a></li>
+                    <li><a href="#" class="quick-open" data-quick="stats"><i class="fas fa-chart-bar"></i> Thống kê</a></li>
+                </ul>
+            </div>
+        </aside>
+        
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <section id="identification" class="identification-section">
+                <h3><i class="fas fa-brain"></i> NHẬN DIỆN</h3>
+                <p>Kéo-thả hoặc chọn ảnh để nhận diện loài chim.</p>
+                <div id="login-notice" class="login-notice">
+                    <div class="notice-content">
+                        <div class="notice-icon">🔒</div>
+                        <h4>Vui lòng đăng nhập để sử dụng tính năng này</h4>
+                        <p>Bạn cần đăng nhập để có thể tải ảnh lên và nhận diện loài chim</p>
+                        <div style="margin-top: 12px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                            <a class="btn-login" href="#" id="homeRecognitionOpenLogin"><span class="btn-icon">🔓</span> Đăng nhập</a>
+                            <a class="btn-demo" href="#" id="homeRecognitionOpenRegister"><span class="btn-icon">📝</span> Đăng ký</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="upload-area" class="upload-area" style="display: none;">
+                    <div class="upload-box" id="upload-box">
+                        <div class="upload-icon">📷</div>
+                        <p class="upload-text">Kéo ảnh vào đây hoặc bấm để chọn</p>
+                        <p class="upload-hint">Hỗ trợ: JPG, PNG, JPEG (Tối đa 5MB)</p>
+                        <input type="file" id="file-input" accept="image/*" hidden>
+                    </div>
+
+                    <div class="image-preview" id="image-preview" style="display: none;">
+                        <img id="preview-img" src="" alt="Preview">
+                        <button class="btn-remove" id="btn-remove" type="button">✕ Xóa ảnh</button>
+                    </div>
+
+                    <button class="btn-primary btn-ripple hover-glow" id="btn-identify" style="display: none;" type="button">
+                        <i class="fas fa-brain icon-pulse"></i> Nhận diện
+                    </button>
+
+                    <div class="results" id="results" style="display: none;">
+                        <h4>KẾT QUẢ NHẬN DIỆN</h4>
+                        <div class="result-card" id="result-card"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <script src="{{ url_for('static', filename='js/home_search_modal.js') }}"></script>
+        </div>
+    </main>
+
+    <div class="section-separator" aria-hidden="true"></div>
+
+    <!-- TIN TỨC -->
+    <section id="news" class="news-section scroll-reveal">
+        <h2><i class="fas fa-newspaper icon-shake"></i> TIN TỨC</h2>
+        <div class="news-grid">
+            {% if home_news %}
+                {% for news in home_news[:3] %}
+                <article class="news-card hover-lift hover-shine" onclick="window.location.href='/tintuc/{{ news.id }}'" style="cursor: pointer;">
+                    {% if news.image %}
+                        <img src="{{ news.image }}" alt="{{ news.title }}" onerror="this.src='/static/images/logo/logo.jpg'">
+                    {% else %}
+                        <img src="{{ url_for('static', filename='images/logo/logo.jpg') }}" alt="{{ news.title }}">
+                    {% endif %}
+                    <h4>{{ news.title }}</h4>
+                    <p>
+                        {{ (news.content or '')[:160] }}{% if (news.content or '')|length > 160 %}...{% endif %}
+                    </p>
+                    <a href="/tintuc/{{ news.id }}" class="hover-glow" onclick="event.stopPropagation();">
+                        <i class="fas fa-arrow-right"></i> Đọc thêm
+                    </a>
+                </article>
+                {% endfor %}
+            {% else %}
+                <div class="news-card hover-lift hover-shine" style="text-align:center;">
+                    <h4>Chưa có tin tức</h4>
+                    <p>Hiện chưa có tin tức trong cơ sở dữ liệu.</p>
+                    <a href="/tintuc" class="hover-glow"><i class="fas fa-arrow-right"></i> Xem trang tin tức</a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- HOẠT ĐỘNG -->
+    <section id="activities" class="activities-section scroll-reveal">
+        <h2><i class="fas fa-tree animate-float"></i> HOẠT ĐỘNG</h2>
+        <div class="activities-grid">
+            {% if home_activities %}
+                {% for act in home_activities[:3] %}
+                <div class="activity-card hover-lift hover-glow" onclick="window.location.href='/hoatdong'" style="cursor: pointer;">
+                    {% if act.image %}
+                        <img src="{{ act.image }}" alt="{{ act.title }}" onerror="this.src='/static/images/logo/logo.jpg'">
+                    {% else %}
+                        <img src="{{ url_for('static', filename='images/logo/logo.jpg') }}" alt="{{ act.title }}">
+                    {% endif %}
+                    <h4>{{ act.icon or '🌿' }} {{ act.title }}</h4>
+                    <p>{{ (act.description or '')[:140] }}{% if (act.description or '')|length > 140 %}...{% endif %}</p>
+                    <a href="/hoatdong" class="btn-ripple" onclick="event.stopPropagation();">
+                        <i class="fas fa-arrow-right"></i> Xem thêm
+                    </a>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="activity-card hover-lift hover-glow" style="text-align:center;">
+                    <h4>Chưa có hoạt động</h4>
+                    <p>Hiện chưa có hoạt động trong cơ sở dữ liệu.</p>
+                    <a href="/hoatdong" class="btn-ripple"><i class="fas fa-arrow-right"></i> Xem trang hoạt động</a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- THỐNG KÊ -->
+    <section id="stats" class="stats-section gradient-animate scroll-reveal">
+        <h2><i class="fas fa-chart-line icon-rotate"></i> THỐNG KÊ</h2>
+        <div class="stats-grid">
+            <div class="stat-card hover-scale animate-pulse">
+                <i class="fas fa-kiwi-bird fa-3x animate-float" style="color: #14b8a6; margin-bottom: 15px;"></i>
+                <h3 class="counter" data-target="{{ home_stats.species_count if home_stats else 0 }}" data-suffix="+" data-decimals="0">0</h3>
+                <p>Loài sẵn sàng nhận diện</p>
+            </div>
+            <div class="stat-card hover-scale animate-pulse">
+                <i class="fas fa-images fa-3x animate-float" style="color: #0f766e; margin-bottom: 15px;"></i>
+                <h3 class="counter" data-target="{{ home_stats.photos_uploaded if home_stats else 0 }}" data-suffix="+" data-decimals="0">0</h3>
+                <p>Ảnh đã tải lên</p>
+            </div>
+            <div class="stat-card hover-scale animate-pulse">
+                <i class="fas fa-check-circle fa-3x animate-float" style="color: #10b981; margin-bottom: 15px;"></i>
+                <h3 class="counter" data-target="{{ home_stats.accuracy_percent if home_stats else 0 }}" data-suffix="%" data-decimals="1">0</h3>
+                <p>Độ chính xác nhận diện (%)</p>
+            </div>
+            <div class="stat-card hover-scale animate-pulse">
+                <i class="fas fa-users fa-3x animate-float" style="color: #059669; margin-bottom: 15px;"></i>
+                <h3 class="counter" data-target="{{ home_stats.user_count if home_stats else 0 }}" data-suffix="+" data-decimals="0">0</h3>
+                <p>Người dùng đăng ký</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIÊN HỆ -->
+    <section id="contact" class="contact-section scroll-reveal">
+        <h2><i class="fas fa-phone-volume animate-bounce"></i> LIÊN HỆ</h2>
+        <div class="contact-content">
+            <div class="contact-info">
+                <p><strong>Địa chỉ:</strong> Vườn Quốc gia Xuân Thủy, xã Giao Minh, tỉnh Ninh Bình, Việt Nam</p>
+                <p><strong>Email:</strong> info@vuonquocgiaxuanthuy.org.vn</p>
+                <p><strong>Điện thoại:</strong> +84 123 456 789</p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/xuanthuynationalpark?ref=embed_page" target="_blank" class="social-link">
+                        <img src="{{ url_for('static', filename='images/logo/Facebook_icon.png') }}" alt="Facebook" style="width: 24px; height: 24px;">
+                        Fanpage
+                    </a>
+                    <a href="https://www.google.com/maps?ll=20.232981,106.570051&z=15&t=m&hl=vi&gl=US&mapclient=embed&cid=15407963779294307226" target="_blank" class="social-link">
+                        <img src="{{ url_for('static', filename='images/logo/Map_icon.jpg') }}" alt="Bản đồ" style="width: 24px; height: 24px;">
+                        Vị trí
+                    </a>
+                </div>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <input id="contactName" name="name" type="text" placeholder="Tên của bạn" required>
+                <input id="contactEmail" name="email" type="email" placeholder="Email" required>
+                <textarea id="contactMessage" name="message" placeholder="Tin nhắn" required></textarea>
+                <p id="contactStatus" style="margin: 10px 0;"></p>
+                <button id="contactSubmit" type="submit" class="btn-primary btn-ripple hover-glow"><i class="fas fa-paper-plane"></i> Gửi</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-bottom">
+            <p>© 2025 Đồ án - Hệ thống nhận diện loài chim | Liên hệ | Chính sách | Báo cáo</p>
+        </div>
+    </footer>
+    <script src="{{ url_for('static', filename='js/contact.js') }}"></script>
+
+    <!-- Modal cho chi tiết loài (nếu cần) -->
+    <div id="species-modal" class="modal">
+            <span class="close">&times;</span>
+            <h4>Chi tiết loài chim</h4>
+            <p>Thông tin chi tiết về loài chim sẽ hiển thị ở đây.</p>
+        </div>
+
+    {% include 'partials/auth_modal.html' %}
+
+    <!-- Modal kết quả tìm kiếm & lọc (template phụ) -->
+    <div id="home-search-modal" class="modal" aria-hidden="true">
+        <div class="modal-content home-search-modal-content" role="dialog" aria-modal="true" aria-label="Kết quả tìm kiếm loài chim">
+            <span class="close" id="home-search-close">&times;</span>
+            <div class="home-search-modal-header">
+                <h4 style="margin: 0;">Kết quả tìm kiếm</h4>
+                <p id="home-search-subtitle" style="margin: 8px 0 0 0; opacity: 0.85;"></p>
+            </div>
+
+            <div id="home-search-loading" style="display:none; margin-top: 16px;">Đang tải dữ liệu...</div>
+            <div id="home-search-empty" style="display:none; margin-top: 16px;">Không tìm thấy kết quả phù hợp.</div>
+
+            <div id="home-search-results" class="home-search-results" style="margin-top: 16px;"></div>
+        </div>
+    </div>
+
+    <!-- Modal truy cập nhanh (template phụ) -->
+    <div id="home-quick-modal" class="modal" aria-hidden="true">
+        <div class="modal-content home-quick-modal-content" role="dialog" aria-modal="true" aria-label="Truy cập nhanh">
+            <span class="close" id="home-quick-close">&times;</span>
+            <div class="home-quick-modal-header">
+                <h4 id="home-quick-title" style="margin: 0;">Truy cập nhanh</h4>
+                <p id="home-quick-subtitle" style="margin: 8px 0 0 0; opacity: 0.85;"></p>
+            </div>
+
+            <div id="home-quick-loading" style="display:none; margin-top: 16px;">Đang tải dữ liệu...</div>
+            <div id="home-quick-empty" style="display:none; margin-top: 16px;">Không có dữ liệu để hiển thị.</div>
+
+            <!-- Birds list view -->
+            <div id="home-quick-birds" style="display:none; margin-top: 16px;">
+                <div id="home-quick-birds-results" class="home-search-results"></div>
+                <div class="home-quick-pagination" style="margin-top: 14px; display:flex; gap:10px; justify-content:flex-end; align-items:center;">
+                    <button type="button" class="btn-secondary" id="home-quick-prev">Trang trước</button>
+                    <span id="home-quick-page" style="min-width: 120px; text-align:center;"></span>
+                    <button type="button" class="btn-primary" id="home-quick-next">Trang sau</button>
+                </div>
+            </div>
+
+            <!-- Stats view -->
+            <div id="home-quick-stats" style="display:none; margin-top: 16px;">
+                <div class="home-quick-stats-layout">
+                    <div class="home-quick-stats-left">
+                        <div class="stats-grid--metrics home-quick-stats-metrics" id="home-quick-stats-metrics"></div>
+                    </div>
+
+                    <div class="home-quick-stats-right">
+                        <div class="stats-grid--charts home-quick-stats-charts">
+                            <div class="chart-card">
+                                <h4>Phân loại độ tin cậy</h4>
+                                <canvas id="homeQuickChartConfidence"></canvas>
+                            </div>
+                            <div class="chart-card">
+                                <h4>Top loài được nhận diện</h4>
+                                <canvas id="homeQuickChartTopSpecies"></canvas>
+                            </div>
+                            <div class="chart-card">
+                                <h4>Nhận diện theo thời gian</h4>
+                                <canvas id="homeQuickChartByTime"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scroll-to-top" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="{{ url_for('static', filename='js/slideshow.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/auth_modal.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/home_quick_modal.js') }}"></script>
+
+    <script>
+        // Used by shared recognition UI script
+        window.__SESSION_USER_ID__ = {{ (session.get('user_id') if session.get('role') == 'user' else None) | tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='js/recognition_ui.js') }}"></script>
+    
+    <script>
+        // Scroll to Top functionality
+        const scrollToTopBtn = document.getElementById('scroll-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.add('visible');
+            } else {
+                scrollToTopBtn.classList.remove('visible');
+            }
+        });
+        
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Hide loading overlay after page load
+        window.addEventListener('load', () => {
+            const loadingOverlay = document.getElementById('loading-overlay');
+            setTimeout(() => {
+                loadingOverlay.classList.remove('active');
+            }, 500);
+        });
+
+        // Auth modal JS is in static/js/auth_modal.js
+    </script>
+    <script src="{{ url_for('static', filename='js/header.js') }}"></script>
+
+    <!-- Bird Detail Modal (used by recognition section) -->
+    <div id="bird-detail-modal" class="bird-modal" style="display: none;">
+        <div class="modal-overlay" onclick="closeBirdDetail()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeBirdDetail()">✕</button>
+            <div id="bird-detail-content"></div>
+        </div>
+    </div>
+
+    <!-- Report Modal (used by recognition section) -->
+    <div id="report-modal" class="bird-modal" style="display: none;">
+        <div class="modal-overlay" onclick="closeReportModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeReportModal()">✕</button>
+            <h3 style="margin: 0 0 8px 0;">📝 Báo cáo sai</h3>
+            <p style="margin: 0 0 14px 0; color: #718096;">Mô tả lỗi nhận diện (bạn nghĩ đúng là loài nào / vì sao sai).</p>
+            <div class="form-group" style="margin-bottom: 10px;">
+                <textarea id="report-content" class="report-textarea" rows="4" placeholder="Ví dụ: Đây là ... vì ..."></textarea>
+            </div>
+            <div style="display:flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
+                <button class="btn-secondary" type="button" onclick="closeReportModal()">Hủy</button>
+                <button class="btn-primary" type="button" id="btn-report-submit" onclick="submitReport()"><span class="btn-icon">📩</span> Gửi báo cáo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Report Updates Modal -->
+    <div id="user-report-updates-modal" class="bird-modal" style="display: none;">
+        <div class="modal-overlay" onclick="closeUserReportUpdates()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeUserReportUpdates()">✕</button>
+            <h3 style="margin: 0 0 8px 0;">🔔 Thông báo báo cáo sai</h3>
+            <p style="margin: 0 0 14px 0; color: #718096;">Khi admin đánh dấu “Đã xử lý” hoặc “Từ chối”, bạn sẽ nhận được thông báo ở đây.</p>
+            <div id="user-report-updates-content" style="max-height: 60vh; overflow-y: auto;"></div>
+            <div style="display:flex; gap: 10px; justify-content: flex-end; margin-top: 14px;">
+                <button class="btn-secondary" type="button" onclick="closeUserReportUpdates()">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" style="display:none;"></div>
+
+    <script>
+        function _notifyToast(type, message) {
+            const toast = document.getElementById('toast');
+            if (!toast) {
+                if (message) alert(message);
+                return;
+            }
+            toast.className = `toast ${type || 'info'}`;
+            toast.textContent = message || '';
+            toast.style.display = 'block';
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 3500);
+        }
+
+        function closeUserReportUpdates() {
+            const modal = document.getElementById('user-report-updates-modal');
+            if (!modal) return;
+            modal.style.display = 'none';
+        }
+
+        async function markReportSeen(reportId) {
+            try {
+                await fetch(`/api/feedback/my-reports/${reportId}/seen`, { method: 'POST' });
+            } catch (_) {
+                // ignore
+            }
+        }
+
+        function renderUserReportUpdates(reports) {
+            const container = document.getElementById('user-report-updates-content');
+            if (!container) return;
+
+            if (!reports || reports.length === 0) {
+                container.innerHTML = '<div style="background:#fff; padding:12px; border:1px solid #e2e8f0; border-radius:10px;">Không có thông báo mới.</div>';
+                return;
+            }
+
+            const statusText = (s) => (s === 'resolved' ? 'Đã xử lý' : (s === 'rejected' ? 'Từ chối' : s));
+
+            container.innerHTML = reports.map(r => {
+                const birdName = r.result && r.result.bird ? r.result.bird.name_vi : 'Không xác định';
+                const adminNote = (r.admin_note || '').trim();
+                const noteHtml = adminNote ? `<div style="margin-top:8px; background:#f8f9fa; padding:10px; border-radius:8px; white-space:pre-wrap;"><strong>Ghi chú admin:</strong> ${adminNote}</div>` : '';
+                const contentHtml = `<div style="margin-top:8px; background:#fff; padding:10px; border:1px solid #e2e8f0; border-radius:8px; white-space:pre-wrap;">${r.report_content || ''}</div>`;
+                return `
+                    <div style="border:1px solid #e2e8f0; border-radius:12px; padding:12px; margin-bottom:12px; background:#ffffff;">
+                        <div style="display:flex; justify-content: space-between; gap:10px; flex-wrap: wrap; align-items:center;">
+                            <div>
+                                <strong>#${r.id}</strong> — <strong>${statusText(r.status)}</strong>
+                                <div style="color:#718096; font-size: 0.95rem;">Loài nhận diện: ${birdName}</div>
+                            </div>
+                            <button class="btn-secondary" type="button" data-report-id="${r.id}">Đã xem</button>
+                        </div>
+                        <div style="margin-top:10px;">
+                            <div><strong>Nội dung bạn báo cáo:</strong></div>
+                            ${contentHtml}
+                            ${noteHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.querySelectorAll('button[data-report-id]').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const id = btn.getAttribute('data-report-id');
+                    if (!id) return;
+                    await markReportSeen(id);
+                    btn.textContent = 'Đã xem ✓';
+                    btn.disabled = true;
+                });
+            });
+        }
+
+        async function checkMyReportUpdates() {
+            try {
+                const resp = await fetch('/api/feedback/my-reports/updates');
+                const data = await resp.json();
+                if (!data || !data.success) return;
+                const reports = data.reports || [];
+                if (reports.length > 0) {
+                    _notifyToast('info', `Bạn có ${reports.length} báo cáo đã được cập nhật`);
+                    renderUserReportUpdates(reports);
+                    const modal = document.getElementById('user-report-updates-modal');
+                    if (modal) modal.style.display = 'block';
+                }
+            } catch (e) {
+                // ignore
+            }
+        }
+
+        {% if session.get('role') == 'user' %}
+        document.addEventListener('DOMContentLoaded', () => {
+            checkMyReportUpdates();
+        });
+        {% endif %}
+    </script>
+</body>
+</html>

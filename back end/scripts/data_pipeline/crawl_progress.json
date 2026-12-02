@@ -1,0 +1,1339 @@
+{
+  "1_Amur falcon": {
+    "bird_id": 1,
+    "name_sci": "Amur falcon",
+    "name_vi": "CẮT AMUR",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T14:20:03.852992"
+  },
+  "2_Ashy drongo": {
+    "bird_id": 2,
+    "name_sci": "Ashy drongo",
+    "name_vi": "CHÈO BẺO XÁM",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T14:23:53.212810"
+  },
+  "3_Asian brown": {
+    "bird_id": 3,
+    "name_sci": "Asian brown",
+    "name_vi": "ĐỚP RUỒI NÂU",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T14:27:29.697965"
+  },
+  "4_Asian dowitcher": {
+    "bird_id": 4,
+    "name_sci": "Asian dowitcher",
+    "name_vi": "CHOẮT CHÂN MÀNG LỚN",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T14:32:12.769659"
+  },
+  "5_Asian koel": {
+    "bird_id": 5,
+    "name_sci": "Asian koel",
+    "name_vi": "TU HÚ",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T14:36:06.592532"
+  },
+  "6_Australasian bushlark": {
+    "bird_id": 6,
+    "name_sci": "Australasian bushlark",
+    "name_vi": "SƠN CA JAVA",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T14:40:42.107893"
+  },
+  "7_Baer's pochard": {
+    "bird_id": 7,
+    "name_sci": "Baer's pochard",
+    "name_vi": "VỊT ĐẦU ĐEN",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T14:45:12.917710"
+  },
+  "8_Bar-tailed godwit": {
+    "bird_id": 8,
+    "name_sci": "Bar-tailed godwit",
+    "name_vi": "CHOẮT MỎ THẲNG ĐUÔI VẰN",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T14:49:56.596722"
+  },
+  "9_Black baza": {
+    "bird_id": 9,
+    "name_sci": "Black baza",
+    "name_vi": "DIỀU MÀO",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T14:55:15.055354"
+  },
+  "10_Black bittern": {
+    "bird_id": 10,
+    "name_sci": "Black bittern",
+    "name_vi": "CÒ HƯƠNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T14:58:47.648349"
+  },
+  "11_Black drongo": {
+    "bird_id": 11,
+    "name_sci": "Black drongo",
+    "name_vi": "CHÈO BẺO ĐEN",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T15:03:53.783029"
+  },
+  "12_Black faced": {
+    "bird_id": 12,
+    "name_sci": "Black faced",
+    "name_vi": "CÒ THÌA MẶT ĐEN",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T15:07:44.916161"
+  },
+  "13_Black naped": {
+    "bird_id": 13,
+    "name_sci": "Black naped",
+    "name_vi": "VÀNG ANH TRUNG QUỐC",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T15:12:04.749033"
+  },
+  "14_Black-browed reed": {
+    "bird_id": 14,
+    "name_sci": "Black-browed reed",
+    "name_vi": "CHÍCH MÀY ĐEN",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T15:16:03.655133"
+  },
+  "15_Black-capped kingfisher": {
+    "bird_id": 15,
+    "name_sci": "Black-capped kingfisher",
+    "name_vi": "SẢ ĐẦU ĐEN",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T15:19:37.385085"
+  },
+  "16_Black-crowned night": {
+    "bird_id": 16,
+    "name_sci": "Black-crowned night",
+    "name_vi": "VẠC XÁM (VẠC)",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T15:23:36.370859"
+  },
+  "17_Black-faced bunting": {
+    "bird_id": 17,
+    "name_sci": "Black-faced bunting",
+    "name_vi": "SẺ ĐỒNG MẶT ĐEN",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T15:26:48.421337"
+  },
+  "18_Black-headed gull": {
+    "bird_id": 18,
+    "name_sci": "Black-headed gull",
+    "name_vi": "MÒNG BỂ ĐẦU ĐEN",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T15:31:45.230487"
+  },
+  "19_Black-headed ibis": {
+    "bird_id": 19,
+    "name_sci": "Black-headed ibis",
+    "name_vi": "QUẮM ĐẦU ĐEN",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T15:35:22.635852"
+  },
+  "20_Black-tailed godwit": {
+    "bird_id": 20,
+    "name_sci": "Black-tailed godwit",
+    "name_vi": "CHOẮT MỎ THẲNG ĐUÔI ĐEN",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T15:39:45.082522"
+  },
+  "21_Black-tailed gull": {
+    "bird_id": 21,
+    "name_sci": "Black-tailed gull",
+    "name_vi": "MÒNG BIỂN ĐUÔI ĐEN",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T15:45:14.528397"
+  },
+  "22_Black-winged stilt": {
+    "bird_id": 22,
+    "name_sci": "Black-winged stilt",
+    "name_vi": "CÀ KHEO",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T15:50:15.954760"
+  },
+  "23_Blue rock": {
+    "bird_id": 23,
+    "name_sci": "Blue rock",
+    "name_vi": "HOÉT ĐÁ",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T15:54:08.013749"
+  },
+  "24_Blue whistling": {
+    "bird_id": 24,
+    "name_sci": "Blue whistling",
+    "name_vi": "HOÉT XANH",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T15:58:12.451495"
+  },
+  "25_Blue-and-white flycatcher": {
+    "bird_id": 25,
+    "name_sci": "Blue-and-white flycatcher",
+    "name_vi": "ĐỚP RUỒI NHẬT BẢN",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T16:02:44.521014"
+  },
+  "26_Blue-tailed bee-eater": {
+    "bird_id": 26,
+    "name_sci": "Blue-tailed bee-eater",
+    "name_vi": "TRẢU NGỰC NÂU",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T16:11:32.001743"
+  },
+  "27_bluethroat_sp": {
+    "bird_id": 27,
+    "name_sci": "bluethroat_sp",
+    "name_vi": "OANH CỔ XANH",
+    "downloaded": 0,
+    "last_updated": "2025-12-16T16:11:35.007157"
+  },
+  "28_Blyth's leaf": {
+    "bird_id": 28,
+    "name_sci": "Blyth's leaf",
+    "name_vi": "CHÍCH ĐUÔI XÁM",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T16:16:19.356664"
+  },
+  "29_Broad-billed sandpiper": {
+    "bird_id": 29,
+    "name_sci": "Broad-billed sandpiper",
+    "name_vi": "RẼ MỎ RỘNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T16:20:33.961769"
+  },
+  "30_Brown shrike": {
+    "bird_id": 30,
+    "name_sci": "Brown shrike",
+    "name_vi": "BÁCH THANH NÂU",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T16:25:58.961192"
+  },
+  "31_Caspian tern": {
+    "bird_id": 31,
+    "name_sci": "Caspian tern",
+    "name_vi": "NHÀN CAXPIA",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T16:33:00.144676"
+  },
+  "32_Cattle egret": {
+    "bird_id": 32,
+    "name_sci": "Cattle egret",
+    "name_vi": "CÒ RUỒI",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T16:36:36.526911"
+  },
+  "33_Chestnut-eared bunting": {
+    "bird_id": 33,
+    "name_sci": "Chestnut-eared bunting",
+    "name_vi": "SẺ ĐỒNG ĐẦU XÁM",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T16:40:24.568895"
+  },
+  "34_Chestnut-winged cuckoo": {
+    "bird_id": 34,
+    "name_sci": "Chestnut-winged cuckoo",
+    "name_vi": "KHÁT NƯỚC",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T16:44:49.922038"
+  },
+  "35_Chinese pond": {
+    "bird_id": 35,
+    "name_sci": "Chinese pond",
+    "name_vi": "CÒ BỢ TRUNG QUỐC",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T16:49:22.645423"
+  },
+  "36_Chinese sparrowhawk": {
+    "bird_id": 36,
+    "name_sci": "Chinese sparrowhawk",
+    "name_vi": "ƯNG LƯNG ĐEN",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T16:59:12.097980"
+  },
+  "37_Cinnamon bittern": {
+    "bird_id": 37,
+    "name_sci": "Cinnamon bittern",
+    "name_vi": "CÒ LỬA (CÒ LÙN HUNG)",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T17:03:41.348415"
+  },
+  "38_Collared kingfisher": {
+    "bird_id": 38,
+    "name_sci": "Collared kingfisher",
+    "name_vi": "SẢ KHOANG CỔ",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T17:09:05.977841"
+  },
+  "39_Common coot": {
+    "bird_id": 39,
+    "name_sci": "Common coot",
+    "name_vi": "SÂM CẦM",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T17:13:59.071825"
+  },
+  "40_Common greenshank": {
+    "bird_id": 40,
+    "name_sci": "Common greenshank",
+    "name_vi": "CHOẮT LỚN",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T17:18:00.891783"
+  },
+  "41_Common kestrel": {
+    "bird_id": 41,
+    "name_sci": "Common kestrel",
+    "name_vi": "CẮT LƯNG HUNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T17:23:08.883596"
+  },
+  "42_Common kingfisher": {
+    "bird_id": 42,
+    "name_sci": "Common kingfisher",
+    "name_vi": "BỒNG CHANH",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T17:27:25.282503"
+  },
+  "43_Common moorhen": {
+    "bird_id": 43,
+    "name_sci": "Common moorhen",
+    "name_vi": "Kịch",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T17:31:17.171875"
+  },
+  "44_Common pochard": {
+    "bird_id": 44,
+    "name_sci": "Common pochard",
+    "name_vi": "Vịt đầu đỏ",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T17:38:55.842279"
+  },
+  "45_Common sandpiper": {
+    "bird_id": 45,
+    "name_sci": "Common sandpiper",
+    "name_vi": "Choắt Nhỏ",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T17:43:13.778142"
+  },
+  "46_Common snipe": {
+    "bird_id": 46,
+    "name_sci": "Common snipe",
+    "name_vi": "RẼ GIUN THƯỜNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T17:47:37.603966"
+  },
+  "47_Common teal": {
+    "bird_id": 47,
+    "name_sci": "Common teal",
+    "name_vi": "MỒNG KÉT",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T17:51:59.280736"
+  },
+  "48_Curlew sandpiper": {
+    "bird_id": 48,
+    "name_sci": "Curlew sandpiper",
+    "name_vi": "RẼ BỤNG NÂU",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T17:59:40.616947"
+  },
+  "49_dunlin_sp": {
+    "bird_id": 49,
+    "name_sci": "dunlin_sp",
+    "name_vi": "RẼ TRÁN TRẮNG",
+    "downloaded": 0,
+    "last_updated": "2025-12-16T17:59:43.625017"
+  },
+  "50_Eastern curlew": {
+    "bird_id": 50,
+    "name_sci": "Eastern curlew",
+    "name_vi": "CHOẮT MỎ CONG HÔNG NÂU",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T18:05:26.447427"
+  },
+  "51_Eurasian blackbird": {
+    "bird_id": 51,
+    "name_sci": "Eurasian blackbird",
+    "name_vi": "HOÉT ĐEN",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T18:09:25.897137"
+  },
+  "52_Eurasian curlew": {
+    "bird_id": 52,
+    "name_sci": "Eurasian curlew",
+    "name_vi": "CẮT TRUNG QUỐC",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T18:14:43.789372"
+  },
+  "53_Eurasian sparrowhawk": {
+    "bird_id": 53,
+    "name_sci": "Eurasian sparrowhawk",
+    "name_vi": "ƯNG MÀY TRẮNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T18:19:38.823855"
+  },
+  "54_Eurasian spoonbill": {
+    "bird_id": 54,
+    "name_sci": "Eurasian spoonbill",
+    "name_vi": "CÒ THÌA Á ÂU",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T18:24:02.846700"
+  },
+  "55_Eurasian tree": {
+    "bird_id": 55,
+    "name_sci": "Eurasian tree",
+    "name_vi": "SẺ",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T18:29:31.318867"
+  },
+  "56_Eurasian woodcock": {
+    "bird_id": 56,
+    "name_sci": "Eurasian woodcock",
+    "name_vi": "RẼ GÀ",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T18:33:59.442926"
+  },
+  "57_Fairy pitta": {
+    "bird_id": 57,
+    "name_sci": "Fairy pitta",
+    "name_vi": "ĐUÔI CỤT BỤNG ĐỎ",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T18:40:36.813242"
+  },
+  "58_Fork-tailed swift": {
+    "bird_id": 58,
+    "name_sci": "Fork-tailed swift",
+    "name_vi": "YẾN HÔNG TRẮNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T18:58:33.606128"
+  },
+  "59_gadwall_sp": {
+    "bird_id": 59,
+    "name_sci": "gadwall_sp",
+    "name_vi": "VỊT CÁNH TRẮNG",
+    "downloaded": 0,
+    "last_updated": "2025-12-16T18:58:36.614349"
+  },
+  "60_Great bittern": {
+    "bird_id": 60,
+    "name_sci": "Great bittern",
+    "name_vi": "Vạc Rạ",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T19:03:27.766043"
+  },
+  "61_Great egret": {
+    "bird_id": 61,
+    "name_sci": "Great egret",
+    "name_vi": "CÒ TRẮNG LỚN",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T19:14:26.789334"
+  },
+  "62_Great knot": {
+    "bird_id": 62,
+    "name_sci": "Great knot",
+    "name_vi": "RẼ LỚN NGỰC ĐỐM",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T19:20:54.651794"
+  },
+  "63_Great thick-knee": {
+    "bird_id": 63,
+    "name_sci": "Great thick-knee",
+    "name_vi": "RẼ MỎ TO",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T19:27:34.755279"
+  },
+  "64_Great tit": {
+    "bird_id": 64,
+    "name_sci": "Great tit",
+    "name_vi": "BẠC MÁ",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T19:37:27.173809"
+  },
+  "65_Greater coucal": {
+    "bird_id": 65,
+    "name_sci": "Greater coucal",
+    "name_vi": "BÌM BỊP LỚN",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T19:44:42.032340"
+  },
+  "66_Greater sand": {
+    "bird_id": 66,
+    "name_sci": "Greater sand",
+    "name_vi": "CHOI CHOI LỚN",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T20:34:16.413935"
+  },
+  "67_Green-crowned warbler": {
+    "bird_id": 67,
+    "name_sci": "Green-crowned warbler",
+    "name_vi": "CHÍCH VÀNG MÀY ĐEN (CHÍCH ĐỚP RUỒI MÀY ĐEN)",
+    "downloaded": 68,
+    "last_updated": "2025-12-17T15:31:04.907387"
+  },
+  "68_Grey bushchat": {
+    "bird_id": 68,
+    "name_sci": "Grey bushchat",
+    "name_vi": "SẺ BỤI XÁM",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T21:19:51.042393"
+  },
+  "69_Grey heron": {
+    "bird_id": 69,
+    "name_sci": "Grey heron",
+    "name_vi": "DIỆC XÁM",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T21:26:58.954402"
+  },
+  "70_Grey plover": {
+    "bird_id": 70,
+    "name_sci": "Grey plover",
+    "name_vi": "CHOI CHOI XÁM",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T21:33:59.283143"
+  },
+  "71_Grey backed": {
+    "bird_id": 71,
+    "name_sci": "Grey backed",
+    "name_vi": "BÁCH THANH LƯNG XÁM",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T21:40:31.378924"
+  },
+  "72_Grey-faced buzzard": {
+    "bird_id": 72,
+    "name_sci": "Grey-faced buzzard",
+    "name_vi": "DIỀU ẤN ĐỘ",
+    "downloaded": 69,
+    "last_updated": "2025-12-17T15:32:37.339444"
+  },
+  "73_Grey-headed lapwing": {
+    "bird_id": 73,
+    "name_sci": "Grey-headed lapwing",
+    "name_vi": "TE VÀNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T22:30:15.250397"
+  },
+  "74_Grey-tailed tattler": {
+    "bird_id": 74,
+    "name_sci": "Grey-tailed tattler",
+    "name_vi": "CHOẮT LÙN ĐUÔI XÁM",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T22:37:26.051451"
+  },
+  "75_Gull-billed tern": {
+    "bird_id": 75,
+    "name_sci": "Gull-billed tern",
+    "name_vi": "NHÀN CHÂN ĐEN",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T22:52:06.326881"
+  },
+  "76_Hainan blue": {
+    "bird_id": 76,
+    "name_sci": "Hainan blue",
+    "name_vi": "ĐỚP RUỒI HẢI NAM",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T23:10:34.001392"
+  },
+  "77_Heuglin's gull": {
+    "bird_id": 77,
+    "name_sci": "Heuglin's gull",
+    "name_vi": "MÒNG BỂ CHÂN VÀNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T23:18:14.262732"
+  },
+  "78_Indian cuckoo": {
+    "bird_id": 78,
+    "name_sci": "Indian cuckoo",
+    "name_vi": "BẮT CÔ TRÓI CỘT",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T23:23:24.906394"
+  },
+  "79_Intermediate egret": {
+    "bird_id": 79,
+    "name_sci": "Intermediate egret",
+    "name_vi": "CÒ TRẮNG NHỠ",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T23:28:04.923110"
+  },
+  "80_Japanese quail": {
+    "bird_id": 80,
+    "name_sci": "Japanese quail",
+    "name_vi": "CAY NHẬT BẢN",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T23:34:09.308703"
+  },
+  "81_Japanese sparrowhawk": {
+    "bird_id": 81,
+    "name_sci": "Japanese sparrowhawk",
+    "name_vi": "ƯNG NHẬT BẢN",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T23:47:06.746442"
+  },
+  "82_Japanese white-eye": {
+    "bird_id": 82,
+    "name_sci": "Japanese white-eye",
+    "name_vi": "VÀNH KHUYÊN NHẬT BẢN",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T23:52:53.883120"
+  },
+  "83_Kentish plover": {
+    "bird_id": 83,
+    "name_sci": "Kentish plover",
+    "name_vi": "CHOI CHOI KHOANG CỔ",
+    "downloaded": 70,
+    "last_updated": "2025-12-16T23:59:16.635400"
+  },
+  "84_Lanceolated warbler": {
+    "bird_id": 84,
+    "name_sci": "Lanceolated warbler",
+    "name_vi": "CHÍCH ĐẦM LẦY NHỎ",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T00:05:40.769925"
+  },
+  "85_Large hawk-cuckoo": {
+    "bird_id": 85,
+    "name_sci": "Large hawk-cuckoo",
+    "name_vi": "CHÈO CHẸO LỚN",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T00:09:04.866315"
+  },
+  "86_Lesser coucal": {
+    "bird_id": 86,
+    "name_sci": "Lesser coucal",
+    "name_vi": "BÌM BỊP NHỎ",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T00:13:28.985855"
+  },
+  "87_Lesser cuckoo": {
+    "bird_id": 87,
+    "name_sci": "Lesser cuckoo",
+    "name_vi": "CU CU NHỎ",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T00:18:41.966130"
+  },
+  "88_Lesser sand": {
+    "bird_id": 88,
+    "name_sci": "Lesser sand",
+    "name_vi": "CHOI CHOI MÔNG CỔ",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T00:23:47.506976"
+  },
+  "89_Light-vented bulbul": {
+    "bird_id": 89,
+    "name_sci": "Light-vented bulbul",
+    "name_vi": "BÔNG LAU TRUNG QUỐC",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T00:27:49.096974"
+  },
+  "90_Little egret": {
+    "bird_id": 90,
+    "name_sci": "Little egret",
+    "name_vi": "CÒ TRẮNG NHỎ",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T00:32:36.582272"
+  },
+  "91_Little grebe": {
+    "bird_id": 91,
+    "name_sci": "Little grebe",
+    "name_vi": "LE HÔI",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T00:37:25.858987"
+  },
+  "92_Little heron": {
+    "bird_id": 92,
+    "name_sci": "Little heron",
+    "name_vi": "CÒ XANH",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T00:41:20.320366"
+  },
+  "93_Little ringed": {
+    "bird_id": 93,
+    "name_sci": "Little ringed",
+    "name_vi": "CHOI CHOI NHỎ",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T00:45:31.120254"
+  },
+  "94_Little stint": {
+    "bird_id": 94,
+    "name_sci": "Little stint",
+    "name_vi": "RẼ NHỎ",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T00:49:26.863501"
+  },
+  "95_Little tern": {
+    "bird_id": 95,
+    "name_sci": "Little tern",
+    "name_vi": "NHÀN NHỎ",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T00:56:49.549957"
+  },
+  "96_Long tailed": {
+    "bird_id": 96,
+    "name_sci": "Long tailed",
+    "name_vi": "BÁCH THANH ĐUÔI DÀI",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T01:01:01.005154"
+  },
+  "97_Long-billed dowitcher": {
+    "bird_id": 97,
+    "name_sci": "Long-billed dowitcher",
+    "name_vi": "RẼ MỎ DÀI",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T01:05:26.773553"
+  },
+  "98_Long-toed stint": {
+    "bird_id": 98,
+    "name_sci": "Long-toed stint",
+    "name_vi": "RẼ NGÓN DÀI",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T01:09:29.429147"
+  },
+  "99_mallard_sp": {
+    "bird_id": 99,
+    "name_sci": "mallard_sp",
+    "name_vi": "VỊT CỔ XANH",
+    "downloaded": 0,
+    "last_updated": "2025-12-17T01:09:32.433840"
+  },
+  "100_Manchurian reed": {
+    "bird_id": 100,
+    "name_sci": "Manchurian reed",
+    "name_vi": "CHÍCH MÃN CHÂU",
+    "downloaded": 46,
+    "last_updated": "2025-12-17T01:13:00.277581"
+  },
+  "101_Marsh sandpiper": {
+    "bird_id": 101,
+    "name_sci": "Marsh sandpiper",
+    "name_vi": "CHOẮT ĐỐM ĐEN",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T01:17:27.136716"
+  },
+  "102_merlin_sp": {
+    "bird_id": 102,
+    "name_sci": "merlin_sp",
+    "name_vi": "CẮT LƯNG XÁM",
+    "downloaded": 0,
+    "last_updated": "2025-12-17T01:17:30.142550"
+  },
+  "103_Nordmann’s greenshank": {
+    "bird_id": 103,
+    "name_sci": "Nordmann’s greenshank",
+    "name_vi": "CHOẮT LỚN MỎ VÀNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T01:22:49.960917"
+  },
+  "104_Northern pintail": {
+    "bird_id": 104,
+    "name_sci": "Northern pintail",
+    "name_vi": "VỊT MỐC",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T01:27:50.039234"
+  },
+  "105_Northern shoveler": {
+    "bird_id": 105,
+    "name_sci": "Northern shoveler",
+    "name_vi": "VỊT MỎ THÌA",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T01:31:37.158519"
+  },
+  "106_Olive-backed pipit": {
+    "bird_id": 106,
+    "name_sci": "Olive-backed pipit",
+    "name_vi": "CHIM MANH VÂN NAM",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T01:36:02.580061"
+  },
+  "107_Orange-headed thrush": {
+    "bird_id": 107,
+    "name_sci": "Orange-headed thrush",
+    "name_vi": "HOÉT VÀNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T01:40:06.696549"
+  },
+  "108_Oriental magpie": {
+    "bird_id": 108,
+    "name_sci": "Oriental magpie",
+    "name_vi": "CHÍCH CHOÈ THAN",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T01:43:56.933231"
+  },
+  "109_Oriental pratincole": {
+    "bird_id": 109,
+    "name_sci": "Oriental pratincole",
+    "name_vi": "DÔ NÁCH NÂU",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T01:48:02.278553"
+  },
+  "110_Oriental reed": {
+    "bird_id": 110,
+    "name_sci": "Oriental reed",
+    "name_vi": "CHÍCH PHƯƠNG ĐÔNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T01:51:14.720717"
+  },
+  "111_Oriental skylark": {
+    "bird_id": 111,
+    "name_sci": "Oriental skylark",
+    "name_vi": "SƠN CA",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T01:55:00.696482"
+  },
+  "112_Oriental turtle": {
+    "bird_id": 112,
+    "name_sci": "Oriental turtle",
+    "name_vi": "CU SEN",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T01:58:43.988380"
+  },
+  "113_Pacific golden": {
+    "bird_id": 113,
+    "name_sci": "Pacific golden",
+    "name_vi": "CHOI CHOI VÀNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T02:03:08.329397"
+  },
+  "114_Pacific reef": {
+    "bird_id": 114,
+    "name_sci": "Pacific reef",
+    "name_vi": "CÒ ĐEN",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T02:06:01.333367"
+  },
+  "115_Pallas's gull": {
+    "bird_id": 115,
+    "name_sci": "Pallas's gull",
+    "name_vi": "MÒNG BỂ PALLAS",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T02:12:30.949257"
+  },
+  "116_Peregrine falcon": {
+    "bird_id": 116,
+    "name_sci": "Peregrine falcon",
+    "name_vi": "CẮT LỚN",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T02:18:48.108569"
+  },
+  "117_Pheasant-tailed jacana": {
+    "bird_id": 117,
+    "name_sci": "Pheasant-tailed jacana",
+    "name_vi": "GÀ LÔI NƯỚC",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T02:22:27.537477"
+  },
+  "118_Pied harrier": {
+    "bird_id": 118,
+    "name_sci": "Pied harrier",
+    "name_vi": "DIỀU MƯỚP",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T02:29:00.141187"
+  },
+  "119_Pied kingfisher": {
+    "bird_id": 119,
+    "name_sci": "Pied kingfisher",
+    "name_vi": "BÓI CÁ NHỎ",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T02:33:44.033621"
+  },
+  "120_Pintail snipe": {
+    "bird_id": 120,
+    "name_sci": "Pintail snipe",
+    "name_vi": "RẼ GIUN Á CHÂU",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T02:37:06.638235"
+  },
+  "121_Plain prinia": {
+    "bird_id": 121,
+    "name_sci": "Plain prinia",
+    "name_vi": "CHIỀN CHIỆN BỤNG HUNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T02:41:24.031017"
+  },
+  "122_Plaintive cuckoo": {
+    "bird_id": 122,
+    "name_sci": "Plaintive cuckoo",
+    "name_vi": "TÌM VỊT",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T02:46:26.720374"
+  },
+  "123_Purple heron": {
+    "bird_id": 123,
+    "name_sci": "Purple heron",
+    "name_vi": "DIỆC LỬA",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T02:50:47.099734"
+  },
+  "124_Purple swamphen": {
+    "bird_id": 124,
+    "name_sci": "Purple swamphen",
+    "name_vi": "XÍT",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T02:53:56.835495"
+  },
+  "125_Red collared": {
+    "bird_id": 125,
+    "name_sci": "Red collared",
+    "name_vi": "CU NGÓI",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T02:58:26.367325"
+  },
+  "126_Red knot": {
+    "bird_id": 126,
+    "name_sci": "Red knot",
+    "name_vi": "RẼ LƯNG NÂU",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T03:02:49.115664"
+  },
+  "127_Red-necked phalarope": {
+    "bird_id": 127,
+    "name_sci": "Red-necked phalarope",
+    "name_vi": "RẼ CỔ ĐỎ",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T03:08:13.430266"
+  },
+  "128_Red-necked stint": {
+    "bird_id": 128,
+    "name_sci": "Red-necked stint",
+    "name_vi": "RẼ CỔ HUNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T03:11:24.741605"
+  },
+  "129_Red-throated flycatcher": {
+    "bird_id": 129,
+    "name_sci": "Red-throated flycatcher",
+    "name_vi": "ĐỚP RUỒI HỌNG ĐỎ",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T03:15:37.203778"
+  },
+  "130_Red-throated pipit": {
+    "bird_id": 130,
+    "name_sci": "Red-throated pipit",
+    "name_vi": "CHIM MANH HỌNG ĐỎ",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T03:19:04.681475"
+  },
+  "131_Red-whiskered bulbul": {
+    "bird_id": 131,
+    "name_sci": "Red-whiskered bulbul",
+    "name_vi": "CHÀO MÀO",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T03:23:25.061523"
+  },
+  "132_Richard's pipit": {
+    "bird_id": 132,
+    "name_sci": "Richard's pipit",
+    "name_vi": "CHIM MANH LỚN",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T03:26:33.395990"
+  },
+  "133_Ruddy turnstone": {
+    "bird_id": 133,
+    "name_sci": "Ruddy turnstone",
+    "name_vi": "RẼ KHOANG",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T03:30:40.095953"
+  },
+  "134_Ruddy-breasted crake": {
+    "bird_id": 134,
+    "name_sci": "Ruddy-breasted crake",
+    "name_vi": "CUỐC NGỰC NÂU",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T03:33:38.809815"
+  },
+  "135_ruff_sp": {
+    "bird_id": 135,
+    "name_sci": "ruff_sp",
+    "name_vi": "RẼ LỚN",
+    "downloaded": 0,
+    "last_updated": "2025-12-17T03:33:41.817470"
+  },
+  "136_Rusty-rumped warbler": {
+    "bird_id": 136,
+    "name_sci": "Rusty-rumped warbler",
+    "name_vi": "CHÍCH ĐẦM LẦY LỚN",
+    "downloaded": 0,
+    "last_updated": "2025-12-17T03:33:43.465640"
+  },
+  "137_sanderling_sp": {
+    "bird_id": 137,
+    "name_sci": "sanderling_sp",
+    "name_vi": "RẼ CỔ XÁM",
+    "downloaded": 0,
+    "last_updated": "2025-12-17T03:33:44.087235"
+  },
+  "138_Saunders's gull": {
+    "bird_id": 138,
+    "name_sci": "Saunders's gull",
+    "name_vi": "MÒNG BỂ MỎ NGẮN",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T03:40:39.029555"
+  },
+  "139_Scaly thrush": {
+    "bird_id": 139,
+    "name_sci": "Scaly thrush",
+    "name_vi": "SÁO ĐẤT",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T03:44:18.866808"
+  },
+  "140_Scaly-breasted munia": {
+    "bird_id": 140,
+    "name_sci": "Scaly-breasted munia",
+    "name_vi": "DI ĐÁ",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T03:47:55.506832"
+  },
+  "141_Scaly-sided merganser": {
+    "bird_id": 141,
+    "name_sci": "Scaly-sided merganser",
+    "name_vi": "VỊT MỎ NHỌN NGỰC ĐỎ",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T03:50:54.167094"
+  },
+  "142_Sharp-tailed sandpiper": {
+    "bird_id": 142,
+    "name_sci": "Sharp-tailed sandpiper",
+    "name_vi": "RẼ ĐUÔI NHỌN",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T03:54:32.246096"
+  },
+  "143_Siberian rubythroat": {
+    "bird_id": 143,
+    "name_sci": "Siberian rubythroat",
+    "name_vi": "OANH CỔ ĐỎ",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T03:58:13.768499"
+  },
+  "144_Siberian stonechat": {
+    "bird_id": 144,
+    "name_sci": "Siberian stonechat",
+    "name_vi": "SẺ BỤI ĐẦU ĐEN",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T04:01:48.661956"
+  },
+  "145_Siberian thrush": {
+    "bird_id": 145,
+    "name_sci": "Siberian thrush",
+    "name_vi": "HOÉT SIBERI",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T04:05:23.405195"
+  },
+  "146_Slaty-breasted rail": {
+    "bird_id": 146,
+    "name_sci": "Slaty-breasted rail",
+    "name_vi": "GÀ NƯỚC VẰN",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T04:08:52.711765"
+  },
+  "147_Small niltava": {
+    "bird_id": 147,
+    "name_sci": "Small niltava",
+    "name_vi": "ĐỚP RUỒI TRÁN ĐEN",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T04:13:09.287618"
+  },
+  "148_Sooty-headed bulbul": {
+    "bird_id": 148,
+    "name_sci": "Sooty-headed bulbul",
+    "name_vi": "BÔNG LAU ĐÍT ĐỎ (BÔNG LAU TAI TRẮNG)",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T04:16:47.223868"
+  },
+  "149_Spangled drongo": {
+    "bird_id": 149,
+    "name_sci": "Spangled drongo",
+    "name_vi": "CHÈO BÈO BỜM",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T04:21:04.188063"
+  },
+  "150_Spoon-billed sandpiper": {
+    "bird_id": 150,
+    "name_sci": "Spoon-billed sandpiper",
+    "name_vi": "RẼ MỎ THÌA",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T04:26:35.656981"
+  },
+  "151_Spot-billed duck": {
+    "bird_id": 151,
+    "name_sci": "Spot-billed duck",
+    "name_vi": "VỊT TRỜI",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T04:30:46.056412"
+  },
+  "152_Spotted dove": {
+    "bird_id": 152,
+    "name_sci": "Spotted dove",
+    "name_vi": "CU GÁY",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T04:34:31.103333"
+  },
+  "153_Spotted redshank": {
+    "bird_id": 153,
+    "name_sci": "Spotted redshank",
+    "name_vi": "CHOẮT CHÂN ĐỎ",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T04:38:45.077971"
+  },
+  "154_Sulphur-breasted warbler": {
+    "bird_id": 154,
+    "name_sci": "Sulphur-breasted warbler",
+    "name_vi": "CHÍCH NGỰC VÀNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T04:43:04.542229"
+  },
+  "155_Terek sandpiper": {
+    "bird_id": 155,
+    "name_sci": "Terek sandpiper",
+    "name_vi": "CHOẮT CHÂN MÀNG BÉ",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T04:46:36.462274"
+  },
+  "156_Thick-billed green": {
+    "bird_id": 156,
+    "name_sci": "Thick-billed green",
+    "name_vi": "CU XANH MỎ QUẶP",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T04:50:43.633945"
+  },
+  "157_Thick-billed warbler": {
+    "bird_id": 157,
+    "name_sci": "Thick-billed warbler",
+    "name_vi": "CHÍCH MỎ RỘNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T04:54:16.438724"
+  },
+  "158_Tufted duck": {
+    "bird_id": 158,
+    "name_sci": "Tufted duck",
+    "name_vi": "VỊT MÀO",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T05:00:49.923666"
+  },
+  "159_whimbrel_sp": {
+    "bird_id": 159,
+    "name_sci": "whimbrel_sp",
+    "name_vi": "CHOẮT MỎ CONG BÉ",
+    "downloaded": 0,
+    "last_updated": "2025-12-17T05:00:52.931089"
+  },
+  "160_Whiskered tern": {
+    "bird_id": 160,
+    "name_sci": "Whiskered tern",
+    "name_vi": "NHÀN ĐEN",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T05:05:48.163234"
+  },
+  "161_White wagtail": {
+    "bird_id": 161,
+    "name_sci": "White wagtail",
+    "name_vi": "CHÌA VÔI TRẮNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T05:10:04.988766"
+  },
+  "162_White-breasted waterhen": {
+    "bird_id": 162,
+    "name_sci": "White-breasted waterhen",
+    "name_vi": "CUỐC NGỰC TRẮNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T05:13:28.281592"
+  },
+  "163_White-shouldered starling": {
+    "bird_id": 163,
+    "name_sci": "White-shouldered starling",
+    "name_vi": "SÁO ĐÁ TRUNG QUỐC",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T05:16:26.284050"
+  },
+  "164_White-tailed leaf": {
+    "bird_id": 164,
+    "name_sci": "White-tailed leaf",
+    "name_vi": "CHÍCH ĐUÔI TRẮNG",
+    "downloaded": 0,
+    "last_updated": "2025-12-17T05:16:29.289206"
+  },
+  "165_White-throated fantail": {
+    "bird_id": 165,
+    "name_sci": "White-throated fantail",
+    "name_vi": "RẺ QUẠT HỌNG TRẮNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T05:20:05.565619"
+  },
+  "166_White-throated kingfisher": {
+    "bird_id": 166,
+    "name_sci": "White-throated kingfisher",
+    "name_vi": "SẢ ĐẦU NÂU",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T05:23:41.945123"
+  },
+  "167_White-vented myna": {
+    "bird_id": 167,
+    "name_sci": "White-vented myna",
+    "name_vi": "SÁO MỎ VÀNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T05:27:42.597084"
+  },
+  "168_Wood sandpiper": {
+    "bird_id": 168,
+    "name_sci": "Wood sandpiper",
+    "name_vi": "CHOẮT BỤNG XÁM",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T05:31:03.251413"
+  },
+  "169_Yellow bittern": {
+    "bird_id": 169,
+    "name_sci": "Yellow bittern",
+    "name_vi": "CÒ LỬA LÙN (CÒ LÙN XÁM)",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T05:35:39.532699"
+  },
+  "170_Yellow wagtail": {
+    "bird_id": 170,
+    "name_sci": "Yellow wagtail",
+    "name_vi": "CHÌA VÔI VÀNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T05:39:25.685980"
+  },
+  "171_Yellow-rumped flycatcher": {
+    "bird_id": 171,
+    "name_sci": "Yellow-rumped flycatcher",
+    "name_vi": "ĐỚP RUỒI VÀNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T05:43:32.718425"
+  },
+  "172_Painted stork": {
+    "bird_id": 172,
+    "name_sci": "Painted stork",
+    "name_vi": "GIANG SEN",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T05:48:25.918334"
+  },
+  "173_Asian paradise": {
+    "bird_id": 173,
+    "name_sci": "Asian paradise",
+    "name_vi": "THIÊN ĐƯỜNG ĐUÔI PHƯỚN",
+    "downloaded": 0,
+    "last_updated": "2025-12-17T05:48:28.924506"
+  },
+  "174_Black-winged cuckooshrike": {
+    "bird_id": 174,
+    "name_sci": "Black-winged cuckooshrike",
+    "name_vi": "PHƯỜNG CHÈO XÁM",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T05:51:39.587062"
+  },
+  "175_Chestnut-bellied rock": {
+    "bird_id": 175,
+    "name_sci": "Chestnut-bellied rock",
+    "name_vi": "HOÉT ĐÁ BỤNG HUNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T05:55:01.298048"
+  },
+  "176_Forest wagtail": {
+    "bird_id": 176,
+    "name_sci": "Forest wagtail",
+    "name_vi": "CHÌA VÔI RỪNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T05:59:08.820847"
+  },
+  "177_Greylag goose": {
+    "bird_id": 177,
+    "name_sci": "Greylag goose",
+    "name_vi": "NGỖNG TRỜI",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T06:02:37.341050"
+  },
+  "178_Maroon oriole": {
+    "bird_id": 178,
+    "name_sci": "Maroon oriole",
+    "name_vi": "TỬ ANH",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T06:06:19.169254"
+  },
+  "179_Pale-legged leaf": {
+    "bird_id": 179,
+    "name_sci": "Pale-legged leaf",
+    "name_vi": "CHÍCH CHÂN XÁM",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T06:10:21.959884"
+  },
+  "180_Rosy minivet": {
+    "bird_id": 180,
+    "name_sci": "Rosy minivet",
+    "name_vi": "PHƯỜNG CHÈO HỒNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T06:14:42.552787"
+  },
+  "181_Siberian blue": {
+    "bird_id": 181,
+    "name_sci": "Siberian blue",
+    "name_vi": "OANH LƯNG XANH",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T06:18:19.235056"
+  },
+  "182_Tiger shrike": {
+    "bird_id": 182,
+    "name_sci": "Tiger shrike",
+    "name_vi": "BÁCH THANH VẰN",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T06:23:22.840935"
+  },
+  "183_White-throated rock": {
+    "bird_id": 183,
+    "name_sci": "White-throated rock",
+    "name_vi": "HOÉT ĐÁ HỌNG TRẮNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T06:26:46.931453"
+  },
+  "184_Yellow-breasted bunting": {
+    "bird_id": 184,
+    "name_sci": "Yellow-breasted bunting",
+    "name_vi": "SẺ ĐỒNG NGỰC VÀNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T06:30:33.753017"
+  },
+  "185_Yellow-legged button": {
+    "bird_id": 185,
+    "name_sci": "Yellow-legged button",
+    "name_vi": "CUN CÚT LƯNG HUNG",
+    "downloaded": 0,
+    "last_updated": "2025-12-17T06:30:36.759879"
+  },
+  "186_Arctic warbler": {
+    "bird_id": 186,
+    "name_sci": "Arctic warbler",
+    "name_vi": "CHÍCH PHƯƠNG BẮC",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T06:34:59.387493"
+  },
+  "187_Barn swallow": {
+    "bird_id": 187,
+    "name_sci": "Barn swallow",
+    "name_vi": "NHẠN BỤNG TRẮNG (ÉN)",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T06:41:57.891714"
+  },
+  "188_Dusky warbler": {
+    "bird_id": 188,
+    "name_sci": "Dusky warbler",
+    "name_vi": "CHÍCH NÂU",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T06:45:35.382298"
+  },
+  "189_Greenish warbler": {
+    "bird_id": 189,
+    "name_sci": "Greenish warbler",
+    "name_vi": "CHÍCH HAI VẠCH (CHÍCH XANH LỤC)",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T06:49:02.277904"
+  },
+  "190_Radde's warbler": {
+    "bird_id": 190,
+    "name_sci": "Radde's warbler",
+    "name_vi": "CHÍCH BỤNG TRẮNG",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T06:52:45.283007"
+  },
+  "191_Sand martin": {
+    "bird_id": 191,
+    "name_sci": "Sand martin",
+    "name_vi": "NHẠN NÂU XÁM",
+    "downloaded": 70,
+    "last_updated": "2025-12-17T06:57:53.885843"
+  }
+}

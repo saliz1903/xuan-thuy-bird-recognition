@@ -1,0 +1,213 @@
+bird_id,name_vi,name_en,old_name_sci,new_name_sci,wikidata_qid,wikidata_label_en
+1,CẮT AMUR,Amur Falcon,Amur falcon,Falco amurensis,Q481742,Amur Falcon
+2,CHÈO BẺO XÁM,Ashy Drongo,Ashy drongo,Dicrurus leucophaeus,Q283608,Ashy Drongo
+4,CHOẮT CHÂN MÀNG LỚN,Asian Dowitcher,Asian dowitcher,Limnodromus semipalmatus,Q1273690,Asian Dowitcher
+5,TU HÚ,Asian Koel,Asian koel,Eudynamys scolopaceus,Q798401,Asian Koel
+7,VỊT ĐẦU ĐEN,Baer's Pochard,Baer's pochard,Aythya baeri,Q740680,Baer's Pochard
+8,CHOẮT MỎ THẲNG ĐUÔI VẰN,Bar-tailed Godwit,Bar-tailed godwit,Limosa lapponica,Q18864,Bar-tailed Godwit
+9,DIỀU MÀO,Black Baza,Black baza,Aviceda leuphotes,Q605350,Black Baza
+10,CÒ HƯƠNG,Black Bittern,Black bittern,Ixobrychus flavicollis,Q888559,Ixobrychus flavicollis
+11,CHÈO BẺO ĐEN,Black Drongo,Black drongo,Dicrurus macrocercus,Q46435,Black Drongo
+14,CHÍCH MÀY ĐEN,Black-browed Reed Warbler,Black-browed reed,Acrocephalus bistrigiceps,Q1200757,Black-browed Reed Warbler
+15,SẢ ĐẦU ĐEN,Black-capped Kingfisher,Black-capped kingfisher,Halcyon pileata,Q1049056,Black-capped Kingfisher
+16,VẠC XÁM (VẠC),Black-crowned Night Heron,Black-crowned night,Nycticorax nycticorax,Q126216,Black-crowned Night Heron
+17,SẺ ĐỒNG MẶT ĐEN,Black-faced Bunting,Black-faced bunting,Emberiza spodocephala,Q1190674,Black-faced Bunting
+18,MÒNG BỂ ĐẦU ĐEN,Black-headed Gull,Black-headed gull,Chroicocephalus ridibundus,Q25634,Black-headed Gull
+19,QUẮM ĐẦU ĐEN,Black-headed Ibis,Black-headed ibis,Threskiornis melanocephalus,Q373114,Black-headed Ibis
+20,CHOẮT MỎ THẲNG ĐUÔI ĐEN,Black-tailed Godwit,Black-tailed godwit,Limosa limosa,Q18841,Black-tailed Godwit
+21,MÒNG BIỂN ĐUÔI ĐEN,Black-tailed Gull,Black-tailed gull,Larus crassirostris,Q623194,Black-tailed Gull
+22,CÀ KHEO,Black-winged Stilt,Black-winged stilt,Himantopus himantopus,Q178821,Black-winged Stilt
+25,ĐỚP RUỒI NHẬT BẢN,Blue-and-white Flycatcher,Blue-and-white flycatcher,Cyanoptila cyanomelana,Q73477,Blue-and-white Flycatcher
+26,TRẢU NGỰC NÂU,Blue-tailed Bee-eater,Blue-tailed bee-eater,Merops philippinus,Q31884,Blue-tailed Bee-eater
+27,OANH CỔ XANH,Bluethroat,bluethroat_sp,Luscinia svecica,Q26578,Bluethroat
+28,CHÍCH ĐUÔI XÁM,Blyth's Leaf Warbler,Blyth's leaf,Phylloscopus reguloides,Q2668165,Blyth’s Leaf Warbler
+29,RẼ MỎ RỘNG,Broad-billed Sandpiper,Broad-billed sandpiper,Calidris falcinellus,Q28114227,Broad-billed Sandpiper
+30,BÁCH THANH NÂU,Brown Shrike,Brown shrike,Lanius cristatus,Q790616,Brown Shrike
+31,NHÀN CAXPIA,Caspian Tern,Caspian tern,Hydroprogne caspia,Q27129,Caspian Tern
+32,CÒ RUỒI,Cattle Egret,Cattle egret,Bubulcus ibis,Q132669,Western Cattle Egret
+33,SẺ ĐỒNG ĐẦU XÁM,Chestnut-eared Bunting,Chestnut-eared bunting,Emberiza fucata,Q1586230,Chestnut-eared Bunting
+34,KHÁT NƯỚC,Chestnut-winged Cuckoo,Chestnut-winged cuckoo,Clamator coromandus,Q262001,Chestnut-winged Cuckoo
+36,ƯNG LƯNG ĐEN,Chinese Sparrowhawk,Chinese sparrowhawk,Accipiter soloensis,Q128029,Chinese Sparrowhawk
+37,CÒ LỬA (CÒ LÙN HUNG),Cinnamon Bittern,Cinnamon bittern,Ixobrychus cinnamomeus,Q204111,Ixobrychus cinnamomeus
+38,SẢ KHOANG CỔ,Collared Kingfisher,Collared kingfisher,Todiramphus chloris,Q31898,Collared Kingfisher
+39,SÂM CẦM,Common Coot,Common coot,Fulica atra,Q25376,Common Coot
+40,CHOẮT LỚN,Common Greenshank,Common greenshank,Tringa nebularia,Q18840,Common Greenshank
+41,CẮT LƯNG HUNG,Common Kestrel,Common kestrel,Falco tinnunculus,Q26490,Common Kestrel
+42,BỒNG CHANH,Common Kingfisher,Common kingfisher,Alcedo atthis,Q79915,Common Kingfisher
+43,Kịch,Common Moorhen,Common moorhen,Gallinula chloropus,Q18847,Common Moorhen
+44,Vịt đầu đỏ,Common Pochard,Common pochard,Aythya ferina,Q26742,Common Pochard
+45,Choắt Nhỏ,Common Sandpiper,Common sandpiper,Actitis hypoleucos,Q18850,Common Sandpiper
+46,RẼ GIUN THƯỜNG,Common Snipe,Common snipe,Gallinago gallinago,Q25692,Common Snipe
+47,MỒNG KÉT,Common Teal,Common teal,Anas crecca,Q25700,Eurasian Teal
+48,RẼ BỤNG NÂU,Curlew Sandpiper,Curlew sandpiper,Calidris ferruginea,Q62345,Curlew Sandpiper
+49,RẼ TRÁN TRẮNG,Dunlin,dunlin_sp,Calidris alpina,Q26650,Dunlin
+50,CHOẮT MỎ CONG HÔNG NÂU,Eastern Curlew,Eastern curlew,Numenius madagascariensis,Q76496,Far Eastern Curlew
+51,HOÉT ĐEN,Eurasian Blackbird,Eurasian blackbird,Turdus merula,Q25234,Common Blackbird
+52,CẮT TRUNG QUỐC,Eurasian Curlew,Eurasian curlew,Numenius arquata,Q18854,Eurasian Curlew
+53,ƯNG MÀY TRẮNG,Eurasian Sparrowhawk,Eurasian sparrowhawk,Accipiter nisus,Q25380,Eurasian Sparrowhawk
+54,CÒ THÌA Á ÂU,Eurasian Spoonbill,Eurasian spoonbill,Platalea leucorodia,Q171360,Eurasian Spoonbill
+56,RẼ GÀ,Eurasian Woodcock,Eurasian woodcock,Scolopax rusticola,Q26114,Eurasian Woodcock
+57,ĐUÔI CỤT BỤNG ĐỎ,Fairy Pitta,Fairy pitta,Pitta nympha,Q494888,Fairy Pitta
+58,YẾN HÔNG TRẮNG,Fork-tailed Swift,Fork-tailed swift,Apus pacificus,Q31866,Apus pacificus
+59,VỊT CÁNH TRẮNG,Gadwall,gadwall_sp,Anas strepera,Q25889,Anas strepera
+60,Vạc Rạ,Great Bittern,Great bittern,Botaurus stellaris,Q25709,Eurasian Bittern
+61,CÒ TRẮNG LỚN,Great Egret,Great egret,Ardea alba,Q130730,Great Egret
+62,RẼ LỚN NGỰC ĐỐM,Great Knot,Great knot,Calidris tenuirostris,Q18876,Great Knot
+63,RẼ MỎ TO,Great Thick-knee,Great thick-knee,Esacus recurvirostris,Q1260062,Great Thick-knee
+64,BẠC MÁ,Great Tit,Great tit,Parus major,Q25485,Great Tit
+65,BÌM BỊP LỚN,Greater Coucal,Greater coucal,Centropus sinensis,Q767112,Greater Coucal
+67,CHÍCH VÀNG MÀY ĐEN (CHÍCH ĐỚP RUỒI MÀY ĐEN),Green-crowned Warbler,Green-crowned warbler,Seicercus burkii,Q1037940,Green-crowned Warbler
+69,DIỆC XÁM,Grey Heron,Grey heron,Ardea cinerea,Q25273,Grey Heron
+70,CHOI CHOI XÁM,Grey Plover,Grey plover,Pluvialis squatarola,Q18835,Grey Plover
+72,DIỀU ẤN ĐỘ,Grey-faced Buzzard,Grey-faced buzzard,Butastur indicus,Q1270171,Grey-faced Buzzard
+73,TE VÀNG,Grey-headed Lapwing,Grey-headed lapwing,Vanellus cinereus,Q1047787,Grey-headed Lapwing
+74,CHOẮT LÙN ĐUÔI XÁM,Grey-tailed Tattler,Grey-tailed tattler,Tringa brevipes,Q11848755,Grey-tailed Tattler
+75,NHÀN CHÂN ĐEN,Gull-billed Tern,Gull-billed tern,Gelochelidon nilotica,Q18834,Gull-billed Tern
+77,MÒNG BỂ CHÂN VÀNG,Heuglin's Gull,Heuglin's gull,Larus heuglini,Q2735427,Heuglin's Gull
+78,BẮT CÔ TRÓI CỘT,Indian Cuckoo,Indian cuckoo,Cuculus micropterus,Q877666,Indian cuckoo
+79,CÒ TRẮNG NHỠ,Intermediate Egret,Intermediate egret,Ardea intermedia,Q27074615,Intermediate Egret
+80,CAY NHẬT BẢN,Japanese Quail,Japanese quail,Coturnix japonica,Q716869,Japanese Quail
+81,ƯNG NHẬT BẢN,Japanese Sparrowhawk,Japanese sparrowhawk,Accipiter gularis,Q606755,Japanese Sparrowhawk
+82,VÀNH KHUYÊN NHẬT BẢN,Japanese White-eye,Japanese white-eye,Zosterops japonicus,Q700028,Warbling white-eye
+83,CHOI CHOI KHOANG CỔ,Kentish Plover,Kentish plover,Charadrius alexandrinus,Q18855,Kentish Plover
+84,CHÍCH ĐẦM LẦY NHỎ,Lanceolated Warbler,Lanceolated warbler,Locustella lanceolata,Q837761,Lanceolated Warbler
+85,CHÈO CHẸO LỚN,Large Hawk-cuckoo,Large hawk-cuckoo,Hierococcyx sparverioides,Q388301,Large Hawk Cuckoo
+86,BÌM BỊP NHỎ,Lesser Coucal,Lesser coucal,Centropus bengalensis,Q653049,Lesser Coucal
+87,CU CU NHỎ,Lesser Cuckoo,Lesser cuckoo,Cuculus poliocephalus,Q495144,Lesser Cuckoo
+89,BÔNG LAU TRUNG QUỐC,Light-vented Bulbul,Light-vented bulbul,Pycnonotus sinensis,Q1061015,Light-vented Bulbul
+90,CÒ TRẮNG NHỎ,Little Egret,Little egret,Egretta garzetta,Q131709,Little Egret
+91,LE HÔI,Little Grebe,Little grebe,Tachybaptus ruficollis,Q25421,Little Grebe
+94,RẼ NHỎ,Little Stint,Little stint,Calidris minuta,Q27232,Little Stint
+95,NHÀN NHỎ,Little Tern,Little tern,Sternula albifrons,Q12267692,Little Tern
+97,RẼ MỎ DÀI,Long-billed Dowitcher,Long-billed dowitcher,Limnodromus scolopaceus,Q476350,Long-billed Dowitcher
+98,RẼ NGÓN DÀI,Long-toed Stint,Long-toed stint,Calidris subminuta,Q845969,Long-toed Stint
+99,VỊT CỔ XANH,Mallard,mallard_sp,Anas platyrhynchos,Q25348,mallard
+101,CHOẮT ĐỐM ĐEN,Marsh Sandpiper,Marsh sandpiper,Tringa stagnatilis,Q28355,Marsh Sandpiper
+103,CHOẮT LỚN MỎ VÀNG,Nordmann’s Greenshank,Nordmann’s greenshank,Tringa guttifer,Q372908,Nordmann’s Greenshank
+104,VỊT MỐC,Northern Pintail,Northern pintail,Anas acuta,Q25450,Northern Pintail
+105,VỊT MỎ THÌA,Northern Shoveler,Northern shoveler,Anas clypeata,Q25940,Anas clypeata
+106,CHIM MANH VÂN NAM,Olive-backed Pipit,Olive-backed pipit,Anthus hodgsoni,Q726873,Olive-backed Pipit
+107,HOÉT VÀNG,Orange-headed Thrush,Orange-headed thrush,Geokichla citrina,Q26833749,Orange-headed Thrush
+109,DÔ NÁCH NÂU,Oriental Pratincole,Oriental pratincole,Glareola maldivarum,Q116708,Oriental Pratincole
+111,SƠN CA,Oriental Skylark,Oriental skylark,Alauda gulgula,Q525871,Oriental Skylark
+115,MÒNG BỂ PALLAS,Pallas's Gull,Pallas's gull,Ichthyaetus ichthyaetus,Q476356,Pallas's Gull
+116,CẮT LỚN,Peregrine Falcon,Peregrine falcon,Falco peregrinus,Q30535,Peregrine Falcon
+117,GÀ LÔI NƯỚC,Pheasant-tailed Jacana,Pheasant-tailed jacana,Hydrophasianus chirurgus,Q18861,Pheasant-tailed Jacana
+118,DIỀU MƯỚP,Pied Harrier,Pied harrier,Circus melanoleucos,Q900773,Circus melanoleucos
+119,BÓI CÁ NHỎ,Pied Kingfisher,Pied kingfisher,Ceryle rudis,Q320043,Pied Kingfisher
+120,RẼ GIUN Á CHÂU,Pintail Snipe,Pintail snipe,Gallinago stenura,Q595162,Pintail Snipe
+121,CHIỀN CHIỆN BỤNG HUNG,Plain Prinia,Plain prinia,Prinia inornata,Q73928,Plain Prinia
+122,TÌM VỊT,Plaintive Cuckoo,Plaintive cuckoo,Cacomantis merulinus,Q862874,plaintive cuckoo
+123,DIỆC LỬA,Purple Heron,Purple heron,Ardea purpurea,Q160488,Purple Heron
+124,XÍT,Purple Swamphen,Purple swamphen,Porphyrio porphyrio,Q187902,Western Swamphen
+126,RẼ LƯNG NÂU,Red Knot,Red knot,Calidris canutus,Q27124,Red Knot
+127,RẼ CỔ ĐỎ,Red-necked Phalarope,Red-necked phalarope,Phalaropus lobatus,Q206840,Red-necked Phalarope
+128,RẼ CỔ HUNG,Red-necked Stint,Red-necked stint,Calidris ruficollis,Q18860,Red-necked Stint
+130,CHIM MANH HỌNG ĐỎ,Red-throated Pipit,Red-throated pipit,Anthus cervinus,Q241347,Red-throated Pipit
+131,CHÀO MÀO,Red-whiskered Bulbul,Red-whiskered bulbul,Pycnonotus jocosus,Q501063,Red-whiskered Bulbul
+132,CHIM MANH LỚN,Richard's Pipit,Richard's pipit,Anthus richardi,Q904790,Richard's Pipit
+133,RẼ KHOANG,Ruddy Turnstone,Ruddy turnstone,Arenaria interpres,Q26892,Ruddy Turnstone
+134,CUỐC NGỰC NÂU,Ruddy-breasted Crake,Ruddy-breasted crake,Zapornia fusca,Q1076585,Ruddy-breasted Crake
+137,RẼ CỔ XÁM,Sanderling,sanderling_sp,Calidris alba,Q58958,Sanderling
+138,MÒNG BỂ MỎ NGẮN,Saunders's Gull,Saunders's gull,Saundersilarus saundersi,Q22062067,Saunders's Gull
+139,SÁO ĐẤT,Scaly Thrush,Scaly thrush,Zoothera dauma,Q695723,Scaly Thrush
+140,DI ĐÁ,Scaly-breasted Munia,Scaly-breasted munia,Lonchura punctulata,Q36197,Scaly-breasted Munia
+141,VỊT MỎ NHỌN NGỰC ĐỎ,Scaly-sided Merganser,Scaly-sided merganser,Mergus squamatus,Q495159,Scaly-sided Merganser
+142,RẼ ĐUÔI NHỌN,Sharp-tailed Sandpiper,Sharp-tailed sandpiper,Calidris acuminata,Q753760,Sharp-tailed Sandpiper
+143,OANH CỔ ĐỎ,Siberian Rubythroat,Siberian rubythroat,Calliope calliope,Q27075678,Siberian Rubythroat
+144,SẺ BỤI ĐẦU ĐEN,Siberian Stonechat,Siberian stonechat,Saxicola maurus,Q1589281,Siberian Stonechat
+145,HOÉT SIBERI,Siberian Thrush,Siberian thrush,Geokichla sibirica,Q258964,Siberian Thrush
+146,GÀ NƯỚC VẰN,Slaty-breasted Rail,Slaty-breasted rail,Gallirallus striatus,Q367459,Gallirallus striatus
+147,ĐỚP RUỒI TRÁN ĐEN,Small Niltava,Small niltava,Niltava macgrigoriae,Q1301331,Small niltava
+148,BÔNG LAU ĐÍT ĐỎ (BÔNG LAU TAI TRẮNG),Sooty-headed Bulbul,Sooty-headed bulbul,Pycnonotus aurigaster,Q614824,Sooty-headed Bulbul
+149,CHÈO BÈO BỜM,Spangled Drongo,Spangled drongo,Dicrurus bracteatus,Q1002070,Spangled Drongo
+150,RẼ MỎ THÌA,Spoon-billed Sandpiper,Spoon-billed sandpiper,Calidris pygmaea,Q28065684,Spoon-billed Sandpiper
+152,CU GÁY,Spotted Dove,Spotted dove,Spilopelia chinensis,Q116686,Spilopelia chinensis
+153,CHOẮT CHÂN ĐỎ,Spotted Redshank,Spotted redshank,Tringa erythropus,Q28103,Spotted Redshank
+154,CHÍCH NGỰC VÀNG,Sulphur-breasted Warbler,Sulphur-breasted warbler,Phylloscopus ricketti,Q578785,Sulphur-breasted Warbler
+155,CHOẮT CHÂN MÀNG BÉ,Terek Sandpiper,Terek sandpiper,Xenus cinereus,Q18856,Terek Sandpiper
+156,CU XANH MỎ QUẶP,Thick-billed Green Pigeon,Thick-billed green,Treron curvirostra,Q542136,Thick-billed Green Pigeon
+157,CHÍCH MỎ RỘNG,Thick-billed Warbler,Thick-billed warbler,Arundinax aedon,Q28778418,Arundinax aedon
+158,VỊT MÀO,Tufted Duck,Tufted duck,Aythya fuligula,Q26444,Tufted Duck
+159,CHOẮT MỎ CONG BÉ,Whimbrel,whimbrel_sp,Numenius phaeopus,Q18858,Eurasian Whimbrel
+160,NHÀN ĐEN,Whiskered Tern,Whiskered tern,Chlidonias hybrida,Q233616,Whiskered Tern
+161,CHÌA VÔI TRẮNG,White Wagtail,White wagtail,Motacilla alba,Q25399,White Wagtail
+162,CUỐC NGỰC TRẮNG,White-breasted Waterhen,White-breasted waterhen,Amaurornis phoenicurus,Q862825,White-breasted Waterhen
+163,SÁO ĐÁ TRUNG QUỐC,White-shouldered Starling,White-shouldered starling,Sturnia sinensis,Q1588185,White-shouldered Starling
+165,RẺ QUẠT HỌNG TRẮNG,White-throated Fantail,White-throated fantail,Rhipidura albicollis,Q1591229,White-throated Fantail
+166,SẢ ĐẦU NÂU,White-throated Kingfisher,White-throated kingfisher,Halcyon smyrnensis,Q735158,White-throated Kingfisher
+168,CHOẮT BỤNG XÁM,Wood Sandpiper,Wood sandpiper,Tringa glareola,Q18837,Wood Sandpiper
+169,CÒ LỬA LÙN (CÒ LÙN XÁM),Yellow Bittern,Yellow bittern,Ixobrychus sinensis,Q888536,Yellow Bittern
+170,CHÌA VÔI VÀNG,Yellow Wagtail,Yellow wagtail,Motacilla flava,Q25984,Western Yellow Wagtail
+171,ĐỚP RUỒI VÀNG,Yellow-rumped Flycatcher,Yellow-rumped flycatcher,Ficedula zanthopygia,Q73574,Yellow-rumped flycatcher
+172,GIANG SEN,Painted Stork,Painted stork,Mycteria leucocephala,Q631805,Painted Stork
+174,PHƯỜNG CHÈO XÁM,Black-winged Cuckooshrike,Black-winged cuckooshrike,Lalage melaschistos,Q28836456,Black-winged Cuckooshrike
+175,HOÉT ĐÁ BỤNG HUNG,Chestnut-bellied Rock Thrush,Chestnut-bellied rock,Monticola rufiventris,Q1080355,Chestnut-bellied Rock Thrush
+176,CHÌA VÔI RỪNG,Forest Wagtail,Forest wagtail,Dendronanthus indicus,Q266107,Forest Wagtail
+177,NGỖNG TRỜI,Greylag Goose,Greylag goose,Anser anser,Q25882,Greylag Goose
+178,TỬ ANH,Maroon Oriole,Maroon oriole,Oriolus traillii,Q2719196,Maroon oriole
+180,PHƯỜNG CHÈO HỒNG,Rosy Minivet,Rosy minivet,Pericrocotus roseus,Q1028567,Rosy Minivet
+182,BÁCH THANH VẰN,Tiger Shrike,Tiger shrike,Lanius tigrinus,Q601672,Tiger Shrike
+183,HOÉT ĐÁ HỌNG TRẮNG,White-throated Rock Thrush,White-throated rock,Monticola gularis,Q2739638,White-throated Rock Thrush
+184,SẺ ĐỒNG NGỰC VÀNG,Yellow-breasted Bunting,Yellow-breasted bunting,Emberiza aureola,Q335535,Yellow-breasted bunting
+186,CHÍCH PHƯƠNG BẮC,Arctic Warbler,Arctic warbler,Phylloscopus borealis,Q720497,Arctic Warbler
+187,NHẠN BỤNG TRẮNG (ÉN),Barn Swallow,Barn swallow,Hirundo rustica,Q25429,Barn Swallow
+188,CHÍCH NÂU,Dusky Warbler,Dusky warbler,Phylloscopus fuscatus,Q368505,Dusky Warbler
+189,CHÍCH HAI VẠCH (CHÍCH XANH LỤC),Greenish Warbler,Greenish warbler,Phylloscopus trochiloides,Q460229,Greenish Warbler
+190,CHÍCH BỤNG TRẮNG,Radde's Warbler,Radde's warbler,Phylloscopus schwarzi,Q809446,Radde’s Warbler
+191,NHẠN NÂU XÁM,Sand Martin,Sand martin,Riparia riparia,Q25909,Sand Martin
+193,Choắt nâu,Common Redshank,common_redshank_1765860094,Tringa totanus,Q18859,Common Redshank
+194,VỊT KHOANG,Common Shelduck,common_shelduck_1765860094,Tadorna tadorna,Q25761,Common Shelduck
+195,CHÍCH ĐUÔI DÀI,Common Tailorbird,common_tailorbird_1765860094,Orthotomus sutorius,Q795556,Common Tailorbird
+196,NHÀN,Common Tern,common_tern_1765860094,Sterna hirundo,Q18875,Common Tern
+198,CU LUỒNG,Emerald Dove,emerald_dove_1765860094,Chalcophaps indica,Q795565,Common Emerald Dove
+199,CHOẮT MỎ CONG LỚN,Eurasian Curlew,eurasian_curlew_1765860094,Numenius arquata,Q18854,Eurasian Curlew
+201,VỊT ĐẦU VÀNG,Eurasian Wigeon,eurasian_wigeon_1765860094,Mareca penelope,Q28106837,Eurasian Wigeon
+202,VẸO CỔ,Eurasian Wryneck,eurasian_wryneck_1765860094,Jynx torquilla,Q25678,Eurasian Wryneck
+203,VỊT LƯỠI LIỀM,Falcated Duck,falcated_duck_1765860094,Anas falcata,Q339781,Anas falcata
+204,ĐỚP RUỒI CẰM ĐEN,Fujian Niltava,fujian_niltava_1765860095,Niltava davidi,Q2668244,Fujian Niltava
+205,MỒNG KÉT MÀY TRẮNG,Garganey,garganey_1765860095,Anas querquedula,Q25644,Anas querquedula
+206,ĐỚP RUỒI CẰM XANH,Hill Blue Flycatcher,hill_blue_flycatcher_1765860095,Cyornis banyumas,Q116986,Javan Blue Flycatcher
+207,DIỀU ĐẦU TRẮNG,Western Marsh Harrier,western_marsh_harrier_1765860095,Circus aeruginosus,Q26431,Western Marsh Harrier
+208,BỒ NÔNG CHÂN XÁM,Spot billed Pelican,spot_billed_pelican_1765860095,Pelecanus philippensis,Q180360,Spot-billed Pelican
+209,PHƯỜNG CHÈO TRẮNG LỚN,Ashy Minivet,ashy_minivet_1765860095,Pericrocotus divaricatus,Q1590357,Ashy Minivet
+210,ĐỚP RUỒI XANH GÁY ĐEN,Black-naped Monarch,black-naped_monarch_1765860095,Hypothymis azurea,Q73430,Black-naped Monarch
+211,ĐỚP RUỒI ĐẦU MUN,Ferruginous Flycatcher,ferruginous_flycatcher_1765860095,Muscicapa ferruginea,Q1313892,Ferruginous Flycatcher
+212,NHÀN XÁM,White-winged Tern,white-winged_tern_1765860095,Chlidonias leucopterus,Q241753,White-winged Tern
+213,CHÍCH MÀY LỚN,Yellow-browed Warbler,yellow-browed_warbler_1765860095,Phylloscopus inornatus,Q330318,Yellow-browed Warbler
+214,Choắt nâu,Common Redshank,common_redshank_61,Tringa totanus,Q18859,Common Redshank
+215,VỊT KHOANG,Common Shelduck,common_shelduck_63,Tadorna tadorna,Q25761,Common Shelduck
+216,CHÍCH ĐUÔI DÀI,Common Tailorbird,common_tailorbird_65,Orthotomus sutorius,Q795556,Common Tailorbird
+217,NHÀN,Common Tern,common_tern_67,Sterna hirundo,Q18875,Common Tern
+219,CU LUỒNG,Emerald Dove,emerald_dove_72,Chalcophaps indica,Q795565,Common Emerald Dove
+220,CHOẮT MỎ CONG LỚN,Eurasian Curlew,eurasian_curlew_74,Numenius arquata,Q18854,Eurasian Curlew
+222,VỊT ĐẦU VÀNG,Eurasian Wigeon,eurasian_wigeon_80,Mareca penelope,Q28106837,Eurasian Wigeon
+223,VẸO CỔ,Eurasian Wryneck,eurasian_wryneck_82,Jynx torquilla,Q25678,Eurasian Wryneck
+224,VỊT LƯỠI LIỀM,Falcated Duck,falcated_duck_84,Anas falcata,Q339781,Anas falcata
+225,ĐỚP RUỒI CẰM ĐEN,Fujian Niltava,fujian_niltava_86,Niltava davidi,Q2668244,Fujian Niltava
+226,MỒNG KÉT MÀY TRẮNG,Garganey,garganey_88,Anas querquedula,Q25644,Anas querquedula
+227,ĐỚP RUỒI CẰM XANH,Hill Blue Flycatcher,hill_blue_flycatcher_107,Cyornis banyumas,Q116986,Javan Blue Flycatcher
+228,DIỀU ĐẦU TRẮNG,Western Marsh Harrier,western_marsh_harrier_189,Circus aeruginosus,Q26431,Western Marsh Harrier
+229,BỒ NÔNG CHÂN XÁM,Spot billed Pelican,spot_billed_pelican_204,Pelecanus philippensis,Q180360,Spot-billed Pelican
+230,PHƯỜNG CHÈO TRẮNG LỚN,Ashy Minivet,ashy_minivet_205,Pericrocotus divaricatus,Q1590357,Ashy Minivet
+231,ĐỚP RUỒI XANH GÁY ĐEN,Black-naped Monarch,black-naped_monarch_207,Hypothymis azurea,Q73430,Black-naped Monarch
+232,ĐỚP RUỒI ĐẦU MUN,Ferruginous Flycatcher,ferruginous_flycatcher_210,Muscicapa ferruginea,Q1313892,Ferruginous Flycatcher
+233,NHÀN XÁM,White-winged Tern,white-winged_tern_219,Chlidonias leucopterus,Q241753,White-winged Tern
+234,CHÍCH MÀY LỚN,Yellow-browed Warbler,yellow-browed_warbler_228,Phylloscopus inornatus,Q330318,Yellow-browed Warbler
+6,SƠN CA JAVA,Australasian Bushlark,Australasian bushlark,,,UNRESOLVED
+68,SẺ BỤI XÁM,Grey Bushchat,Grey bushchat,,,UNRESOLVED
+92,CÒ XANH,Little Heron,Little heron,,,UNRESOLVED
+102,CẮT LƯNG XÁM,Merlin,merlin_sp,,,UNRESOLVED
+129,ĐỚP RUỒI HỌNG ĐỎ,Red-throated Flycatcher,Red-throated flycatcher,,,UNRESOLVED
+135,RẼ LỚN,Ruff,ruff_sp,,,UNRESOLVED
+136,CHÍCH ĐẦM LẦY LỚN,Rusty-rumped Warbler,Rusty-rumped warbler,,,UNRESOLVED
+151,VỊT TRỜI,Spot-billed Duck,Spot-billed duck,,,UNRESOLVED
+164,CHÍCH ĐUÔI TRẮNG,White-tailed Leaf Warbler,White-tailed leaf,,,UNRESOLVED
+167,SÁO MỎ VÀNG,White-vented Myna,White-vented myna,,,UNRESOLVED
+179,CHÍCH CHÂN XÁM,Pale-legged Leaf Warbler,Pale-legged leaf,,,UNRESOLVED
+185,CUN CÚT LƯNG HUNG,Yellow-legged Button Quail,Yellow-legged button,,,UNRESOLVED
+192,Common Buzzard -DIỀU NHẬT BẢN,Common Buzzard -DIỀU NHẬT BẢN,common_buzzard_-diều_nhật_bản_1765860094,,,UNRESOLVED
+197,YỂNG QUẠ,Dollar-bird,dollar-bird_1765860094,,,UNRESOLVED
+200,CHIM MÒ SÒ,Eurasian Oyster-catcher,eurasian_oyster-catcher_1765860094,,,UNRESOLVED
+218,YỂNG QUẠ,Dollar-bird,dollar-bird_69,,,UNRESOLVED
+221,CHIM MÒ SÒ,Eurasian Oyster-catcher,eurasian_oyster-catcher_76,,,UNRESOLVED

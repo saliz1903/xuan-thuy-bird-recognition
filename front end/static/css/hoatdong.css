@@ -1,0 +1,289 @@
+/* Activities Page Styles */
+
+.activities-intro {
+    padding: 100px 20px 60px;
+    background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.activities-intro::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="%2338a169" opacity="0.1"/></svg>') no-repeat bottom;
+    background-size: cover;
+    opacity: 0.3;
+}
+
+.activities-intro .container {
+    position: relative;
+    z-index: 1;
+}
+
+.activities-intro h2 {
+    font-size: 2.8rem;
+    margin-bottom: 25px;
+    font-weight: 800;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 1px;
+}
+
+.intro-text {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.2rem;
+    line-height: 1.9;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    font-weight: 300;
+}
+
+.activity-category {
+    padding: 70px 20px;
+    min-height: 400px;
+}
+
+.activity-category:nth-child(odd) {
+    background: linear-gradient(to bottom, #ffffff 0%, #f7fafc 100%);
+}
+
+.activity-category:nth-child(even) {
+    background: linear-gradient(to bottom, #f7fafc 0%, #edf2f7 100%);
+}
+
+.category-title {
+    font-size: 2.3rem;
+    color: #1a202c;
+    text-align: center;
+    margin-bottom: 50px;
+    font-weight: 800;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.category-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #38a169, #2f855a);
+    border-radius: 2px;
+}
+
+.activities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.activity-card {
+    background: white;
+    border-radius: 16px;
+    padding: 35px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.activity-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #38a169, #48bb78);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.activity-card:hover::before {
+    transform: scaleX(1);
+}
+
+.activity-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(56, 161, 105, 0.2);
+    border-color: #38a169;
+}
+
+.activity-icon {
+    font-size: 3.5rem;
+    text-align: center;
+    margin-bottom: 25px;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.activity-card h4 {
+    font-size: 1.4rem;
+    color: #1a202c;
+    margin-bottom: 18px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.activity-card p {
+    color: #4a5568;
+    line-height: 1.8;
+    font-size: 1.05rem;
+    text-align: justify;
+}
+
+/* Category specific colors and styles */
+.research {
+    position: relative;
+}
+
+.research .activity-card::before {
+    background: linear-gradient(90deg, #3182ce, #4299e1);
+}
+
+.research .activity-card:hover {
+    border-color: #3182ce;
+    box-shadow: 0 12px 30px rgba(49, 130, 206, 0.2);
+}
+
+.conservation .activity-card::before {
+    background: linear-gradient(90deg, #38a169, #48bb78);
+}
+
+.conservation .activity-card:hover {
+    border-color: #38a169;
+    box-shadow: 0 12px 30px rgba(56, 161, 105, 0.2);
+}
+
+.environment .activity-card::before {
+    background: linear-gradient(90deg, #38b2ac, #4fd1c5);
+}
+
+.environment .activity-card:hover {
+    border-color: #38b2ac;
+    box-shadow: 0 12px 30px rgba(56, 178, 172, 0.2);
+}
+
+.tourism .activity-card::before {
+    background: linear-gradient(90deg, #ed8936, #f6ad55);
+}
+
+.tourism .activity-card:hover {
+    border-color: #ed8936;
+    box-shadow: 0 12px 30px rgba(237, 137, 54, 0.2);
+}
+
+/* Footer spacing fix */
+main {
+    margin-bottom: 0;
+}
+
+footer {
+    margin-top: 50px;
+    background-color: #343a40;
+    color: #fff;
+    padding: 40px 20px 20px;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #495057;
+}
+
+.footer-bottom p {
+    color: #adb5bd;
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .activities-intro {
+        padding: 80px 15px 50px;
+    }
+
+    .activities-intro h2 {
+        font-size: 2rem;
+    }
+
+    .intro-text {
+        font-size: 1.05rem;
+    }
+
+    .activity-category {
+        padding: 50px 15px;
+    }
+
+    .category-title {
+        font-size: 1.8rem;
+        margin-bottom: 35px;
+    }
+
+    .activities-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .activity-card {
+        padding: 28px;
+    }
+
+    .activity-icon {
+        font-size: 3rem;
+    }
+
+    .activity-card h4 {
+        font-size: 1.25rem;
+    }
+
+    .activity-card p {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .activities-intro {
+        padding: 70px 15px 40px;
+    }
+
+    .activities-intro h2 {
+        font-size: 1.7rem;
+    }
+
+    .intro-text {
+        font-size: 1rem;
+    }
+
+    .category-title {
+        font-size: 1.6rem;
+    }
+
+    .activity-card {
+        padding: 25px;
+    }
+
+    .activity-icon {
+        font-size: 2.8rem;
+        margin-bottom: 20px;
+    }
+
+    .activity-card h4 {
+        font-size: 1.15rem;
+    }
+
+    .activity-card p {
+        font-size: 0.95rem;
+    }
+}

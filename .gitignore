@@ -1,0 +1,46 @@
+# Virtual environments & Python cache
+.venv/
+.venv311/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environment variables & secrets
+.env
+.env.local
+
+# Logs & temporary debug dumps
+*.log
+back end/bird_ajax_*.html
+back end/bird_detail_*.html
+back end/scripts/legacy_debug/
+
+# User uploads (keep folder structure)
+uploads/*
+!uploads/.gitkeep
+back end/uploads/
+
+# Unused root instance folder (active demo DB is back end/instance/database.db)
+/instance/
+back end/instance/database_backup_*.db
+
+# Large raw/processed image datasets (26GB+)
+dataset/
+mô hình nhận diện/top50_dataset/
+mô hình nhận diện/run_v3/cleaned_dataset/
+mô hình nhận diện/run_v3/filtered_dataset/
+
+# Experimental & intermediate checkpoints (>100MB or redundant; model_final.pt is kept)
+mô hình nhận diện/*.pth
+mô hình nhận diện/run_v3/**/best_*.pt
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.lnk

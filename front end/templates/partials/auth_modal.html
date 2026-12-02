@@ -1,0 +1,62 @@
+{# Auth modal partial: included across pages #}
+<div id="auth-modal" class="modal" style="display:none;">
+    <div class="modal-content auth-modal-content">
+        <span class="close" id="auth-close">&times;</span>
+
+        <div id="auth-modal-error" style="display:none; margin: 6px 0 10px 0; color: #c53030;"></div>
+
+        <div class="auth-tabs">
+            <button class="tab-button active" id="login-tab" type="button">Đăng nhập</button>
+            <button class="tab-button" id="register-tab" type="button">Đăng ký</button>
+        </div>
+
+        <div class="tab-content" id="login-content">
+            <h4>Đăng nhập</h4>
+            <form id="login-form" action="/auth/login" method="POST">
+                <input type="hidden" name="next" id="authNextLogin" value="" />
+                <input type="text" name="email" placeholder="Email hoặc Username" required>
+                <input type="password" id="homeLoginPassword" name="password" placeholder="Mật khẩu" required>
+
+                <div class="form-group" style="margin-top: -6px;">
+                    <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer; user-select:none;">
+                        <input type="checkbox" id="homeLoginTogglePassword" />
+                        Hiển thị mật khẩu
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-primary">Đăng nhập</button>
+            </form>
+
+            <div class="social-login">
+                <button class="btn-social gmail-btn" type="button" data-provider="gmail" data-auth-mode="login">🔗 Đăng nhập với Gmail</button>
+                <button class="btn-social facebook-btn" type="button" data-provider="facebook" data-auth-mode="login">📘 Đăng nhập với Facebook</button>
+            </div>
+        </div>
+
+        <div class="tab-content" id="register-content" style="display: none;">
+            <h4>Đăng ký tài khoản mới</h4>
+            <form id="register-form" action="/auth/register" method="POST">
+                <input type="hidden" name="next" id="authNextRegister" value="" />
+                <input type="text" name="username" placeholder="Tên đăng nhập" minlength="3" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="password" id="homeRegisterPassword" name="password" placeholder="Mật khẩu" minlength="6" required>
+                <input type="password" id="homeRegisterPasswordConfirm" name="password_confirm" placeholder="Xác nhận mật khẩu" minlength="6" required>
+
+                <div class="form-group" style="margin-top: -6px;">
+                    <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer; user-select:none;">
+                        <input type="checkbox" id="homeRegisterTogglePassword" />
+                        Hiển thị mật khẩu
+                    </label>
+                </div>
+
+                <p id="homeRegisterPasswordMatchStatus" style="margin: 6px 0 0 0; font-size: 0.95rem;"></p>
+                <button type="submit" class="btn-primary">Đăng ký</button>
+            </form>
+
+            <div class="social-login">
+                <button class="btn-social gmail-btn" type="button" data-provider="gmail" data-auth-mode="register">🔗 Đăng ký với Gmail</button>
+                <button class="btn-social facebook-btn" type="button" data-provider="facebook" data-auth-mode="register">📘 Đăng ký với Facebook</button>
+            </div>
+        </div>
+    </div>
+</div>

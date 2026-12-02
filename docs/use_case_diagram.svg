@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1100" width="1400" height="1100">
+  <defs>
+    <marker id="arrowBlack" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L0,10 L10,5 z" fill="#333"/>
+    </marker>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1400" height="1100" fill="#FAFAFA"/>
+  
+  <!-- System Boundary -->
+  <rect x="160" y="40" width="1080" height="1020" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" rx="5"/>
+  <text x="700" y="75" font-family="Arial" font-size="18" font-weight="bold" text-anchor="middle" fill="#1B5E20">Hệ thống nhận diện loài chim - Vườn Quốc gia Xuân Thủy</text>
+  
+  <!-- ========== USER ACTOR ========== -->
+  <circle cx="60" cy="500" r="22" fill="none" stroke="#2E7D32" stroke-width="3"/>
+  <line x1="60" y1="522" x2="60" y2="575" stroke="#2E7D32" stroke-width="3"/>
+  <line x1="25" y1="545" x2="95" y2="545" stroke="#2E7D32" stroke-width="3"/>
+  <line x1="60" y1="575" x2="30" y2="620" stroke="#2E7D32" stroke-width="3"/>
+  <line x1="60" y1="575" x2="90" y2="620" stroke="#2E7D32" stroke-width="3"/>
+  <text x="60" y="650" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="#2E7D32">NGƯỜI DÙNG</text>
+  
+  <!-- ========== ADMIN ACTOR ========== -->
+  <circle cx="1440" cy="500" r="22" fill="none" stroke="#C62828" stroke-width="3"/>
+  <line x1="1440" y1="522" x2="1440" y2="575" stroke="#C62828" stroke-width="3"/>
+  <line x1="1405" y1="545" x2="1475" y2="545" stroke="#C62828" stroke-width="3"/>
+  <line x1="1440" y1="575" x2="1410" y2="620" stroke="#C62828" stroke-width="3"/>
+  <line x1="1440" y1="575" x2="1470" y2="620" stroke="#C62828" stroke-width="3"/>
+  <text x="1440" y="650" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="#C62828">QUẢN TRỊ VIÊN</text>
+  
+  <!-- ========== USER USE CASES ========== -->
+  
+  <!-- UC1: Đăng ký -->
+  <ellipse cx="320" cy="120" rx="95" ry="32" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+  <text x="320" y="126" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B5E20">UC1: Đăng ký</text>
+  
+  <!-- UC2: Đăng nhập -->
+  <ellipse cx="320" cy="210" rx="95" ry="32" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+  <text x="320" y="216" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B5E20">UC2: Đăng nhập</text>
+  
+  <!-- UC3: Đăng xuất -->
+  <ellipse cx="550" cy="165" rx="90" ry="30" fill="#E8F5E9" stroke="#43A047" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="550" y="171" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle" fill="#1B5E20">UC3: Đăng xuất</text>
+  
+  <!-- UC4: Tra cứu loài chim -->
+  <ellipse cx="320" cy="320" rx="105" ry="32" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+  <text x="320" y="326" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B5E20">UC4: Tra cứu loài chim</text>
+  
+  <!-- UC5: Xem chi tiết -->
+  <ellipse cx="550" cy="275" rx="90" ry="30" fill="#E8F5E9" stroke="#43A047" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="550" y="281" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle" fill="#1B5E20">UC5: Xem chi tiết</text>
+  
+  <!-- UC6: Nhận diện bằng AI -->
+  <ellipse cx="320" cy="470" rx="115" ry="38" fill="#C8E6C9" stroke="#2E7D32" stroke-width="3"/>
+  <text x="320" y="476" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B5E20">UC6: Nhận diện AI</text>
+  
+  <!-- UC7: Xem lịch sử -->
+  <ellipse cx="560" cy="400" rx="90" ry="30" fill="#E8F5E9" stroke="#43A047" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="560" y="406" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle" fill="#1B5E20">UC7: Xem lịch sử</text>
+  
+  <!-- UC8: Lưu kết quả -->
+  <ellipse cx="560" cy="470" rx="90" ry="30" fill="#E8F5E9" stroke="#43A047" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="560" y="476" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle" fill="#1B5E20">UC8: Lưu kết quả</text>
+  
+  <!-- UC9: Báo cáo sai -->
+  <ellipse cx="560" cy="540" rx="90" ry="30" fill="#E8F5E9" stroke="#43A047" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="560" y="546" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle" fill="#1B5E20">UC9: Báo cáo sai</text>
+  
+  <!-- UC10: Xem tin tức -->
+  <ellipse cx="320" cy="620" rx="100" ry="32" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+  <text x="320" y="626" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B5E20">UC10: Xem tin tức</text>
+  
+  <!-- UC11: Xem hoạt động -->
+  <ellipse cx="320" cy="720" rx="105" ry="32" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+  <text x="320" y="726" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B5E20">UC11: Xem hoạt động</text>
+  
+  <!-- UC12: Gửi phản hồi -->
+  <ellipse cx="320" cy="820" rx="100" ry="32" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+  <text x="320" y="826" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B5E20">UC12: Gửi phản hồi</text>
+  
+  <!-- UC13: Xem thống kê -->
+  <ellipse cx="320" cy="920" rx="100" ry="32" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+  <text x="320" y="926" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B5E20">UC13: Xem thống kê</text>
+  
+  <!-- ========== ADMIN USE CASES ========== -->
+  
+  <!-- UC14: Đăng nhập Admin -->
+  <ellipse cx="1180" cy="120" rx="100" ry="32" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+  <text x="1180" y="126" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="#B71C1C">UC14: Đăng nhập</text>
+  
+  <!-- UC15: Đăng xuất Admin -->
+  <ellipse cx="950" cy="165" rx="90" ry="30" fill="#FFEBEE" stroke="#E53935" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="950" y="171" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle" fill="#B71C1C">UC15: Đăng xuất</text>
+  
+  <!-- UC16: QL người dùng -->
+  <ellipse cx="1180" cy="250" rx="110" ry="32" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+  <text x="1180" y="256" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="#B71C1C">UC16: QL người dùng</text>
+  
+  <!-- UC17: QL loài chim -->
+  <ellipse cx="1180" cy="350" rx="105" ry="32" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+  <text x="1180" y="356" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="#B71C1C">UC17: QL loài chim</text>
+  
+  <!-- UC18: QL tin tức -->
+  <ellipse cx="1180" cy="450" rx="100" ry="32" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+  <text x="1180" y="456" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="#B71C1C">UC18: QL tin tức</text>
+  
+  <!-- UC19: QL hoạt động -->
+  <ellipse cx="1180" cy="550" rx="105" ry="32" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+  <text x="1180" y="556" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="#B71C1C">UC19: QL hoạt động</text>
+  
+  <!-- UC20: QL mô hình AI -->
+  <ellipse cx="1180" cy="660" rx="110" ry="38" fill="#FFCDD2" stroke="#C62828" stroke-width="3"/>
+  <text x="1180" y="666" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="#B71C1C">UC20: QL mô hình AI</text>
+  
+  <!-- UC21: QL báo cáo & phản hồi -->
+  <ellipse cx="1180" cy="770" rx="125" ry="38" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+  <text x="1180" y="776" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="#B71C1C">UC21: QL báo cáo &amp; phản hồi</text>
+  
+  <!-- UC22: Thống kê hệ thống -->
+  <ellipse cx="1180" cy="880" rx="115" ry="32" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+  <text x="1180" y="886" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="#B71C1C">UC22: Thống kê hệ thống</text>
+  
+  <!-- ========== SHARED USE CASES ========== -->
+  
+  <!-- Tìm kiếm/Lọc -->
+  <ellipse cx="750" cy="320" rx="85" ry="30" fill="#FFF3E0" stroke="#FF9800" stroke-width="2"/>
+  <text x="750" y="326" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle" fill="#E65100">Tìm kiếm/Lọc</text>
+  
+  <!-- Upload ảnh -->
+  <ellipse cx="750" cy="470" rx="80" ry="30" fill="#FFF3E0" stroke="#FF9800" stroke-width="2"/>
+  <text x="750" y="476" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle" fill="#E65100">Upload ảnh</text>
+  
+  <!-- Thao tác CRUD -->
+  <ellipse cx="750" cy="620" rx="90" ry="30" fill="#FFF3E0" stroke="#FF9800" stroke-width="2"/>
+  <text x="750" y="626" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle" fill="#E65100">Thao tác CRUD</text>
+  
+  <!-- ========== USER CONNECTIONS ========== -->
+  <line x1="95" y1="480" x2="225" y2="130" stroke="#43A047" stroke-width="2"/>
+  <line x1="95" y1="490" x2="225" y2="210" stroke="#43A047" stroke-width="2"/>
+  <line x1="95" y1="500" x2="215" y2="320" stroke="#43A047" stroke-width="2"/>
+  <line x1="95" y1="510" x2="205" y2="470" stroke="#2E7D32" stroke-width="2.5"/>
+  <line x1="95" y1="530" x2="220" y2="620" stroke="#43A047" stroke-width="2"/>
+  <line x1="95" y1="550" x2="215" y2="720" stroke="#43A047" stroke-width="2"/>
+  <line x1="95" y1="570" x2="220" y2="820" stroke="#43A047" stroke-width="2"/>
+  <line x1="95" y1="590" x2="220" y2="920" stroke="#43A047" stroke-width="2"/>
+  
+  <!-- ========== ADMIN CONNECTIONS ========== -->
+  <line x1="1405" y1="480" x2="1280" y2="130" stroke="#E53935" stroke-width="2"/>
+  <line x1="1405" y1="490" x2="1290" y2="250" stroke="#E53935" stroke-width="2"/>
+  <line x1="1405" y1="500" x2="1285" y2="350" stroke="#E53935" stroke-width="2"/>
+  <line x1="1405" y1="510" x2="1280" y2="450" stroke="#E53935" stroke-width="2"/>
+  <line x1="1405" y1="520" x2="1285" y2="550" stroke="#E53935" stroke-width="2"/>
+  <line x1="1405" y1="540" x2="1290" y2="660" stroke="#C62828" stroke-width="2.5"/>
+  <line x1="1405" y1="560" x2="1305" y2="770" stroke="#E53935" stroke-width="2"/>
+  <line x1="1405" y1="580" x2="1295" y2="880" stroke="#E53935" stroke-width="2"/>
+  
+  <!-- ========== EXTEND: UC3 extends UC2 ========== -->
+  <line x1="460" y1="165" x2="415" y2="200" stroke="#7B1FA2" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrowExtend)"/>
+  <text x="448" y="175" font-family="Arial" font-size="12" font-style="italic" text-anchor="start" fill="#7B1FA2">«extend»</text>
+  
+  <!-- ========== EXTEND: UC5 extends UC4 ========== -->
+  <line x1="460" y1="280" x2="425" y2="310" stroke="#7B1FA2" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrowExtend)"/>
+  <text x="455" y="290" font-family="Arial" font-size="12" font-style="italic" text-anchor="start" fill="#7B1FA2">«extend»</text>
+  
+  <!-- ========== EXTEND: UC7,8,9 extend UC6 ========== -->
+  <line x1="470" y1="410" x2="435" y2="455" stroke="#7B1FA2" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrowExtend)"/>
+  <text x="455" y="420" font-family="Arial" font-size="12" font-style="italic" text-anchor="start" fill="#7B1FA2">«extend»</text>
+  
+  <line x1="470" y1="470" x2="435" y2="470" stroke="#7B1FA2" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrowExtend)"/>
+  <text x="455" y="462" font-family="Arial" font-size="12" font-style="italic" text-anchor="start" fill="#7B1FA2">«extend»</text>
+  
+  <line x1="470" y1="530" x2="435" y2="490" stroke="#7B1FA2" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrowExtend)"/>
+  <text x="455" y="528" font-family="Arial" font-size="12" font-style="italic" text-anchor="start" fill="#7B1FA2">«extend»</text>
+  
+  <!-- ========== EXTEND: UC15 extends UC14 ========== -->
+  <line x1="1040" y1="160" x2="1080" y2="135" stroke="#7B1FA2" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrowExtend)"/>
+  <text x="1035" y="140" font-family="Arial" font-size="12" font-style="italic" text-anchor="end" fill="#7B1FA2">«extend»</text>
+  
+  <!-- ========== INCLUDE: UC4 includes Tìm kiếm ========== -->
+  <line x1="425" y1="315" x2="665" y2="320" stroke="#E65100" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrowInclude)"/>
+  <text x="545" y="308" font-family="Arial" font-size="12" font-style="italic" text-anchor="middle" fill="#E65100">«include»</text>
+  
+  <!-- ========== INCLUDE: UC6 includes Upload ========== -->
+  <line x1="435" y1="470" x2="670" y2="470" stroke="#E65100" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrowInclude)"/>
+  <text x="555" y="462" font-family="Arial" font-size="12" font-style="italic" text-anchor="middle" fill="#E65100">«include»</text>
+  
+  <!-- ========== INCLUDE: Admin UCs include CRUD ========== -->
+  <line x1="1070" y1="260" x2="840" y2="610" stroke="#E65100" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrowInclude)"/>
+  <text x="930" y="420" font-family="Arial" font-size="12" font-style="italic" text-anchor="start" fill="#E65100">«include»</text>
+  
+  <line x1="1075" y1="360" x2="840" y2="615" stroke="#E65100" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <line x1="1080" y1="458" x2="840" y2="618" stroke="#E65100" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <line x1="1075" y1="555" x2="840" y2="622" stroke="#E65100" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <line x1="1070" y1="665" x2="840" y2="625" stroke="#E65100" stroke-width="1.5" stroke-dasharray="6,3"/>
+  
+</svg>

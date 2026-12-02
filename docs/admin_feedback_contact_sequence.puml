@@ -1,0 +1,217 @@
+@startuml admin_feedback_contact_management_sequence
+
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam sequenceMessageAlign center
+skinparam BoxPadding 3
+skinparam ParticipantPadding 30
+skinparam SequenceBoxBorderColor #2E86AB
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 300
+skinparam sequenceArrowThickness 2
+skinparam sequenceLifeLineBorderThickness 2
+
+title Sơ đồ tuần tự - Use Case Quản lý Liên hệ và Phản hồi\n(Hệ thống nhận diện chim - VQG Xuân Thủy)
+
+actor "Admin" as admin #LightBlue
+participant "Browser\n(Admin Dashboard)" as browser #LightGreen
+participant "Flask Server\n(feedback_service)" as flask #LightYellow
+database "Database\n(ContactMessage)" as db #LightCoral
+participant "Email Service\n(Optional)" as email #LightPink
+
+== Xem danh sách liên hệ ==
+
+admin -> browser: Truy cập trang Admin
+activate browser
+
+browser -> flask: GET /admin
+activate flask
+
+flask -> db: SELECT * FROM contact_messages
+activate db
+db --> flask: List contacts
+deactivate db
+
+flask --> browser: Render admin.html
+deactivate flask
+
+browser --> admin: Hiển thị danh sách liên hệ
+deactivate browser
+
+note right of admin: Admin có thể lọc theo trạng thái\n(pending/responded)
+
+== Xem chi tiết và trả lời ==
+
+== Xem chi tiết và trả lời ==
+
+admin -> browser: Click "Xem chi tiết"
+activate browser
+
+browser -> flask: GET /api/admin/contacts/{id}
+activate flask
+
+flask -> db: SELECT * FROM contact_messages\nWHERE id={id}
+activate db
+db --> flask: ContactMessage
+deactivate db
+
+flask --> browser: JSON contact data
+deactivate flask
+
+browser --> admin: Hiển thị modal chi tiết
+deactivate browser
+
+admin -> browser: Nhập phản hồi và click "Gửi"
+activate browser
+
+browser -> flask: POST /api/admin/contacts/{id}/respond
+activate flask
+
+alt Response hợp lệ
+    flask -> db: UPDATE contact_messages\nSET admin_response, status='responded'
+    activate db
+    db --> flask: Success
+    deactivate db
+    
+    flask -> email: Gửi email thông báo
+    activate email
+    email --> flask: Sent
+    deactivate email
+    
+    flask --> browser: Success
+    browser --> admin: Đóng modal, cập nhật danh sách
+else Response rỗng
+    flask --> browser: Error
+    browser --> admin: Hiển thị lỗi
+end
+
+deactivate flask
+deactivate browser
+
+== Xóa liên hệ ==
+
+== Xóa liên hệ ==
+
+admin -> browser: Click nút "Xóa"
+activate browser
+
+browser --> admin: Dialog xác nhận
+
+admin -> browser: Xác nhận
+
+browser -> flask: DELETE /api/admin/contacts/{id}
+activate flask
+
+flask -> db: DELETE FROM contact_messages
+activate db
+db --> flask: Success
+deactivate db
+
+flask --> browser: Success
+deactivate flask
+
+browser --> admin: Xóa item khỏi danh sách
+deactivate browser
+
+== Xem danh sách báo cáo sai ==
+
+admin -> browser: Truy cập tab "Báo cáo"
+activate browser
+
+browser -> flask: GET /api/admin/feedback_reports
+activate flask
+
+flask -> db: SELECT * FROM feedback_reports\nJOIN birds ON bird_id
+activate db
+db --> flask: List reports with bird info
+deactivate db
+
+flask --> browser: JSON reports data
+deactivate flask
+
+browser --> admin: Hiển thị danh sách báo cáo\n(Người dùng, Loài chim, Lý do, Trạng thái)
+deactivate browser
+
+note right of admin: Admin có thể lọc theo trạng thái\n(pending/reviewed/rejected)
+
+== Xem chi tiết và xử lý báo cáo ==
+
+admin -> browser: Click "Xem chi tiết báo cáo"
+activate browser
+
+browser -> flask: GET /api/admin/feedback_reports/{id}
+activate flask
+
+flask -> db: SELECT report, bird, user info
+activate db
+db --> flask: Full report data
+deactivate db
+
+flask --> browser: JSON report details
+deactivate flask
+
+browser --> admin: Hiển thị modal:\nThông tin chim, lý do báo cáo,\nảnh đính kèm, ghi chú
+deactivate browser
+
+admin -> browser: Chọn hành động và nhập ghi chú
+activate browser
+
+browser --> admin: Hiển thị form:\n- Duyệt báo cáo\n- Từ chối báo cáo\n- Admin note
+
+admin -> browser: Click "Duyệt" hoặc "Từ chối"
+
+browser -> flask: POST /api/admin/feedback_reports/{id}/review\n{action: "approve/reject", note: "..."}
+activate flask
+
+alt Duyệt báo cáo
+    flask -> db: UPDATE feedback_reports\nSET status='reviewed', admin_note
+    activate db
+    db --> flask: Success
+    deactivate db
+    
+    flask -> db: UPDATE birds\nSET needs_verification=true
+    activate db
+    db --> flask: Success
+    deactivate db
+    
+    flask --> browser: Success: "Đã duyệt báo cáo"
+else Từ chối báo cáo
+    flask -> db: UPDATE feedback_reports\nSET status='rejected', admin_note
+    activate db
+    db --> flask: Success
+    deactivate db
+    
+    flask --> browser: Success: "Đã từ chối báo cáo"
+end
+
+deactivate flask
+
+browser --> admin: Đóng modal, cập nhật danh sách
+deactivate browser
+
+== Xóa báo cáo ==
+
+admin -> browser: Click nút "Xóa báo cáo"
+activate browser
+
+browser --> admin: Dialog xác nhận
+
+admin -> browser: Xác nhận
+
+browser -> flask: DELETE /api/admin/feedback_reports/{id}
+activate flask
+
+flask -> db: DELETE FROM feedback_reports
+activate db
+db --> flask: Success
+deactivate db
+
+flask --> browser: Success
+deactivate flask
+
+browser --> admin: Xóa item khỏi danh sách
+deactivate browser
+
+@enduml

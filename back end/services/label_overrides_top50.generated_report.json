@@ -1,0 +1,557 @@
+{
+  "mapped": 50,
+  "total": 50,
+  "unmapped": [],
+  "rows": [
+    {
+      "label": "001.Amur_falcon",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 1,
+        "name_vi": "CẮT AMUR",
+        "name_en": "Amur Falcon",
+        "name_sci": "Amur falcon"
+      }
+    },
+    {
+      "label": "002.Ashy_drongo",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 2,
+        "name_vi": "CHÈO BẺO XÁM",
+        "name_en": "Ashy Drongo",
+        "name_sci": "Ashy drongo"
+      }
+    },
+    {
+      "label": "003.Asian_brown",
+      "match": "prefix_en",
+      "score": 1.0,
+      "bird": {
+        "id": 3,
+        "name_vi": "ĐỚP RUỒI NÂU",
+        "name_en": "Asian Brown Flycatcher",
+        "name_sci": "Asian brown"
+      }
+    },
+    {
+      "label": "004.Asian_dowitcher",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 4,
+        "name_vi": "CHOẮT CHÂN MÀNG LỚN",
+        "name_en": "Asian Dowitcher",
+        "name_sci": "Asian dowitcher"
+      }
+    },
+    {
+      "label": "005.Asian_koel",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 5,
+        "name_vi": "TU HÚ",
+        "name_en": "Asian Koel",
+        "name_sci": "Asian koel"
+      }
+    },
+    {
+      "label": "006.Australasian_bushlark",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 6,
+        "name_vi": "SƠN CA JAVA",
+        "name_en": "Australasian Bushlark",
+        "name_sci": "Australasian bushlark"
+      }
+    },
+    {
+      "label": "007.Baer's_pochard",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 7,
+        "name_vi": "VỊT ĐẦU ĐEN",
+        "name_en": "Baer's Pochard",
+        "name_sci": "Baer's pochard"
+      }
+    },
+    {
+      "label": "008.Bar-tailed_godwit",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 8,
+        "name_vi": "CHOẮT MỎ THẲNG ĐUÔI VẰN",
+        "name_en": "Bar-tailed Godwit",
+        "name_sci": "Bar-tailed godwit"
+      }
+    },
+    {
+      "label": "009.Black_baza",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 9,
+        "name_vi": "DIỀU MÀO",
+        "name_en": "Black Baza",
+        "name_sci": "Black baza"
+      }
+    },
+    {
+      "label": "010.Black_bittern",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 10,
+        "name_vi": "CÒ HƯƠNG",
+        "name_en": "Black Bittern",
+        "name_sci": "Black bittern"
+      }
+    },
+    {
+      "label": "011.Black_drongo",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 11,
+        "name_vi": "CHÈO BẺO ĐEN",
+        "name_en": "Black Drongo",
+        "name_sci": "Black drongo"
+      }
+    },
+    {
+      "label": "012.Black_faced",
+      "match": "prefix_en",
+      "score": 1.0,
+      "bird": {
+        "id": 17,
+        "name_vi": "SẺ ĐỒNG MẶT ĐEN",
+        "name_en": "Black-faced Bunting",
+        "name_sci": "Black-faced bunting"
+      }
+    },
+    {
+      "label": "013.Black_naped",
+      "match": "prefix_en",
+      "score": 1.0,
+      "bird": {
+        "id": 13,
+        "name_vi": "VÀNG ANH TRUNG QUỐC",
+        "name_en": "Black naped Oriole",
+        "name_sci": "Black naped"
+      }
+    },
+    {
+      "label": "014.Black-browed_reed",
+      "match": "prefix_en",
+      "score": 1.0,
+      "bird": {
+        "id": 14,
+        "name_vi": "CHÍCH MÀY ĐEN",
+        "name_en": "Black-browed Reed Warbler",
+        "name_sci": "Black-browed reed"
+      }
+    },
+    {
+      "label": "015.Black-capped_kingfisher",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 15,
+        "name_vi": "SẢ ĐẦU ĐEN",
+        "name_en": "Black-capped Kingfisher",
+        "name_sci": "Black-capped kingfisher"
+      }
+    },
+    {
+      "label": "016.Black-crowned_night",
+      "match": "prefix_en",
+      "score": 1.0,
+      "bird": {
+        "id": 16,
+        "name_vi": "VẠC XÁM (VẠC)",
+        "name_en": "Black-crowned Night Heron",
+        "name_sci": "Black-crowned night"
+      }
+    },
+    {
+      "label": "017.Black-faced_bunting",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 17,
+        "name_vi": "SẺ ĐỒNG MẶT ĐEN",
+        "name_en": "Black-faced Bunting",
+        "name_sci": "Black-faced bunting"
+      }
+    },
+    {
+      "label": "018.Black-headed_gull",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 18,
+        "name_vi": "MÒNG BỂ ĐẦU ĐEN",
+        "name_en": "Black-headed Gull",
+        "name_sci": "Black-headed gull"
+      }
+    },
+    {
+      "label": "019.Black-headed_ibis",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 19,
+        "name_vi": "QUẮM ĐẦU ĐEN",
+        "name_en": "Black-headed Ibis",
+        "name_sci": "Black-headed ibis"
+      }
+    },
+    {
+      "label": "020.Black-tailed_godwit",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 20,
+        "name_vi": "CHOẮT MỎ THẲNG ĐUÔI ĐEN",
+        "name_en": "Black-tailed Godwit",
+        "name_sci": "Black-tailed godwit"
+      }
+    },
+    {
+      "label": "021.Black-tailed_gull",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 21,
+        "name_vi": "MÒNG BIỂN ĐUÔI ĐEN",
+        "name_en": "Black-tailed Gull",
+        "name_sci": "Black-tailed gull"
+      }
+    },
+    {
+      "label": "022.Black-winged_stilt",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 22,
+        "name_vi": "CÀ KHEO",
+        "name_en": "Black-winged Stilt",
+        "name_sci": "Black-winged stilt"
+      }
+    },
+    {
+      "label": "023.Blue_rock",
+      "match": "prefix_en",
+      "score": 1.0,
+      "bird": {
+        "id": 23,
+        "name_vi": "HOÉT ĐÁ",
+        "name_en": "Blue Rock Thrush",
+        "name_sci": "Blue rock"
+      }
+    },
+    {
+      "label": "024.Blue_whistling",
+      "match": "prefix_en",
+      "score": 1.0,
+      "bird": {
+        "id": 24,
+        "name_vi": "HOÉT XANH",
+        "name_en": "Blue Whistling Thrush",
+        "name_sci": "Blue whistling"
+      }
+    },
+    {
+      "label": "025.Blue-and-white_flycatcher",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 25,
+        "name_vi": "ĐỚP RUỒI NHẬT BẢN",
+        "name_en": "Blue-and-white Flycatcher",
+        "name_sci": "Blue-and-white flycatcher"
+      }
+    },
+    {
+      "label": "026.Blue-tailed_bee-eater",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 26,
+        "name_vi": "TRẢU NGỰC NÂU",
+        "name_en": "Blue-tailed Bee-eater",
+        "name_sci": "Blue-tailed bee-eater"
+      }
+    },
+    {
+      "label": "028.Blyth's_leaf",
+      "match": "prefix_en",
+      "score": 1.0,
+      "bird": {
+        "id": 28,
+        "name_vi": "CHÍCH ĐUÔI XÁM",
+        "name_en": "Blyth's Leaf Warbler",
+        "name_sci": "Blyth's leaf"
+      }
+    },
+    {
+      "label": "029.Broad-billed_sandpiper",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 29,
+        "name_vi": "RẼ MỎ RỘNG",
+        "name_en": "Broad-billed Sandpiper",
+        "name_sci": "Broad-billed sandpiper"
+      }
+    },
+    {
+      "label": "030.Brown_shrike",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 30,
+        "name_vi": "BÁCH THANH NÂU",
+        "name_en": "Brown Shrike",
+        "name_sci": "Brown shrike"
+      }
+    },
+    {
+      "label": "031.Caspian_tern",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 31,
+        "name_vi": "NHÀN CAXPIA",
+        "name_en": "Caspian Tern",
+        "name_sci": "Caspian tern"
+      }
+    },
+    {
+      "label": "032.Cattle_egret",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 32,
+        "name_vi": "CÒ RUỒI",
+        "name_en": "Cattle Egret",
+        "name_sci": "Cattle egret"
+      }
+    },
+    {
+      "label": "033.Chestnut-eared_bunting",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 33,
+        "name_vi": "SẺ ĐỒNG ĐẦU XÁM",
+        "name_en": "Chestnut-eared Bunting",
+        "name_sci": "Chestnut-eared bunting"
+      }
+    },
+    {
+      "label": "034.Chestnut-winged_cuckoo",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 34,
+        "name_vi": "KHÁT NƯỚC",
+        "name_en": "Chestnut-winged Cuckoo",
+        "name_sci": "Chestnut-winged cuckoo"
+      }
+    },
+    {
+      "label": "035.Chinese_pond",
+      "match": "prefix_en",
+      "score": 1.0,
+      "bird": {
+        "id": 35,
+        "name_vi": "CÒ BỢ TRUNG QUỐC",
+        "name_en": "Chinese Pond Heron",
+        "name_sci": "Chinese pond"
+      }
+    },
+    {
+      "label": "036.Chinese_sparrowhawk",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 36,
+        "name_vi": "ƯNG LƯNG ĐEN",
+        "name_en": "Chinese Sparrowhawk",
+        "name_sci": "Chinese sparrowhawk"
+      }
+    },
+    {
+      "label": "037.Cinnamon_bittern",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 37,
+        "name_vi": "CÒ LỬA (CÒ LÙN HUNG)",
+        "name_en": "Cinnamon Bittern",
+        "name_sci": "Cinnamon bittern"
+      }
+    },
+    {
+      "label": "038.Collared_kingfisher",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 38,
+        "name_vi": "SẢ KHOANG CỔ",
+        "name_en": "Collared Kingfisher",
+        "name_sci": "Collared kingfisher"
+      }
+    },
+    {
+      "label": "039.Common_coot",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 39,
+        "name_vi": "SÂM CẦM",
+        "name_en": "Common Coot",
+        "name_sci": "Common coot"
+      }
+    },
+    {
+      "label": "040.Common_greenshank",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 40,
+        "name_vi": "CHOẮT LỚN",
+        "name_en": "Common Greenshank",
+        "name_sci": "Common greenshank"
+      }
+    },
+    {
+      "label": "041.Common_kestrel",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 41,
+        "name_vi": "CẮT LƯNG HUNG",
+        "name_en": "Common Kestrel",
+        "name_sci": "Common kestrel"
+      }
+    },
+    {
+      "label": "042.Common_kingfisher",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 42,
+        "name_vi": "BỒNG CHANH",
+        "name_en": "Common Kingfisher",
+        "name_sci": "Common kingfisher"
+      }
+    },
+    {
+      "label": "043.Common_moorhen",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 43,
+        "name_vi": "Kịch",
+        "name_en": "Common Moorhen",
+        "name_sci": "Common moorhen"
+      }
+    },
+    {
+      "label": "044.Common_pochard",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 44,
+        "name_vi": "Vịt đầu đỏ",
+        "name_en": "Common Pochard",
+        "name_sci": "Common pochard"
+      }
+    },
+    {
+      "label": "045.Common_sandpiper",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 45,
+        "name_vi": "Choắt Nhỏ",
+        "name_en": "Common Sandpiper",
+        "name_sci": "Common sandpiper"
+      }
+    },
+    {
+      "label": "046.Common_snipe",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 46,
+        "name_vi": "RẼ GIUN THƯỜNG",
+        "name_en": "Common Snipe",
+        "name_sci": "Common snipe"
+      }
+    },
+    {
+      "label": "047.Common_teal",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 47,
+        "name_vi": "MỒNG KÉT",
+        "name_en": "Common Teal",
+        "name_sci": "Common teal"
+      }
+    },
+    {
+      "label": "048.Curlew_sandpiper",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 48,
+        "name_vi": "RẼ BỤNG NÂU",
+        "name_en": "Curlew Sandpiper",
+        "name_sci": "Curlew sandpiper"
+      }
+    },
+    {
+      "label": "050.Eastern_curlew",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 50,
+        "name_vi": "CHOẮT MỎ CONG HÔNG NÂU",
+        "name_en": "Eastern Curlew",
+        "name_sci": "Eastern curlew"
+      }
+    },
+    {
+      "label": "051.Eurasian_blackbird",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 51,
+        "name_vi": "HOÉT ĐEN",
+        "name_en": "Eurasian Blackbird",
+        "name_sci": "Eurasian blackbird"
+      }
+    },
+    {
+      "label": "091.Little_grebe",
+      "match": "exact_en",
+      "score": 1.0,
+      "bird": {
+        "id": 91,
+        "name_vi": "LE HÔI",
+        "name_en": "Little Grebe",
+        "name_sci": "Little grebe"
+      }
+    }
+  ]
+}

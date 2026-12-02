@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1400" width="1400" height="1400">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,1 L0,7 L7,4 z" fill="#333"/>
+    </marker>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1400" height="1400" fill="#FFFFFF"/>
+  
+  <!-- Title -->
+  <text x="700" y="32" font-family="Arial" font-size="28" font-weight="bold" text-anchor="middle" fill="#1B5E20">Sơ đồ tuần tự - Nhận diện Loài chim</text>
+  <text x="700" y="54" font-family="Arial" font-size="16" text-anchor="middle" fill="#555">Hệ thống nhận diện chim - Vườn Quốc gia Xuân Thủy</text>
+  
+  <!-- ========== PARTICIPANTS ========== -->
+  
+  <!-- Người dùng -->
+  <rect x="50" y="70" width="140" height="44" rx="5" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+  <text x="120" y="98" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="#0D47A1">Người dùng</text>
+  
+  <!-- Trang nhận diện -->
+  <rect x="300" y="70" width="160" height="44" rx="5" fill="#E8F5E9" stroke="#388E3C" stroke-width="2"/>
+  <text x="380" y="90" font-family="Arial" font-size="15" font-weight="bold" text-anchor="middle" fill="#1B5E20">Trang nhận diện</text>
+  <text x="380" y="106" font-family="Arial" font-size="12" text-anchor="middle" fill="#2E7D32">(Giao diện web)</text>
+  
+  <!-- Máy chủ Flask -->
+  <rect x="570" y="70" width="160" height="44" rx="5" fill="#FFF3E0" stroke="#F57C00" stroke-width="2"/>
+  <text x="650" y="90" font-family="Arial" font-size="15" font-weight="bold" text-anchor="middle" fill="#E65100">Máy chủ Flask</text>
+  <text x="650" y="106" font-family="Arial" font-size="12" text-anchor="middle" fill="#EF6C00">(Xử lý backend)</text>
+  
+  <!-- Mô hình AI -->
+  <rect x="840" y="70" width="160" height="44" rx="5" fill="#F3E5F5" stroke="#7B1FA2" stroke-width="2"/>
+  <text x="920" y="90" font-family="Arial" font-size="15" font-weight="bold" text-anchor="middle" fill="#4A148C">Mô hình AI</text>
+  <text x="920" y="106" font-family="Arial" font-size="12" text-anchor="middle" fill="#6A1B9A">(PyTorch)</text>
+  
+  <!-- Cơ sở dữ liệu -->
+  <rect x="1110" y="70" width="160" height="44" rx="5" fill="#FCE4EC" stroke="#C2185B" stroke-width="2"/>
+  <text x="1190" y="90" font-family="Arial" font-size="15" font-weight="bold" text-anchor="middle" fill="#880E4F">Cơ sở dữ liệu</text>
+  <text x="1190" y="106" font-family="Arial" font-size="12" text-anchor="middle" fill="#AD1457">(SQLite)</text>
+  
+  <!-- Lifelines -->
+  <line x1="120" y1="114" x2="120" y2="1330" stroke="#1976D2" stroke-width="2" stroke-dasharray="8,4"/>
+  <line x1="380" y1="114" x2="380" y2="1330" stroke="#388E3C" stroke-width="2" stroke-dasharray="8,4"/>
+  <line x1="650" y1="114" x2="650" y2="1330" stroke="#F57C00" stroke-width="2" stroke-dasharray="8,4"/>
+  <line x1="920" y1="114" x2="920" y2="1330" stroke="#7B1FA2" stroke-width="2" stroke-dasharray="8,4"/>
+  <line x1="1190" y1="114" x2="1190" y2="1330" stroke="#C2185B" stroke-width="2" stroke-dasharray="8,4"/>
+  
+  <!-- ========== ACTIVATION BOXES ========== -->
+  <!-- Activation Box: Người dùng - các lần tương tác -->
+  <rect x="112" y="175" width="16" height="90" fill="#BBDEFB" stroke="#1976D2" stroke-width="1"/>
+  <rect x="112" y="327" width="16" height="142" fill="#BBDEFB" stroke="#1976D2" stroke-width="1"/>
+  <rect x="112" y="531" width="16" height="90" fill="#BBDEFB" stroke="#1976D2" stroke-width="1"/>
+  <rect x="112" y="999" width="16" height="142" fill="#BBDEFB" stroke="#1976D2" stroke-width="1"/>
+  <rect x="112" y="1207" width="16" height="142" fill="#BBDEFB" stroke="#1976D2" stroke-width="1"/>
+  
+  <!-- Activation Box: Trang nhận diện -->
+  <rect x="372" y="175" width="16" height="90" fill="#C8E6C9" stroke="#388E3C" stroke-width="1"/>
+  <rect x="372" y="327" width="16" height="142" fill="#C8E6C9" stroke="#388E3C" stroke-width="1"/>
+  <rect x="372" y="531" width="16" height="402" fill="#C8E6C9" stroke="#388E3C" stroke-width="1"/>
+  <rect x="372" y="999" width="16" height="142" fill="#C8E6C9" stroke="#388E3C" stroke-width="1"/>
+  <rect x="372" y="1207" width="16" height="142" fill="#C8E6C9" stroke="#388E3C" stroke-width="1"/>
+  
+  <!-- Activation Box: Máy chủ Flask -->
+  <rect x="642" y="201" width="16" height="38" fill="#FFE0B2" stroke="#F57C00" stroke-width="1"/>
+  <rect x="642" y="353" width="16" height="116" fill="#FFE0B2" stroke="#F57C00" stroke-width="1"/>
+  <rect x="642" y="557" width="16" height="350" fill="#FFE0B2" stroke="#F57C00" stroke-width="1"/>
+  <rect x="642" y="1025" width="16" height="90" fill="#FFE0B2" stroke="#F57C00" stroke-width="1"/>
+  <rect x="642" y="1233" width="16" height="90" fill="#FFE0B2" stroke="#F57C00" stroke-width="1"/>
+  
+  <!-- Activation Box: Mô hình AI -->
+  <rect x="912" y="583" width="16" height="38" fill="#E1BEE7" stroke="#7B1FA2" stroke-width="1"/>
+  
+  <!-- Activation Box: Cơ sở dữ liệu -->
+  <rect x="1182" y="379" width="16" height="38" fill="#F8BBD0" stroke="#C2185B" stroke-width="1"/>
+  <rect x="1182" y="687" width="16" height="90" fill="#F8BBD0" stroke="#C2185B" stroke-width="1"/>
+  <rect x="1182" y="843" width="16" height="38" fill="#F8BBD0" stroke="#C2185B" stroke-width="1"/>
+  <rect x="1182" y="1051" width="16" height="38" fill="#F8BBD0" stroke="#C2185B" stroke-width="1"/>
+  <rect x="1182" y="1259" width="16" height="38" fill="#F8BBD0" stroke="#C2185B" stroke-width="1"/>
+  
+  <!-- ========== SECTION 1: Truy cập trang nhận diện ========== -->
+  <rect x="40" y="128" width="1330" height="26" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1" rx="3"/>
+  <text x="700" y="146" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="#1B5E20">1. TRUY CẬP TRANG NHẬN DIỆN</text>
+  
+  <line x1="120" y1="180" x2="370" y2="180" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="245" y="173" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Mở trang nhận diện</text>
+  
+  <line x1="380" y1="206" x2="640" y2="206" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="510" y="199" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Yêu cầu tải trang</text>
+  
+  <line x1="640" y1="232" x2="390" y2="232" stroke="#333" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="515" y="225" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Trả về giao diện nhận diện</text>
+  
+  <line x1="370" y1="258" x2="130" y2="258" stroke="#333" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="250" y="251" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Hiển thị form tải ảnh lên</text>
+  
+  <!-- ========== SECTION 2: Tải ảnh lên ========== -->
+  <rect x="40" y="280" width="1330" height="26" fill="#E3F2FD" stroke="#1976D2" stroke-width="1" rx="3"/>
+  <text x="700" y="298" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="#0D47A1">2. TẢI ẢNH LÊN</text>
+  
+  <line x1="120" y1="332" x2="370" y2="332" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="245" y="325" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Chọn ảnh từ thiết bị hoặc camera</text>
+  
+  <line x1="380" y1="358" x2="640" y2="358" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="510" y="351" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Gửi ảnh lên máy chủ</text>
+  
+  <line x1="650" y1="384" x2="1180" y2="384" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="915" y="377" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Lưu ảnh vào thư mục lưu trữ</text>
+  
+  <line x1="1180" y1="410" x2="660" y2="410" stroke="#333" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="920" y="403" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Trả về đường dẫn ảnh đã lưu</text>
+  
+  <line x1="640" y1="436" x2="390" y2="436" stroke="#333" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="515" y="429" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Xác nhận tải ảnh thành công</text>
+  
+  <line x1="370" y1="462" x2="130" y2="462" stroke="#333" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="250" y="455" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Hiển thị ảnh xem trước</text>
+  
+  <!-- ========== SECTION 3: Nhận diện ảnh ========== -->
+  <rect x="40" y="484" width="1330" height="26" fill="#FFF3E0" stroke="#F57C00" stroke-width="1" rx="3"/>
+  <text x="700" y="502" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="#E65100">3. NHẬN DIỆN ẢNH</text>
+  
+  <line x1="120" y1="536" x2="370" y2="536" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="245" y="529" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Nhấn nút "Nhận diện"</text>
+  
+  <line x1="380" y1="562" x2="640" y2="562" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="510" y="555" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Gửi yêu cầu nhận diện ảnh</text>
+  
+  <line x1="650" y1="588" x2="910" y2="588" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="780" y="581" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Tiền xử lý và gửi ảnh đến mô hình</text>
+  
+  <line x1="910" y1="614" x2="660" y2="614" stroke="#333" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="785" y="607" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Trả về kết quả dự đoán và độ tin cậy</text>
+  
+  <!-- ========== SECTION 4: Lưu kết quả nhận diện ========== -->
+  <rect x="40" y="640" width="1330" height="26" fill="#E0F7FA" stroke="#00ACC1" stroke-width="1" rx="3"/>
+  <text x="700" y="658" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="#006064">4. LƯU KẾT QUẢ NHẬN DIỆN</text>
+  
+  <line x1="650" y1="692" x2="1180" y2="692" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="915" y="685" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Lưu lịch sử nhận diện vào cơ sở dữ liệu</text>
+  
+  <line x1="1180" y1="718" x2="660" y2="718" stroke="#333" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="920" y="711" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Xác nhận đã lưu thành công</text>
+  
+  <line x1="650" y1="744" x2="1180" y2="744" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="915" y="737" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Cập nhật số lần nhận diện của loài chim</text>
+  
+  <line x1="1180" y1="770" x2="660" y2="770" stroke="#333" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="920" y="763" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Xác nhận cập nhật thống kê</text>
+  
+  <!-- ========== SECTION 5: Trả về kết quả ========== -->
+  <rect x="40" y="796" width="1330" height="26" fill="#F3E5F5" stroke="#7B1FA2" stroke-width="1" rx="3"/>
+  <text x="700" y="814" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="#4A148C">5. TRẢ VỀ KẾT QUẢ CHO NGƯỜI DÙNG</text>
+  
+  <line x1="650" y1="848" x2="1180" y2="848" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="915" y="841" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Truy vấn thông tin loài chim đã nhận diện</text>
+  
+  <line x1="1180" y1="874" x2="660" y2="874" stroke="#333" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="920" y="867" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Trả về tên, ảnh, mô tả loài chim</text>
+  
+  <line x1="640" y1="900" x2="390" y2="900" stroke="#333" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="515" y="893" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Trả về kết quả nhận diện đầy đủ</text>
+  
+  <line x1="370" y1="926" x2="130" y2="926" stroke="#333" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="250" y="919" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Hiển thị kết quả và độ tin cậy</text>
+  
+  <!-- ========== SECTION 6: Xem chi tiết loài chim ========== -->
+  <rect x="40" y="952" width="1330" height="26" fill="#FCE4EC" stroke="#C2185B" stroke-width="1" rx="3"/>
+  <text x="700" y="970" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="#880E4F">6. XEM CHI TIẾT LOÀI CHIM (TÙY CHỌN)</text>
+  
+  <line x1="120" y1="1004" x2="370" y2="1004" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="245" y="997" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Nhấn "Xem chi tiết"</text>
+  
+  <line x1="380" y1="1030" x2="640" y2="1030" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="510" y="1023" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Yêu cầu thông tin chi tiết loài chim</text>
+  
+  <line x1="650" y1="1056" x2="1180" y2="1056" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="915" y="1049" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Truy vấn chi tiết loài chim theo mã</text>
+  
+  <line x1="1180" y1="1082" x2="660" y2="1082" stroke="#333" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="920" y="1075" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Trả về đặc điểm, môi trường sống, tình trạng</text>
+  
+  <line x1="640" y1="1108" x2="390" y2="1108" stroke="#333" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="515" y="1101" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Trả về dữ liệu chi tiết đầy đủ</text>
+  
+  <line x1="370" y1="1134" x2="130" y2="1134" stroke="#333" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="250" y="1127" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Hiển thị cửa sổ chi tiết loài chim</text>
+  
+  <!-- ========== SECTION 7: Báo cáo kết quả sai ========== -->
+  <rect x="40" y="1160" width="1330" height="26" fill="#FFEBEE" stroke="#D32F2F" stroke-width="1" rx="3"/>
+  <text x="700" y="1178" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="#B71C1C">7. BÁO CÁO KẾT QUẢ SAI (TÙY CHỌN)</text>
+  
+  <line x1="120" y1="1212" x2="370" y2="1212" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="245" y="1205" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Nhấn "Báo cáo sai"</text>
+  
+  <line x1="380" y1="1238" x2="640" y2="1238" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="510" y="1231" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Gửi báo cáo nhận diện sai</text>
+  
+  <line x1="650" y1="1264" x2="1180" y2="1264" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="915" y="1257" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Lưu báo cáo vào cơ sở dữ liệu</text>
+  
+  <line x1="1180" y1="1290" x2="660" y2="1290" stroke="#333" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="920" y="1283" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Xác nhận đã lưu báo cáo</text>
+  
+  <line x1="640" y1="1316" x2="390" y2="1316" stroke="#333" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="515" y="1309" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Trả về xác nhận thành công</text>
+  
+  <line x1="370" y1="1342" x2="130" y2="1342" stroke="#333" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="250" y="1335" font-family="Arial" font-size="16" text-anchor="middle" fill="#333">Hiển thị "Cảm ơn phản hồi của bạn!"</text>
+  
+  <!-- Legend -->
+  <rect x="40" y="1365" width="620" height="32" fill="#F5F5F5" stroke="#999" stroke-width="1" rx="3"/>
+  <text x="58" y="1386" font-family="Arial" font-size="15" font-weight="bold" fill="#333">Chú thích:</text>
+  <line x1="140" y1="1381" x2="195" y2="1381" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="220" y="1386" font-family="Arial" font-size="15" fill="#333">Yêu cầu</text>
+  <line x1="290" y1="1381" x2="345" y2="1381" stroke="#333" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="370" y="1386" font-family="Arial" font-size="15" fill="#333">Phản hồi</text>
+  <rect x="440" y="1373" width="16" height="16" fill="#FFE0B2" stroke="#F57C00" stroke-width="1"/>
+  <text x="465" y="1386" font-family="Arial" font-size="15" fill="#333">Activation Box</text>
+  
+  <text x="680" y="1386" font-family="Arial" font-size="13" fill="#666">* Các bước 6, 7 là tùy chọn</text>
+  
+</svg>

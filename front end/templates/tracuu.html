@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tra cứu loài chim - Vườn quốc gia Xuân Thủy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/header.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sections.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tracuu.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}" />
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/logo/logo.jpg') }}" alt="Logo VQG Xuân Thủy" />
+            <h1>Hệ thống nhận diện chim - Vườn quốc gia Xuân Thủy</h1>
+        </div>
+        <nav>
+            <a href="/">Trang chủ</a>
+            <a href="/gioithieu">Giới thiệu</a>
+            <a href="/tintuc">Tin tức</a>
+            <a href="/hoatdong">Hoạt động</a>
+            <a href="/nhandien">Nhận diện</a>
+            <a href="/tracuu" class="active">Tra cứu loài</a>
+            <a href="/thongke">Thống kê</a>
+            <a href="/#contact">Liên hệ</a>
+            <div class="auth">
+                {% if session.get('role') == 'user' %}
+                    <a href="#" class="login" style="pointer-events:none;">👤 {{ session.get('username') }}</a>
+                    <a href="/auth/logout" class="signup">🚪 Đăng xuất</a>
+                {% else %}
+                    <a href="/auth/login" class="login">🔑 Đăng nhập</a>
+                    <a href="/auth/register" class="signup">📝 Đăng ký</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <!-- TRA CỨU LOÀI SECTION -->
+    <main>
+        <!-- Search Header -->
+        <section class="search-header">
+            <h1>🔍 Tra Cứu Loài Chim</h1>
+            <p>Khám phá 200+ loài chim tại Vườn Quốc Gia Xuân Thủy</p>
+            <div class="search-bar">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Tìm kiếm theo tên tiếng Việt, tiếng Anh hoặc tên khoa học..." 
+                    aria-label="Tìm kiếm loài chim"
+                    autocomplete="off"
+                />
+                <button onclick="searchBirds()" class="btn-primary" title="Tìm kiếm (Enter)">🔍 Tìm kiếm</button>
+            </div>
+            <p style="font-size: 0.9rem; margin-top: 15px; opacity: 0.8;">
+                💡 Mẹo: Gõ tên và đợi 0.5 giây để tự động tìm kiếm | Phím tắt: <kbd style="background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 4px;">Ctrl+F</kbd> focus tìm kiếm, <kbd style="background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 4px;">ESC</kbd> xóa bộ lọc
+            </p>
+        </section>
+
+        <!-- Filter Section -->
+        <section class="filter-section">
+            <div class="filter-container">
+                <div class="filter-group">
+                    <label>🧠 Sẵn sàng nhận diện</label>
+                    <select id="readyFilter">
+                        <option value="">Tất cả</option>
+                        <option value="1">Đã sẵn sàng nhận diện</option>
+                        <option value="0">Chưa sẵn sàng nhận diện</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>📍 Vùng phân bố</label>
+                    <select id="regionFilter">
+                        <option value="">Tất cả vùng</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>🗓️ Mùa xuất hiện</label>
+                    <select id="seasonFilter">
+                        <option value="">Tất cả mùa</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>⚠️ Độ hiếm</label>
+                    <select id="rarityFilter">
+                        <option value="">Tất cả</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>🛡️ Bảo tồn</label>
+                    <select id="conservationFilter">
+                        <option value="">Tất cả</option>
+                    </select>
+                </div>
+                <div class="filter-actions">
+                    <button onclick="clearFilters()" class="btn-clear" title="Xóa tất cả bộ lọc">🔄 Xóa bộ lọc</button>
+                    <span id="filterBadge" class="filter-badge" style="display: none;">0 bộ lọc</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section">
+            <div class="results-header">
+                <div class="results-count">
+                    Tìm thấy <strong id="totalResults">0</strong> loài chim
+                </div>
+                <div class="view-toggle">
+                    <button class="view-btn active" onclick="setView('grid')" id="gridViewBtn" title="Xem dạng lưới">⊞</button>
+                    <button class="view-btn" onclick="setView('list')" id="listViewBtn" title="Xem dạng danh sách">☰</button>
+                </div>
+            </div>
+
+            <!-- Loading -->
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Đang tải dữ liệu...</p>
+            </div>
+
+            <!-- No Results -->
+            <div id="noResults" class="no-results" style="display: none;">
+                <div class="icon">🔍</div>
+                <h3>Không tìm thấy kết quả</h3>
+                <p>Vui lòng thử lại với từ khóa hoặc bộ lọc khác</p>
+            </div>
+
+            <!-- Grid View -->
+            <div id="birdGrid" class="bird-grid"></div>
+
+            <!-- List View -->
+            <div id="birdList" class="bird-list"></div>
+
+            <!-- Pagination -->
+            <div id="pagination" class="pagination"></div>
+        </section>
+    </main>
+
+    <!-- Bird Detail Modal -->
+    <div id="birdModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <img id="modalImage" class="modal-image" src="" alt="">
+            <div class="modal-body">
+                <h2 id="modalTitle" class="modal-title"></h2>
+                <p id="modalSubtitle" class="modal-subtitle"></p>
+                
+                <div class="modal-section">
+                    <h3>📝 Mô tả</h3>
+                    <p id="modalDescription"></p>
+                </div>
+
+                <div class="modal-section">
+                    <h3>🔍 Đặc điểm nhận dạng</h3>
+                    <p id="modalCharacteristics"></p>
+                </div>
+
+                <div class="modal-section">
+                    <h3>ℹ️ Thông tin tổng quan</h3>
+                    <div class="modal-info-grid">
+                        <div class="modal-info-item">
+                            <div class="label">Vùng phân bố</div>
+                            <div class="value" id="modalRegion"></div>
+                        </div>
+                        <div class="modal-info-item">
+                            <div class="label">Mùa xuất hiện</div>
+                            <div class="value" id="modalSeason"></div>
+                        </div>
+                        <div class="modal-info-item">
+                            <div class="label">Độ hiếm</div>
+                            <div class="value" id="modalRarity"></div>
+                        </div>
+                        <div class="modal-info-item">
+                            <div class="label">Bảo tồn</div>
+                            <div class="value" id="modalConservation"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-bottom">
+            <p>© 2025 Vườn Quốc Gia Xuân Thủy - Hệ thống nhận diện loài chim | 200+ loài chim được ghi nhận</p>
+        </div>
+    </footer>
+
+    {% include 'partials/auth_modal.html' %}
+    <script src="{{ url_for('static', filename='js/auth_modal.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/header.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/tracuu.js') }}"></script>
+</body>
+</html>

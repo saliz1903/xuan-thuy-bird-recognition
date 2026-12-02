@@ -1,0 +1,267 @@
+/* ==========================================
+   RESPONSIVE - CHỈ SCALE NHỎ LẠI
+   Giữ nguyên bố cục desktop, chỉ thu nhỏ
+   ========================================== */
+
+html, body {
+    overflow-x: hidden;
+}
+
+/* ========== TABLET ========== */
+@media (max-width: 1024px) {
+    html, body {
+        font-size: 14px;
+        padding-top: 100px;
+    }
+    
+    header {
+        padding: 12px 30px;
+    }
+    
+    header .logo img {
+        width: 50px;
+        height: 50px;
+    }
+    
+    header h1 {
+        font-size: 1.4rem;
+    }
+    
+    nav a {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+    
+    main {
+        padding: 60px 40px;
+        gap: 30px;
+    }
+}
+
+/* ========== MOBILE ========== */
+@media (max-width: 768px) {
+    html, body {
+        font-size: 11px;
+        padding-top: 85px;
+    }
+    
+    header {
+        padding: 8px 15px;
+    }
+    
+    header .logo {
+        gap: 8px;
+    }
+    
+    header .logo img {
+        width: 35px;
+        height: 35px;
+    }
+    
+    header h1 {
+        font-size: 0.75rem;
+        line-height: 1.2;
+    }
+    
+    nav {
+        margin-top: 8px;
+        gap: 6px;
+    }
+    
+    nav a {
+        padding: 6px 8px;
+        font-size: 0.7rem;
+    }
+    
+    nav .auth {
+        margin-left: 10px;
+        gap: 6px;
+    }
+    
+    main {
+        padding: 30px 15px;
+        gap: 20px;
+    }
+    
+    .main-wrapper {
+        gap: 20px;
+    }
+    
+    .sidebar {
+        width: 200px;
+    }
+    
+    .species-grid,
+    .news-grid,
+    .activities-grid,
+    .stats-grid,
+    .tracuu-bird-grid {
+        gap: 8px;
+        padding: 10px;
+    }
+    
+    .species-card,
+    .news-card,
+    .activity-card,
+    .tracuu-bird-card {
+        padding: 8px;
+    }
+    
+    .species-card img,
+    .tracuu-bird-card img {
+        height: 100px;
+    }
+    
+    .species-card h3,
+    .tracuu-bird-card h4 {
+        font-size: 0.8rem;
+    }
+    
+    .species-card p,
+    .tracuu-bird-card p {
+        font-size: 0.65rem;
+    }
+    
+    section {
+        padding: 20px 10px;
+    }
+    
+    .section-title, h2 {
+        font-size: 1.2rem;
+    }
+    
+    h3 {
+        font-size: 1rem;
+    }
+    
+    p {
+        font-size: 0.85rem;
+    }
+    
+    .btn, button {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+    }
+    
+    input, textarea, select {
+        padding: 8px;
+        font-size: 0.8rem;
+    }
+    
+    footer {
+        padding: 20px 15px;
+    }
+    
+    .footer-section h3 {
+        font-size: 0.95rem;
+    }
+    
+    .footer-section p,
+    .footer-section ul li {
+        font-size: 0.75rem;
+    }
+    
+    .hero {
+        padding: 30px 15px;
+        min-height: 250px;
+    }
+    
+    .identification-section {
+        margin: 30px 15px;
+        padding: 20px 15px;
+    }
+    
+    .identification-section h3 {
+        font-size: 1.3rem;
+    }
+    
+    .upload-zone {
+        padding: 25px 15px;
+        min-height: 180px;
+    }
+    
+    .result-image {
+        height: 120px;
+    }
+    
+    .modal-content {
+        padding: 15px;
+        max-width: 90%;
+    }
+    
+    table {
+        font-size: 0.7rem;
+    }
+    
+    table th, table td {
+        padding: 6px 4px;
+    }
+    
+    .stat-value {
+        font-size: 1.5rem;
+    }
+    
+    .chart-container {
+        min-height: 200px;
+    }
+    
+    .news-item,
+    .activity-item {
+        padding: 10px;
+    }
+    
+    .news-thumbnail,
+    .activity-thumbnail {
+        height: 120px;
+    }
+    
+    .news-content h3,
+    .activity-content h3 {
+        font-size: 1rem;
+    }
+}
+
+/* ========== SMALL MOBILE ========== */
+@media (max-width: 480px) {
+    html, body {
+        font-size: 9px;
+        padding-top: 75px;
+    }
+    
+    header {
+        padding: 6px 10px;
+    }
+    
+    header .logo img {
+        width: 28px;
+        height: 28px;
+    }
+    
+    header h1 {
+        font-size: 0.65rem;
+    }
+    
+    nav a {
+        padding: 5px 6px;
+        font-size: 0.65rem;
+    }
+    
+    main {
+        padding: 20px 10px;
+        gap: 15px;
+    }
+    
+    .sidebar {
+        width: 140px;
+    }
+    
+    .species-grid,
+    .tracuu-bird-grid {
+        gap: 6px;
+    }
+    
+    .species-card img,
+    .tracuu-bird-card img {
+        height: 80px;
+    }
+}

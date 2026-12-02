@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <marker id="arrowOrange" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#FF9800"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#9C27B0"/>
+    </marker>
+  </defs>
+  
+  <rect width="1600" height="1000" fill="#fafafa"/>
+  
+  <rect x="180" y="40" width="1240" height="920" fill="#f0f7ff" stroke="#1976D2" stroke-width="3" rx="15"/>
+  <text x="800" y="80" font-family="Arial" font-size="24" font-weight="bold" text-anchor="middle" fill="#1565C0">HE THONG NHAN DIEN LOAI CHIM VUON QUOC GIA XUAN THUY</text>
+  
+  <g id="user">
+    <circle cx="70" cy="480" r="22" fill="none" stroke="#2E7D32" stroke-width="3"/>
+    <line x1="70" y1="502" x2="70" y2="560" stroke="#2E7D32" stroke-width="3"/>
+    <line x1="35" y1="525" x2="105" y2="525" stroke="#2E7D32" stroke-width="3"/>
+    <line x1="70" y1="560" x2="40" y2="610" stroke="#2E7D32" stroke-width="3"/>
+    <line x1="70" y1="560" x2="100" y2="610" stroke="#2E7D32" stroke-width="3"/>
+    <text x="70" y="635" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="#2E7D32">USER</text>
+  </g>
+  
+  <g id="admin">
+    <circle cx="1530" cy="480" r="22" fill="none" stroke="#C62828" stroke-width="3"/>
+    <line x1="1530" y1="502" x2="1530" y2="560" stroke="#C62828" stroke-width="3"/>
+    <line x1="1495" y1="525" x2="1565" y2="525" stroke="#C62828" stroke-width="3"/>
+    <line x1="1530" y1="560" x2="1500" y2="610" stroke="#C62828" stroke-width="3"/>
+    <line x1="1530" y1="560" x2="1560" y2="610" stroke="#C62828" stroke-width="3"/>
+    <text x="1530" y="635" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="#C62828">ADMIN</text>
+  </g>
+  
+  <ellipse cx="340" cy="130" rx="110" ry="28" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+  <text x="340" y="135" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle">UC1: Dang ky tai khoan</text>
+  
+  <ellipse cx="340" cy="200" rx="100" ry="28" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+  <text x="340" y="205" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle">UC2: Dang nhap</text>
+  
+  <ellipse cx="560" cy="160" rx="90" ry="25" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+  <text x="560" y="165" font-family="Arial" font-size="12" font-weight="bold" text-anchor="middle">UC3: Dang xuat</text>
+  
+  <ellipse cx="340" cy="290" rx="110" ry="28" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+  <text x="340" y="295" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle">UC4: Tra cuu loai chim</text>
+  
+  <ellipse cx="560" cy="250" rx="100" ry="25" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+  <text x="560" y="255" font-family="Arial" font-size="12" font-weight="bold" text-anchor="middle">UC5: Xem chi tiet</text>
+  
+  <ellipse cx="340" cy="400" rx="115" ry="32" fill="#C8E6C9" stroke="#2E7D32" stroke-width="3"/>
+  <text x="340" y="405" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle">UC6: Nhan dien chim AI</text>
+  
+  <ellipse cx="570" cy="340" rx="95" ry="25" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+  <text x="570" y="345" font-family="Arial" font-size="12" font-weight="bold" text-anchor="middle">UC7: Lich su nhan dien</text>
+  
+  <ellipse cx="570" cy="400" rx="90" ry="25" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+  <text x="570" y="405" font-family="Arial" font-size="12" font-weight="bold" text-anchor="middle">UC8: Luu ket qua</text>
+  
+  <ellipse cx="570" cy="460" rx="95" ry="25" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+  <text x="570" y="465" font-family="Arial" font-size="12" font-weight="bold" text-anchor="middle">UC9: Bao cao sai</text>
+  
+  <ellipse cx="340" cy="520" rx="100" ry="28" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+  <text x="340" y="525" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle">UC10: Xem tin tuc</text>
+  
+  <ellipse cx="340" cy="600" rx="100" ry="28" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+  <text x="340" y="605" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle">UC11: Xem hoat dong</text>
+  
+  <ellipse cx="340" cy="680" rx="105" ry="28" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+  <text x="340" y="685" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle">UC12: Gui phan hoi</text>
+  
+  <ellipse cx="340" cy="760" rx="100" ry="28" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+  <text x="340" y="765" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle">UC13: Xem thong ke</text>
+  
+  <ellipse cx="1260" cy="130" rx="110" ry="28" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+  <text x="1260" y="135" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle">UC14: Dang nhap Admin</text>
+  
+  <ellipse cx="1040" cy="170" rx="90" ry="25" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+  <text x="1040" y="175" font-family="Arial" font-size="12" font-weight="bold" text-anchor="middle">UC15: Dang xuat</text>
+  
+  <ellipse cx="1260" cy="220" rx="110" ry="28" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+  <text x="1260" y="225" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle">UC16: QL nguoi dung</text>
+  
+  <ellipse cx="1260" cy="300" rx="110" ry="28" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+  <text x="1260" y="305" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle">UC17: QL loai chim</text>
+  
+  <ellipse cx="1260" cy="380" rx="100" ry="28" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+  <text x="1260" y="385" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle">UC18: QL tin tuc</text>
+  
+  <ellipse cx="1260" cy="460" rx="100" ry="28" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+  <text x="1260" y="465" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle">UC19: QL hoat dong</text>
+  
+  <ellipse cx="1260" cy="550" rx="110" ry="32" fill="#FFCDD2" stroke="#C62828" stroke-width="3"/>
+  <text x="1260" y="555" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle">UC20: QL mo hinh AI</text>
+  
+  <ellipse cx="1260" cy="640" rx="115" ry="32" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+  <text x="1260" y="645" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle">UC21: QL bao cao, phan hoi</text>
+  
+  <ellipse cx="1260" cy="730" rx="110" ry="28" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+  <text x="1260" y="735" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle">UC22: Xem thong ke HT</text>
+  
+  <ellipse cx="800" cy="290" rx="90" ry="25" fill="#FFF3E0" stroke="#FF9800" stroke-width="2"/>
+  <text x="800" y="295" font-family="Arial" font-size="12" font-weight="bold" text-anchor="middle">Tim kiem/Loc</text>
+  
+  <ellipse cx="800" cy="400" rx="80" ry="24" fill="#FFF3E0" stroke="#FF9800" stroke-width="2"/>
+  <text x="800" y="405" font-family="Arial" font-size="12" font-weight="bold" text-anchor="middle">Upload anh</text>
+  
+  <ellipse cx="800" cy="520" rx="95" ry="25" fill="#FFF3E0" stroke="#FF9800" stroke-width="2"/>
+  <text x="800" y="525" font-family="Arial" font-size="12" font-weight="bold" text-anchor="middle">Thao tac CRUD</text>
+  
+  <polyline points="105,480 150,480 150,130 230,130" fill="none" stroke="#43A047" stroke-width="2"/>
+  <polyline points="105,480 150,480 150,200 240,200" fill="none" stroke="#43A047" stroke-width="2"/>
+  <polyline points="105,480 150,480 150,290 230,290" fill="none" stroke="#43A047" stroke-width="2"/>
+  <polyline points="105,480 150,480 150,400 225,400" fill="none" stroke="#2E7D32" stroke-width="2.5"/>
+  <polyline points="105,480 150,480 150,520 240,520" fill="none" stroke="#43A047" stroke-width="2"/>
+  <polyline points="105,500 150,500 150,600 240,600" fill="none" stroke="#43A047" stroke-width="2"/>
+  <polyline points="105,520 150,520 150,680 235,680" fill="none" stroke="#43A047" stroke-width="2"/>
+  <polyline points="105,540 150,540 150,760 240,760" fill="none" stroke="#43A047" stroke-width="2"/>
+  
+  <polyline points="1495,480 1420,480 1420,130 1370,130" fill="none" stroke="#E53935" stroke-width="2"/>
+  <polyline points="1495,480 1420,480 1420,220 1370,220" fill="none" stroke="#E53935" stroke-width="2"/>
+  <polyline points="1495,480 1420,480 1420,300 1370,300" fill="none" stroke="#E53935" stroke-width="2"/>
+  <polyline points="1495,480 1420,480 1420,380 1360,380" fill="none" stroke="#E53935" stroke-width="2"/>
+  <polyline points="1495,480 1420,480 1420,460 1360,460" fill="none" stroke="#E53935" stroke-width="2"/>
+  <polyline points="1495,500 1420,500 1420,550 1370,550" fill="none" stroke="#C62828" stroke-width="2.5"/>
+  <polyline points="1495,520 1420,520 1420,640 1375,640" fill="none" stroke="#E53935" stroke-width="2"/>
+  <polyline points="1495,540 1420,540 1420,730 1370,730" fill="none" stroke="#E53935" stroke-width="2"/>
+  
+  <polyline points="440,200 480,200 480,160 470,160" fill="none" stroke="#9C27B0" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrowPurple)"/>
+  <text x="500" y="175" font-family="Arial" font-size="10" font-style="italic" fill="#7B1FA2">extend</text>
+  
+  <polyline points="455,290 490,290 490,250 475,250" fill="none" stroke="#9C27B0" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrowPurple)"/>
+  <text x="510" y="265" font-family="Arial" font-size="10" font-style="italic" fill="#7B1FA2">extend</text>
+  
+  <polyline points="475,340 500,340 500,380 455,400" fill="none" stroke="#9C27B0" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrowPurple)"/>
+  <text x="520" y="355" font-family="Arial" font-size="10" font-style="italic" fill="#7B1FA2">extend</text>
+  
+  <line x1="480" y1="400" x2="455" y2="400" stroke="#9C27B0" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrowPurple)"/>
+  <text x="490" y="415" font-family="Arial" font-size="10" font-style="italic" fill="#7B1FA2">extend</text>
+  
+  <polyline points="475,460 500,460 500,420 455,400" fill="none" stroke="#9C27B0" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrowPurple)"/>
+  <text x="520" y="470" font-family="Arial" font-size="10" font-style="italic" fill="#7B1FA2">extend</text>
+  
+  <polyline points="1130,170 1100,170 1100,130 1150,130" fill="none" stroke="#9C27B0" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrowPurple)"/>
+  <text x="1080" y="145" font-family="Arial" font-size="10" font-style="italic" fill="#7B1FA2">extend</text>
+  
+  <line x1="450" y1="290" x2="710" y2="290" stroke="#FF9800" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrowOrange)"/>
+  <text x="580" y="280" font-family="Arial" font-size="10" font-style="italic" fill="#E65100">include</text>
+  
+  <line x1="455" y1="400" x2="720" y2="400" stroke="#FF9800" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrowOrange)"/>
+  <text x="590" y="390" font-family="Arial" font-size="10" font-style="italic" fill="#E65100">include</text>
+  
+  <polyline points="1150,230 950,230 950,520 895,520" fill="none" stroke="#FF9800" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrowOrange)"/>
+  <text x="1020" y="280" font-family="Arial" font-size="10" font-style="italic" fill="#E65100">include</text>
+  
+  <polyline points="1150,310 950,310 950,520 895,520" fill="none" stroke="#FF9800" stroke-width="2" stroke-dasharray="6,3"/>
+  <polyline points="1160,390 950,390 950,520 895,520" fill="none" stroke="#FF9800" stroke-width="2" stroke-dasharray="6,3"/>
+  <polyline points="1160,470 950,470 950,520 895,520" fill="none" stroke="#FF9800" stroke-width="2" stroke-dasharray="6,3"/>
+  <polyline points="1150,560 950,560 950,520 895,520" fill="none" stroke="#FF9800" stroke-width="2" stroke-dasharray="6,3"/>
+  
+</svg>

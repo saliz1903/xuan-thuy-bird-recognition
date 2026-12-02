@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Thống kê - Vườn quốc gia Xuân Thủy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/header.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sections.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}" />
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/logo/logo.jpg') }}" alt="Logo VQG Xuân Thủy" />
+            <h1>Hệ thống nhận diện chim - Vườn quốc gia Xuân Thủy</h1>
+        </div>
+        <nav>
+            <a href="/">Trang chủ</a>
+            <a href="/gioithieu">Giới thiệu</a>
+            <a href="/tintuc">Tin tức</a>
+            <a href="/hoatdong">Hoạt động</a>
+            <a href="/nhandien">Nhận diện</a>
+            <a href="/tracuu">Tra cứu loài</a>
+            <a href="/thongke" class="active">Thống kê</a>
+            <a href="/#contact">Liên hệ</a>
+            <div class="auth">
+                {% if session.get('role') == 'user' %}
+                    <a href="#" class="login" style="pointer-events:none;">👤 {{ session.get('username') }}</a>
+                    <a href="/auth/logout" class="signup">🚪 Đăng xuất</a>
+                {% else %}
+                    <a href="/auth/login" class="login">🔑 Đăng nhập</a>
+                    <a href="/auth/register" class="signup">📝 Đăng ký</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <!-- THỐNG KÊ SECTION -->
+    <main>
+        <section class="stats-section">
+            <h2>📊 THỐNG KÊ</h2>
+
+            {% if session.get('role') == 'user' and user_stats %}
+                <div class="stats-block">
+                    <h2 class="stats-subtitle">👤 THỐNG KÊ CỦA BẠN</h2>
+                    <div class="stats-grid stats-grid--metrics">
+                        <div class="stat-card">
+                            <h3>{{ user_stats.total_uploads }}</h3>
+                            <p>Ảnh bạn đã tải lên (tổng)</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>{{ user_stats.recognized_count }}</h3>
+                            <p>Nhận diện ≥ 50%</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>{{ user_stats.distinct_species_recognized }}</h3>
+                            <p>Số loài đã nhận diện</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>{{ user_stats.saved_count }}</h3>
+                            <p>Kết quả đã lưu</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <h3>{{ user_stats.recognized_rate_percent }}%</h3>
+                            <p>Tỉ lệ nhận diện ≥ 50%</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>{{ user_stats.low_confidence_count }}</h3>
+                            <p>Dưới 50%</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>{{ user_stats.unrecognized_count }}</h3>
+                            <p>Dưới 30% (không nhận diện)</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>{{ user_stats.reports_count }}</h3>
+                            <p>Báo cáo sai đã gửi</p>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid stats-grid--highlights">
+                        <div class="stat-card">
+                            <h3>{{ user_stats.last_7_days_uploads }}</h3>
+                            <p>Số ảnh tải lên (7 ngày gần đây)</p>
+                        </div>
+                        <div class="stat-card">
+                            <p class="stat-card-title">Top 5 loài bạn nhận diện nhiều nhất</p>
+                            {% if user_stats.top_species and user_stats.top_species|length > 0 %}
+                                <div class="stats-list">
+                                    {% for s in user_stats.top_species %}
+                                        <div class="stats-list-item">
+                                            <strong>{{ loop.index }}.</strong>
+                                            <span>
+                                                {{ s.name_vi }}
+                                                <span class="stats-muted">({{ s.name_sci }})</span>
+                                                — {{ s.recognition_count }}
+                                            </span>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <p class="stats-note">Chưa có loài nào được nhận diện ≥ 50%.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="stats-block">
+                    <h2 class="stats-subtitle">TỔNG QUAN</h2>
+                    {% if content and content.error %}
+                        <p class="stats-note">{{ content.error }}</p>
+                    {% else %}
+                        <div class="stats-grid stats-grid--metrics">
+                            <div class="stat-card">
+                                <h3>{{ content.species_count or "N/A" }}</h3>
+                                <p>Loài sẵn sàng nhận diện</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>{{ content.photos_uploaded or "N/A" }}</h3>
+                                <p>Ảnh đã tải lên</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>{{ content.accuracy or "N/A" }}</h3>
+                                <p>Độ chính xác nhận diện</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>{{ content.user_count or "N/A" }}</h3>
+                                <p>Người dùng đăng ký</p>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            <div class="stats-block" id="systemStatsSection">
+                <h2 class="stats-subtitle">📈 THỐNG KÊ TOÀN HỆ THỐNG</h2>
+                <p id="systemStatsStatus" class="stats-status"></p>
+
+                <div class="stats-grid stats-grid--metrics">
+                    <div class="stat-card">
+                        <h3 id="sysTotalUsers">N/A</h3>
+                        <p>Tổng user</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="sysTotalSpecies">N/A</h3>
+                        <p>Tổng số loài</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="sysTotalRecognitions">N/A</h3>
+                        <p>Tổng số lần nhận diện</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="sysTotalUploads">N/A</h3>
+                        <p>Tổng ảnh đã tải lên</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="sysEndangeredSpecies">N/A</h3>
+                        <p>Số loài thuộc VU/EN/CR</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="sysRedbookSpecies">N/A</h3>
+                        <p>Số loài sách đỏ</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="sysRedbookRecognitions">N/A</h3>
+                        <p>Lượt nhận diện sách đỏ</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="sysRecognizedCount">N/A</h3>
+                        <p>Nhận diện ≥ 50%</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid stats-grid--charts">
+                    <div class="stat-card stat-card--chart">
+                        <p class="stat-card-title">Nhận diện theo độ tin cậy</p>
+                        <div class="chart-box chart-box--md">
+                            <canvas id="chartConfidence"></canvas>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card--chart">
+                        <p class="stat-card-title">Top loài được nhận diện (≥ 50%)</p>
+                        <div class="chart-box chart-box--md">
+                            <canvas id="chartTopSpecies"></canvas>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card--chart">
+                        <p class="stat-card-title">Số lượt nhận diện theo mùa (≥ 50%)</p>
+                        <div class="chart-box chart-box--md">
+                            <canvas id="chartSeason"></canvas>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card--chart">
+                        <p class="stat-card-title">Sách đỏ (VU/EN/CR)</p>
+                        <div class="chart-box chart-box--md">
+                            <canvas id="chartRedbook"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid stats-grid--single">
+                    <div class="stat-card stat-card--chart">
+                        <p class="stat-card-title">Nhận diện theo thời gian (30 ngày gần nhất)</p>
+                        <div class="chart-box chart-box--lg">
+                            <canvas id="chartTime"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-bottom">
+            <p>© 2025 Đồ án - Hệ thống nhận diện loài chim | Liên hệ | GitHub | Chính sách | Báo cáo</p>
+        </div>
+    </footer>
+
+    {% if session.get('role') == 'user' %}
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const resp = await fetch('/api/feedback/my-reports/updates');
+                const data = await resp.json();
+                if (data && data.success && data.reports && data.reports.length > 0) {
+                    alert(`Bạn có ${data.reports.length} báo cáo sai đã được cập nhật. Vào Trang chủ hoặc Nhận diện để xem chi tiết.`);
+                }
+            } catch (_) {
+                // ignore
+            }
+        });
+    </script>
+    {% endif %}
+    {% include 'partials/auth_modal.html' %}
+    <script src="{{ url_for('static', filename='js/auth_modal.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/header.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="{{ url_for('static', filename='js/thongke_charts.js') }}"></script>
+</body>
+</html>

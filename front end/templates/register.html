@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Đăng ký - Vườn quốc gia Xuân Thủy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/header.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}" />
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/logo/logo.jpg') }}" alt="Logo VQG Xuân Thủy" />
+            <h1>Hệ thống nhận diện chim - Vườn quốc gia Xuân Thủy</h1>
+        </div>
+        <nav>
+            <a href="/">Trang chủ</a>
+            <a href="/gioithieu">Giới thiệu</a>
+            <a href="/tintuc">Tin tức</a>
+            <a href="/hoatdong">Hoạt động</a>
+            <a href="/nhandien">Nhận diện</a>
+            <a href="/tracuu">Tra cứu loài</a>
+            <a href="/thongke">Thống kê</a>
+            <a href="/#contact">Liên hệ</a>
+            <div class="auth">
+                {% if session.get('role') == 'user' %}
+                    <a href="#" class="login" style="pointer-events:none;">👤 {{ session.get('username') }}</a>
+                    <a href="/auth/logout" class="signup">🚪 Đăng xuất</a>
+                {% elif session.get('role') == 'admin' %}
+                    <a href="#" class="login" style="pointer-events:none;">👤 Admin</a>
+                    <a href="/auth/logout" class="signup">🚪 Đăng xuất</a>
+                {% else %}
+                    <a href="/auth/login" class="login">🔑 Đăng nhập</a>
+                    <a href="/auth/register" class="signup active">📝 Đăng ký</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <!-- REGISTER SECTION -->
+    <main>
+        <div class="auth-container">
+            <div class="auth-box">
+                <h2 class="auth-title">📝 Đăng ký</h2>
+                <p class="auth-subtitle">Tạo tài khoản để sử dụng đầy đủ tính năng</p>
+
+                {% if error %}
+                <div class="error-message">
+                    <span class="error-icon">⚠️</span>
+                    {{ error }}
+                </div>
+                {% endif %}
+
+                {% if success %}
+                <div class="success-message" style="margin-bottom: 16px; padding: 12px 14px; border-radius: 10px; background: #f0fff4; color: #2f855a; border: 1px solid #c6f6d5;">
+                    {{ success }}
+                </div>
+                {% endif %}
+
+                <form method="POST" action="/auth/register" class="auth-form" autocomplete="off">
+                    <!-- Dummy fields to absorb browser autofill (do not remove) -->
+                    <input type="text" name="fake_username" autocomplete="username" style="position:absolute; left:-9999px; width:1px; height:1px;" tabindex="-1" aria-hidden="true">
+                    <input type="password" name="fake_password" autocomplete="new-password" style="position:absolute; left:-9999px; width:1px; height:1px;" tabindex="-1" aria-hidden="true">
+                    <div class="form-group">
+                        <label for="username">Tên đăng nhập</label>
+                        <input type="text" id="username" name="username" placeholder="Nhập tên đăng nhập" minlength="3" required autocomplete="off" autocapitalize="off" spellcheck="false" readonly />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Nhập email" required autocomplete="off" autocapitalize="off" spellcheck="false" readonly />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Mật khẩu</label>
+                        <input type="password" id="password" name="password" placeholder="Nhập mật khẩu (tối thiểu 6 ký tự)" minlength="6" required autocomplete="new-password" readonly />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password_confirm">Xác nhận mật khẩu</label>
+                        <input type="password" id="password_confirm" name="password_confirm" placeholder="Nhập lại mật khẩu" minlength="6" required autocomplete="new-password" readonly />
+                    </div>
+
+                    <div class="form-group" style="margin-top: -6px;">
+                        <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer; user-select:none;">
+                            <input type="checkbox" id="togglePassword" />
+                            Hiển thị mật khẩu
+                        </label>
+                    </div>
+
+                    <p id="passwordMatchStatus" style="margin: 6px 0 0 0; font-size: 0.95rem;"></p>
+
+                    <button type="submit" class="btn-submit">
+                        <span class="btn-icon">✅</span> Đăng ký
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>Đã có tài khoản? <a href="/auth/login">Đăng nhập</a></p>
+                    <p><a href="/">Quay về trang chủ</a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-bottom">
+            <p>© 2025 Đồ án - Hệ thống nhận diện loài chim | Liên hệ | GitHub | Chính sách | Báo cáo</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/header.js') }}"></script>
+    <script>
+        // Always clear prefilled credentials on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const usernameInput = document.getElementById('username');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const passwordConfirmInput = document.getElementById('password_confirm');
+            const togglePassword = document.getElementById('togglePassword');
+            const passwordMatchStatus = document.getElementById('passwordMatchStatus');
+            const form = document.querySelector('form.auth-form');
+
+            const clearInputs = () => {
+                if (usernameInput) usernameInput.value = '';
+                if (emailInput) emailInput.value = '';
+                if (passwordInput) passwordInput.value = '';
+                if (passwordConfirmInput) passwordConfirmInput.value = '';
+            };
+
+            const enableOnInteraction = (el) => {
+                if (!el) return;
+                const unlock = () => {
+                    el.removeAttribute('readonly');
+                    if (el.value) el.value = '';
+                };
+                el.addEventListener('focus', unlock, { once: true });
+                el.addEventListener('mousedown', unlock, { once: true });
+                el.addEventListener('touchstart', unlock, { once: true });
+            };
+
+            clearInputs();
+            setTimeout(clearInputs, 50);
+            setTimeout(clearInputs, 250);
+
+            enableOnInteraction(usernameInput);
+            enableOnInteraction(emailInput);
+            enableOnInteraction(passwordInput);
+            enableOnInteraction(passwordConfirmInput);
+
+            if (togglePassword && passwordInput) {
+                togglePassword.addEventListener('change', () => {
+                    const t = togglePassword.checked ? 'text' : 'password';
+                    passwordInput.type = t;
+                    if (passwordConfirmInput) passwordConfirmInput.type = t;
+                });
+            }
+
+            const validateMatch = () => {
+                if (!passwordInput || !passwordConfirmInput || !passwordMatchStatus) return true;
+                const p1 = passwordInput.value || '';
+                const p2 = passwordConfirmInput.value || '';
+                if (!p1 && !p2) {
+                    passwordMatchStatus.textContent = '';
+                    return true;
+                }
+                if (p1 === p2) {
+                    passwordMatchStatus.textContent = 'Mật khẩu khớp';
+                    passwordMatchStatus.style.color = '#2f855a';
+                    return true;
+                }
+                passwordMatchStatus.textContent = 'Mật khẩu xác nhận không khớp';
+                passwordMatchStatus.style.color = '#c53030';
+                return false;
+            };
+
+            passwordInput?.addEventListener('input', validateMatch);
+            passwordConfirmInput?.addEventListener('input', validateMatch);
+
+            if (form) {
+                form.addEventListener('submit', (e) => {
+                    if (!validateMatch()) {
+                        e.preventDefault();
+                        passwordConfirmInput?.focus();
+                    }
+                });
+            }
+        });
+    </script>
+
+    {% include 'partials/auth_modal.html' %}
+    <script src="{{ url_for('static', filename='js/auth_modal.js') }}"></script>
+</body>
+</html>

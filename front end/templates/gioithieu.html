@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Giới thiệu - Vườn quốc gia Xuân Thủy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/header.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sections.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/gioithieu.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}" />
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/logo/logo.jpg') }}" alt="Logo VQG Xuân Thủy" />
+            <h1>Hệ thống nhận diện chim - Vườn quốc gia Xuân Thủy</h1>
+        </div>
+        <nav>
+            <a href="/">Trang chủ</a>
+            <a href="/gioithieu" class="active">Giới thiệu</a>
+            <a href="/tintuc">Tin tức</a>
+            <a href="/hoatdong">Hoạt động</a>
+            <a href="/nhandien">Nhận diện</a>
+            <a href="/tracuu">Tra cứu loài</a>
+            <a href="/thongke">Thống kê</a>
+            <a href="/#contact">Liên hệ</a>
+            <div class="auth">
+                {% if session.get('role') == 'user' %}
+                    <a href="#" class="login" style="pointer-events:none;">👤 {{ session.get('username') }}</a>
+                    <a href="/auth/logout" class="signup">🚪 Đăng xuất</a>
+                {% else %}
+                    <a href="/auth/login" class="login">🔑 Đăng nhập</a>
+                    <a href="/auth/register" class="signup">📝 Đăng ký</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <!-- GIỚI THIỆU SECTION -->
+    <main>
+        <!-- Hero Section -->
+        <section class="intro-hero">
+            <div class="hero-overlay">
+                <h1>🌿 Vườn Quốc Gia Xuân Thủy</h1>
+                <p class="hero-subtitle">Khu Ramsar đầu tiên của Việt Nam và Đông Nam Á - Khu Dự trữ Sinh quyển thế giới</p>
+            </div>
+        </section>
+
+        <!-- Tổng quan -->
+        <section class="intro-section">
+            <div class="container">
+                <h2>📍 Tổng quan</h2>
+                <div class="intro-content">
+                    <p>Nằm ở phía Nam cửa Sông Hồng thuộc xã Giao Minh tỉnh Ninh Bình, Vườn quốc gia Xuân Thủy tiêu biểu cho hệ sinh thái đất ngập nước khu vực cửa sông ven biển Việt Nam.</p>
+                    
+                    <div class="highlight-box">
+                        <h3>🏆 Các Danh Hiệu Quốc Tế</h3>
+                        <ul>
+                            <li><strong>Năm 1989:</strong> Khu Ramsar đầu tiên của Việt Nam và Đông Nam Á, thứ 409 của thế giới (Công ước bảo vệ những vùng đất ngập nước có tầm quan trọng quốc tế, đặc biệt như là nơi cư trú của các loài chim nước; Ramsar, Iran, 1971)</li>
+                            <li><strong>Năm 2004:</strong> Vùng lõi có tầm quan trọng đặc biệt của Khu Dự trữ Sinh quyển thế giới Đất ngập nước liên tỉnh ven biển Châu thổ Sông Hồng (UNESCO)</li>
+                            <li>Vườn di sản ASEAN - Đạt danh hiệu Vườn di sản ASEAN</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Thống kê -->
+        <section class="stats-section">
+            <div class="container">
+                <h2>📊 Con số ấn tượng</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🌍</div>
+                        <div class="stat-number">15.110 ha</div>
+                        <div class="stat-label">Tổng diện tích</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🐾</div>
+                        <div class="stat-number">1.583+</div>
+                        <div class="stat-label">Loài động vật</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🌿</div>
+                        <div class="stat-number">330+</div>
+                        <div class="stat-label">Loài thực vật</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🦅</div>
+                        <div class="stat-number">200+</div>
+                        <div class="stat-label">Loài chim</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Các hoạt động chính -->
+        <section class="intro-section activities">
+            <div class="container">
+                <h2>🔬 Các hoạt động chính</h2>
+                
+                <div class="activity-item">
+                    <h3>🌳 Bảo vệ và phát triển rừng</h3>
+                    <p>Dưới sự chỉ đạo của các cấp, các ngành, sự tham gia tích cực của cộng đồng địa phương, đơn vị đã thực hiện tốt công tác quản lý, bảo vệ và phát triển rừng. Vì thế diện tích rừng và đất rừng cơ bản được giữ vững, ngoài ra dưới sự tài trợ của Hội chữ thập đỏ Đan Mạch, Quỹ Khí hậu xanh (GCF), dự án trồng và quản lý bền vững rừng ngập mặn vùng đồng bằng Sông Hồng do Hàn Quốc tài trợ, đã phục hồi và trồng mới trên 100ha rừng ngập mặn.</p>
+                </div>
+
+                <div class="activity-item">
+                    <h3>🦅 Bảo tồn chim di trú</h3>
+                    <p>Vườn quốc gia Xuân Thủy được coi là một “ga chim quốc tế” lớn nhất khu vực phía Bắc và được cộng đồng quốc tế quan tâm, được biết đến vì có khu hệ chim phong phú, với nhiều loài quý hiếm bị đe dọa toàn cầu như: Rẽ mỏ thìa, Cò thìa, Vịt đầu đen, Choật lớn mỏ vàng, Mòng bể mỏ ngắn.</p>
+                    <p>Những nỗ lực đã giúp Vườn duy trì được quần thể Cò thìa mặt đen – một loài chim nguy cấp (EN) với số lượng từ 60 – 80 cá thể hàng năm và hàng chục ngàn cá thể chim di trú khác tại khu vực.</p>
+                </div>
+
+                <div class="activity-item">
+                    <h3>🦀 Bảo tồn và phát triển nguồn lợi thủy sản</h3>
+                    <p>Nguồn lợi thủy sản tại khu vực Vườn quốc gia Xuân Thủy rất phong phú và gắn liền với đời sống của một bộ phận không nhỏ cộng đồng địa phương. Nhiều loài thủy sản có giá trị kinh tế cao như Móng tay, Cáy mật, Cua bùn, Cá Song, cá Hói đã được đơn vị phối hợp với các bên liên quan nghiên cứu và ương nuôi thành công.</p>
+                </div>
+
+                <div class="activity-item">
+                    <h3>🔬 Nghiên cứu khoa học</h3>
+                    <p>Các nghiên cứu tập trung vào:</p>
+                    <ul>
+                        <li>Trồng và phục hồi rừng ngập mặn</li>
+                        <li>Nghiên cứu tác động của biến đổi khí hậu và khả năng thích nghi của cộng đồng địa phương</li>
+                        <li>Nghiên cứu xây dựng mô hình đồng quản lý bền vững</li>
+                        <li>Nghiên cứu hiện trạng chim di cư và các nhân tố ảnh hưởng tới việc bảo tồn loài</li>
+                        <li>Nghiên cứu bảo tồn và khai thác bền vững các loài thủy sản</li>
+                    </ul>
+                </div>
+
+                <div class="activity-item">
+                    <h3>📚 Giáo dục môi trường</h3>
+                    <p>Các hoạt động được Đơn vị triển khai một cách đồng bộ, đa dạng, có chiều sâu như: xây dựng các bảng thông tin chỉ dẫn, tuyên truyền; biên tập, thiết kế các ấn phẩm truyền thông; đưa chương trình giáo dục môi trường vào hệ thống các trường học tại các xã vùng đệm; tổ chức cuộc thi tìm hiểu, vẽ tranh về rừng ngập mặn, chim di trú.</p>
+                </div>
+
+                <div class="activity-item">
+                    <h3>🚤 Du lịch sinh thái</h3>
+                    <p>Vườn quốc gia Xuân Thủy đã xây dựng và phát triển các tuyến du lịch sinh thái:</p>
+                    <ul>
+                        <li><strong>Tuyến du thuyền cửa sông:</strong> Chiêm ngưỡng vẻ đẹp hùng vĩ của cửa sông Hồng</li>
+                        <li><strong>Tuyến xem chim:</strong> Ngắm nhìn các loài chim di trú, đặc biệt là các loài chim nước nguy cấp, quý hiếm</li>
+                        <li><strong>Tuyến điền dã:</strong> Trải nghiệm không gian tự nhiên hoang sơ</li>
+                        <li><strong>Tuyến du khảo đồng quê:</strong> Khám phá công trình kiến trúc độc đáo và nét sinh hoạt văn hóa của cư dân ven biển</li>
+                        <li><strong>Tuyến trải nghiệm sinh kế:</strong> Tìm hiểu các hoạt động sinh kế của người dân địa phương</li>
+                        <li><strong>Tuyến khám phá rừng ngập mặn:</strong> Tham quan, tìm hiểu về cây rừng ngập mặn</li>
+                    </ul>
+                    <p>Lượng du khách trung bình trên năm từ 20.000 – 25.000 lượt người, vào mùa du lịch có khoảng 1.500 – 2.000 lượt khách/tháng, vào ngày nghỉ lễ 30/4 và 1/5 đón khoảng 4.500 lượt du khách.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tầm nhìn -->
+        <section class="vision-section">
+            <div class="container">
+                <h2>🎯 Tầm nhìn</h2>
+                <div class="vision-content">
+                    <p>Tiếp tục đoàn kết, thống nhất, thực hiện thắng lợi mục tiêu bảo tồn và phát triển bền vững Vườn quốc gia Xuân Thủy – Khu Ramsar quốc tế - Khu dự trữ sinh quyển thế giới - Vườn di sản ASEAN.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-bottom">
+            <p>© 2025 Đồ án - Hệ thống nhận diện loài chim | Liên hệ | GitHub | Chính sách | Báo cáo</p>
+        </div>
+    </footer>
+    
+    {% include 'partials/auth_modal.html' %}
+    <script src="{{ url_for('static', filename='js/auth_modal.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/header.js') }}"></script>
+</body>
+</html>

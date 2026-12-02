@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sơ đồ Use Case - Hệ thống Nhận diện Loài Chim</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            padding: 30px;
+        }
+        h1 {
+            text-align: center;
+            color: #1565C0;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+        .diagram-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            position: relative;
+            padding: 20px;
+            background: #f8fbff;
+            border: 3px solid #1976D2;
+            border-radius: 15px;
+            min-height: 1200px;
+        }
+        
+        /* Actors */
+        .actor {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            z-index: 10;
+        }
+        .actor-icon {
+            width: 80px;
+            height: 120px;
+            position: relative;
+        }
+        .actor-icon .head {
+            width: 40px;
+            height: 40px;
+            border: 4px solid;
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .actor-icon .body {
+            width: 4px;
+            height: 40px;
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .actor-icon .arms {
+            width: 60px;
+            height: 4px;
+            position: absolute;
+            top: 55px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .actor-icon .leg-left, .actor-icon .leg-right {
+            width: 4px;
+            height: 40px;
+            position: absolute;
+            top: 80px;
+        }
+        .actor-icon .leg-left {
+            left: 50%;
+            transform: translateX(-50%) rotate(-25deg);
+            transform-origin: top center;
+        }
+        .actor-icon .leg-right {
+            left: 50%;
+            transform: translateX(-50%) rotate(25deg);
+            transform-origin: top center;
+        }
+        .user-actor .head, .user-actor .body, .user-actor .arms, .user-actor .leg-left, .user-actor .leg-right {
+            background: #2E7D32;
+            border-color: #2E7D32;
+        }
+        .admin-actor .head, .admin-actor .body, .admin-actor .arms, .admin-actor .leg-left, .admin-actor .leg-right {
+            background: #C62828;
+            border-color: #C62828;
+        }
+        .actor-label {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .user-actor .actor-label { color: #2E7D32; }
+        .admin-actor .actor-label { color: #C62828; }
+        .actor-sublabel {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        /* Use Case Columns */
+        .use-cases-column {
+            flex: 1;
+            max-width: 400px;
+            padding: 10px;
+        }
+        .center-column {
+            flex: 0.8;
+            max-width: 320px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 60px;
+            padding: 20px;
+        }
+        
+        /* Section Headers */
+        .section-header {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin: 20px 0 15px 0;
+            padding: 8px 15px;
+            background: linear-gradient(90deg, rgba(0,0,0,0.05), transparent);
+            border-radius: 5px;
+        }
+        
+        /* Use Cases */
+        .use-case {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 15px 25px;
+            border-radius: 50px;
+            margin: 12px 0;
+            font-size: 15px;
+            line-height: 1.4;
+            min-height: 65px;
+            position: relative;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .use-case:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        .user-uc {
+            background: #E8F5E9;
+            border: 2.5px solid #43A047;
+            color: #1B5E20;
+        }
+        .user-uc-main {
+            background: #C8E6C9;
+            border: 3.5px solid #2E7D32;
+            color: #1B5E20;
+            font-weight: bold;
+        }
+        .admin-uc {
+            background: #FFEBEE;
+            border: 2.5px solid #E53935;
+            color: #B71C1C;
+        }
+        .admin-uc-main {
+            background: #FFCDD2;
+            border: 3.5px solid #C62828;
+            color: #B71C1C;
+            font-weight: bold;
+        }
+        .shared-uc {
+            background: #FFF8E1;
+            border: 2.5px solid #F57C00;
+            color: #E65100;
+        }
+        .uc-id {
+            font-weight: bold;
+            display: block;
+        }
+        .uc-name {
+            display: block;
+        }
+        
+        /* Legend */
+        .legend {
+            margin-top: 30px;
+            padding: 25px;
+            background: white;
+            border: 2px solid #455A64;
+            border-radius: 12px;
+        }
+        .legend h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        .legend-line {
+            width: 60px;
+            height: 3px;
+            flex-shrink: 0;
+        }
+        .legend-line.solid { background: #333; }
+        .legend-line.dashed-orange { 
+            background: repeating-linear-gradient(90deg, #E65100, #E65100 8px, transparent 8px, transparent 12px);
+        }
+        .legend-line.dashed-purple { 
+            background: repeating-linear-gradient(90deg, #7B1FA2, #7B1FA2 8px, transparent 8px, transparent 12px);
+        }
+        .legend-box {
+            width: 40px;
+            height: 25px;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+        .legend-box.user { background: #E8F5E9; border: 2px solid #43A047; }
+        .legend-box.admin { background: #FFEBEE; border: 2px solid #E53935; }
+        .legend-box.shared { background: #FFF8E1; border: 2px solid #F57C00; }
+        .legend-box.main { background: #C8E6C9; border: 3px solid #2E7D32; }
+        .legend-text {
+            font-size: 14px;
+            color: #333;
+        }
+
+        /* Relationships indicators */
+        .relationship-note {
+            font-size: 12px;
+            font-style: italic;
+            color: #666;
+            margin-top: 5px;
+            text-align: center;
+        }
+        .include-badge {
+            font-size: 11px;
+            color: #E65100;
+            font-style: italic;
+        }
+        .extend-badge {
+            font-size: 11px;
+            color: #7B1FA2;
+            font-style: italic;
+        }
+
+        /* Responsive */
+        @media (max-width: 1400px) {
+            .diagram-wrapper {
+                flex-wrap: wrap;
+            }
+            .actor {
+                width: 100%;
+                flex-direction: row;
+                justify-content: center;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐦 SƠ ĐỒ USE CASE - HỆ THỐNG NHẬN DIỆN LOÀI CHIM</h1>
+        <p class="subtitle">Vườn Quốc Gia Xuân Thủy - Bird Recognition System</p>
+        
+        <div class="diagram-wrapper">
+            <!-- USER ACTOR -->
+            <div class="actor user-actor">
+                <div class="actor-icon">
+                    <div class="head"></div>
+                    <div class="body"></div>
+                    <div class="arms"></div>
+                    <div class="leg-left"></div>
+                    <div class="leg-right"></div>
+                </div>
+                <div class="actor-label">USER</div>
+                <div class="actor-sublabel">(Người dùng)</div>
+            </div>
+            
+            <!-- USER USE CASES -->
+            <div class="use-cases-column">
+                <div class="section-header">📋 XÁC THỰC</div>
+                <div class="use-case user-uc">
+                    <div><span class="uc-id">UC1:</span> <span class="uc-name">Đăng ký tài khoản</span></div>
+                </div>
+                <div class="use-case user-uc">
+                    <div><span class="uc-id">UC2:</span> <span class="uc-name">Đăng nhập</span></div>
+                    <div class="include-badge">→ «include» Xác thực</div>
+                </div>
+                <div class="use-case user-uc">
+                    <div><span class="uc-id">UC3:</span> <span class="uc-name">Đăng xuất</span></div>
+                </div>
+                
+                <div class="section-header">👤 TÀI KHOẢN</div>
+                <div class="use-case user-uc">
+                    <div><span class="uc-id">UC4:</span> <span class="uc-name">Xem thông tin cá nhân</span></div>
+                </div>
+                <div class="use-case user-uc">
+                    <div><span class="uc-id">UC5:</span> <span class="uc-name">Cập nhật thông tin cá nhân</span></div>
+                </div>
+                
+                <div class="section-header">🔍 TRA CỨU</div>
+                <div class="use-case user-uc">
+                    <div><span class="uc-id">UC6:</span> <span class="uc-name">Tra cứu loài chim</span></div>
+                    <div class="include-badge">→ «include» Tìm kiếm/Lọc</div>
+                </div>
+                <div class="use-case user-uc">
+                    <div><span class="uc-id">UC7:</span> <span class="uc-name">Xem chi tiết loài chim</span></div>
+                    <div class="extend-badge">← «extend» UC6</div>
+                </div>
+                
+                <div class="section-header">🤖 NHẬN DIỆN AI</div>
+                <div class="use-case user-uc-main">
+                    <div><span class="uc-id">UC8:</span> <span class="uc-name">Nhận diện chim bằng AI ⭐</span></div>
+                    <div class="include-badge">→ «include» Upload ảnh</div>
+                </div>
+                <div class="use-case user-uc">
+                    <div><span class="uc-id">UC9:</span> <span class="uc-name">Xem lịch sử nhận diện</span></div>
+                    <div class="extend-badge">← «extend» UC8</div>
+                </div>
+                <div class="use-case user-uc">
+                    <div><span class="uc-id">UC10:</span> <span class="uc-name">Lưu kết quả (Bookmark)</span></div>
+                    <div class="extend-badge">← «extend» UC8</div>
+                </div>
+                <div class="use-case user-uc">
+                    <div><span class="uc-id">UC11:</span> <span class="uc-name">Báo cáo nhận diện sai</span></div>
+                    <div class="extend-badge">← «extend» UC8</div>
+                </div>
+                
+                <div class="section-header">📰 THÔNG TIN</div>
+                <div class="use-case user-uc">
+                    <div><span class="uc-id">UC12:</span> <span class="uc-name">Xem tin tức</span></div>
+                </div>
+                <div class="use-case user-uc">
+                    <div><span class="uc-id">UC13:</span> <span class="uc-name">Xem hoạt động</span></div>
+                </div>
+                <div class="use-case user-uc">
+                    <div><span class="uc-id">UC14:</span> <span class="uc-name">Gửi phản hồi/liên hệ</span></div>
+                </div>
+            </div>
+            
+            <!-- SHARED USE CASES (Center) -->
+            <div class="center-column">
+                <div class="use-case shared-uc">
+                    <div><span class="uc-name">Xác thực người dùng</span></div>
+                </div>
+                <div class="use-case shared-uc">
+                    <div><span class="uc-name">Thao tác CRUD</span></div>
+                    <div class="uc-name" style="font-size: 12px;">(Thêm/Sửa/Xóa)</div>
+                </div>
+                <div class="use-case shared-uc">
+                    <div><span class="uc-name">Tìm kiếm/Lọc dữ liệu</span></div>
+                </div>
+                <div class="use-case shared-uc">
+                    <div><span class="uc-name">Upload ảnh</span></div>
+                </div>
+            </div>
+            
+            <!-- ADMIN USE CASES -->
+            <div class="use-cases-column">
+                <div class="section-header">🔐 XÁC THỰC ADMIN</div>
+                <div class="use-case admin-uc">
+                    <div><span class="uc-id">UC15:</span> <span class="uc-name">Đăng nhập Admin</span></div>
+                    <div class="include-badge">→ «include» Xác thực</div>
+                </div>
+                
+                <div class="section-header">⚙️ QUẢN LÝ DỮ LIỆU</div>
+                <div class="use-case admin-uc">
+                    <div><span class="uc-id">UC16:</span> <span class="uc-name">Quản lý người dùng</span></div>
+                    <div class="include-badge">→ «include» CRUD</div>
+                </div>
+                <div class="use-case admin-uc">
+                    <div><span class="uc-id">UC17:</span> <span class="uc-name">Quản lý loài chim</span></div>
+                    <div class="include-badge">→ «include» CRUD</div>
+                </div>
+                <div class="use-case admin-uc">
+                    <div><span class="uc-id">UC18:</span> <span class="uc-name">Quản lý tin tức</span></div>
+                    <div class="include-badge">→ «include» CRUD</div>
+                </div>
+                <div class="use-case admin-uc">
+                    <div><span class="uc-id">UC19:</span> <span class="uc-name">Quản lý hoạt động</span></div>
+                    <div class="include-badge">→ «include» CRUD</div>
+                </div>
+                
+                <div class="section-header">🧠 MÔ HÌNH AI</div>
+                <div class="use-case admin-uc-main">
+                    <div><span class="uc-id">UC20:</span> <span class="uc-name">Quản lý mô hình AI ⭐</span></div>
+                    <div class="include-badge">→ «include» CRUD</div>
+                </div>
+                
+                <div class="section-header">📊 BÁO CÁO & THỐNG KÊ</div>
+                <div class="use-case admin-uc">
+                    <div><span class="uc-id">UC21:</span> <span class="uc-name">Xử lý báo cáo nhận diện sai</span></div>
+                </div>
+                <div class="use-case admin-uc">
+                    <div><span class="uc-id">UC22:</span> <span class="uc-name">Quản lý phản hồi</span></div>
+                </div>
+                <div class="use-case admin-uc">
+                    <div><span class="uc-id">UC23:</span> <span class="uc-name">Xem thống kê hệ thống</span></div>
+                </div>
+            </div>
+            
+            <!-- ADMIN ACTOR -->
+            <div class="actor admin-actor">
+                <div class="actor-icon">
+                    <div class="head"></div>
+                    <div class="body"></div>
+                    <div class="arms"></div>
+                    <div class="leg-left"></div>
+                    <div class="leg-right"></div>
+                </div>
+                <div class="actor-label">ADMIN</div>
+                <div class="actor-sublabel">(Quản trị viên)</div>
+            </div>
+        </div>
+        
+        <!-- LEGEND -->
+        <div class="legend">
+            <h3>📌 CHÚ THÍCH (LEGEND)</h3>
+            <div class="legend-grid">
+                <div class="legend-item">
+                    <div class="legend-line solid"></div>
+                    <span class="legend-text"><strong>Association</strong> - Liên kết Actor với Use Case</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-line dashed-orange"></div>
+                    <span class="legend-text"><strong>«include»</strong> - Bao gồm (bắt buộc)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-line dashed-purple"></div>
+                    <span class="legend-text"><strong>«extend»</strong> - Mở rộng (tùy chọn)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box user"></div>
+                    <span class="legend-text">Use Case của User (Người dùng)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box admin"></div>
+                    <span class="legend-text">Use Case của Admin (Quản trị viên)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box shared"></div>
+                    <span class="legend-text">Use Case dùng chung (Include)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box main"></div>
+                    <span class="legend-text">Chức năng chính ⭐</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Notes -->
+        <div style="margin-top: 20px; padding: 20px; background: #f5f5f5; border-radius: 10px;">
+            <h4 style="margin-bottom: 10px;">📝 Ghi chú:</h4>
+            <ul style="margin-left: 20px; line-height: 1.8; color: #555;">
+                <li><strong>USER (Người dùng):</strong> Có thể đăng ký, đăng nhập, tra cứu, nhận diện chim bằng AI, xem tin tức và gửi phản hồi.</li>
+                <li><strong>ADMIN (Quản trị viên):</strong> Quản lý toàn bộ hệ thống bao gồm người dùng, dữ liệu loài chim, tin tức, hoạt động, mô hình AI và xử lý báo cáo.</li>
+                <li><strong>«include»:</strong> Use case phụ thuộc luôn được thực hiện khi use case chính được kích hoạt.</li>
+                <li><strong>«extend»:</strong> Use case mở rộng chỉ được thực hiện trong một số điều kiện nhất định.</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
